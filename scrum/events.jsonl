@@ -1,2 +1,6 @@
 {"ts":"2026-12-27T11:43:03.640Z","phase":"refinement","sprint":null,"story":null,"type":"init","message":"Initialized the scrum/ directory"}
 {"ts":"2026-12-27T11:43:03.644Z","phase":"refinement","sprint":null,"story":null,"type":"setup.added","message":"Added the setup Stories to the Backlog: US-001, US-002, US-003, US-004, US-005, US-006, US-007, US-008, US-009, US-010, US-011, US-012"}
+{"ts":"2026-12-27T11:47:27.729Z","phase":"sprint","sprint":0,"story":null,"type":"sprint.created","message":"Sprint 0 planning started. Sprint Goal: 产品方向和技术方案已确定，空项目能在本地完整运行"}
+{"ts":"2026-12-27T11:47:27.775Z","phase":"sprint","sprint":0,"story":null,"type":"approval.requested","approval":"APR-0001","message":"Waiting for approval: Sprint 0 计划"}
+{"ts":"2026-12-27T11:47:32.717Z","phase":"sprint","sprint":0,"story":null,"type":"approval.approved","approval":"APR-0001","message":"Approved: Sprint 0 计划 (用户在对话中选择：范围到本地骨架，截止日期 2027-01-10)"}
+{"ts":"2026-12-27T11:47:32.758Z","phase":"sprint","sprint":0,"story":null,"type":"sprint.step","step":"implement","message":"Sprint 0: implement"}

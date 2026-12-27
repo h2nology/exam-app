@@ -6,9 +6,9 @@
       "key": "product-goal",
       "title": "Product Goal 和初始 Product Backlog",
       "summary": "确定产品为谁而做、要解决什么问题，并用 Story Mapping 建立第一版 Product Backlog。",
-      "status": "ready",
+      "status": "planned",
       "points": 0,
-      "sprint": null,
+      "sprint": 0,
       "persona": null,
       "activity": null,
       "release": "mvp",
@@ -24,16 +24,16 @@
       ],
       "step": null,
       "createdAt": "2026-12-27T11:43:03.640Z",
-      "updatedAt": "2026-12-27T11:43:03.640Z"
+      "updatedAt": "2026-12-27T11:47:27.728Z"
     },
     {
       "id": "US-002",
       "key": "nfr",
       "title": "非功能需求",
       "summary": "确定产品要做到什么水平：可用性、性能、运维、安全、法规。",
-      "status": "ready",
+      "status": "planned",
       "points": 0,
-      "sprint": null,
+      "sprint": 0,
       "persona": null,
       "activity": null,
       "release": "mvp",
@@ -51,16 +51,16 @@
       ],
       "step": null,
       "createdAt": "2026-12-27T11:43:03.641Z",
-      "updatedAt": "2026-12-27T11:43:03.641Z"
+      "updatedAt": "2026-12-27T11:47:27.728Z"
     },
     {
       "id": "US-003",
       "key": "definitions",
       "title": "Definition of Ready 和 Definition of Done",
       "summary": "和用户确认 Story 满足什么条件才能进入 Sprint，满足什么条件才算完成。",
-      "status": "ready",
+      "status": "planned",
       "points": 0,
-      "sprint": null,
+      "sprint": 0,
       "persona": null,
       "activity": null,
       "release": "mvp",
@@ -78,16 +78,16 @@
       ],
       "step": null,
       "createdAt": "2026-12-27T11:43:03.641Z",
-      "updatedAt": "2026-12-27T11:43:03.641Z"
+      "updatedAt": "2026-12-27T11:47:27.728Z"
     },
     {
       "id": "US-004",
       "key": "constitution",
       "title": "宪法",
       "summary": "记录项目必须始终遵守的规则，以及每条规则的检查方式。",
-      "status": "ready",
+      "status": "planned",
       "points": 0,
-      "sprint": null,
+      "sprint": 0,
       "persona": null,
       "activity": null,
       "release": "mvp",
@@ -103,16 +103,16 @@
       ],
       "step": null,
       "createdAt": "2026-12-27T11:43:03.641Z",
-      "updatedAt": "2026-12-27T11:43:03.641Z"
+      "updatedAt": "2026-12-27T11:47:27.728Z"
     },
     {
       "id": "US-005",
       "key": "tech-selection",
       "title": "仓库组织方式和技术选型",
       "summary": "选择仓库的组织方式和开发产品所用的技术，每个决定写一份 ADR。",
-      "status": "ready",
+      "status": "planned",
       "points": 0,
-      "sprint": null,
+      "sprint": 0,
       "persona": null,
       "activity": null,
       "release": "mvp",
@@ -130,16 +130,16 @@
       ],
       "step": null,
       "createdAt": "2026-12-27T11:43:03.641Z",
-      "updatedAt": "2026-12-27T11:43:03.641Z"
+      "updatedAt": "2026-12-27T11:47:27.728Z"
     },
     {
       "id": "US-006",
       "key": "ui-theme",
       "title": "UI 主题",
       "summary": "选择产品的 UI 组件库和主题，并编写设计系统。",
-      "status": "ready",
+      "status": "planned",
       "points": 0,
-      "sprint": null,
+      "sprint": 0,
       "persona": null,
       "activity": null,
       "release": "mvp",
@@ -157,16 +157,16 @@
       ],
       "step": null,
       "createdAt": "2026-12-27T11:43:03.642Z",
-      "updatedAt": "2026-12-27T11:43:03.642Z"
+      "updatedAt": "2026-12-27T11:47:27.728Z"
     },
     {
       "id": "US-007",
       "key": "architecture",
       "title": "架构、IaC 和架构图",
       "summary": "确定架构。使用云服务时，先编写并验证 IaC，再根据 IaC 画部署图。这一步不做 apply。",
-      "status": "ready",
+      "status": "planned",
       "points": 0,
-      "sprint": null,
+      "sprint": 0,
       "persona": null,
       "activity": null,
       "release": "mvp",
@@ -187,7 +187,7 @@
       ],
       "step": null,
       "createdAt": "2026-12-27T11:43:03.642Z",
-      "updatedAt": "2026-12-27T11:43:03.642Z"
+      "updatedAt": "2026-12-27T11:47:27.728Z"
     },
     {
       "id": "US-008",
@@ -221,9 +221,9 @@
       "key": "skeleton",
       "title": "项目骨架和本地检查",
       "summary": "搭建一个能在本地完整运行的空项目，在此基础上可以开始编写业务代码。",
-      "status": "ready",
+      "status": "planned",
       "points": 0,
-      "sprint": null,
+      "sprint": 0,
       "persona": null,
       "activity": null,
       "release": "mvp",
@@ -246,7 +246,7 @@
       ],
       "step": null,
       "createdAt": "2026-12-27T11:43:03.643Z",
-      "updatedAt": "2026-12-27T11:43:03.643Z"
+      "updatedAt": "2026-12-27T11:47:27.728Z"
     },
     {
       "id": "US-010",

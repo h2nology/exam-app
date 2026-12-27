@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0001",
+  "type": "sprint-plan",
+  "title": "Sprint 0 计划",
+  "summary": "Sprint Goal：产品方向和技术方案已确定，空项目能在本地完整运行。截止日期：2027-01-10。Story（按实施顺序）：US-001、US-002、US-003、US-004、US-005、US-006、US-007、US-009。总点数 0（setup Story 不估点），暂无 Velocity 参考值。留在 Backlog：US-008、US-010、US-011、US-012；因此暂无 CI 和 dev 环境，检查与验收先在本地进行。",
+  "artifacts": [
+    "scrum/sprints/sprint-00/sprint.json"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "用户在对话中选择：范围到本地骨架，截止日期 2027-01-10",
+  "context": {
+    "sprint": 0,
+    "story": null
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T11:47:27.773Z",
+  "decidedAt": "2026-12-27T11:47:32.715Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T11:47:32.715Z"
+}
