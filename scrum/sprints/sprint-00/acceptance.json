@@ -386,7 +386,92 @@
           "note": "内容已直接提交到开发分支 dev；没有需要发布的内容"
         }
       ]
+    },
+    {
+      "id": "US-006",
+      "passed": true,
+      "attempts": 1,
+      "scenarios": [],
+      "criteria": [
+        {
+          "item": "UI 组件库已选定并记录",
+          "passed": true,
+          "note": "shadcn/ui 已由 ADR-0005 选定（APR-0020），并记录在 scrum/config.json 的 uiLibrary"
+        },
+        {
+          "item": "设计工作台（design workbench）能构建出各个候选主题的预览",
+          "passed": true,
+          "note": "验收时重新运行 pnpm build:themes，成功生成 3 个主题的预览"
+        },
+        {
+          "item": "用户已选定主题（theme 类型的审批）",
+          "passed": true,
+          "note": "用户在 dashboard 上通过 APR-0024 选定「清新进阶」（fresh）"
+        },
+        {
+          "item": "scrum/design/design-system.md 描述了选定的主题",
+          "passed": true,
+          "note": "设计系统包含设计原则、token、布局、组件、动画、状态、文字和无障碍，并注明了选定的主题"
+        }
+      ],
+      "dod": [
+        {
+          "item": "满足每一条验收标准：Story 的每个 Gherkin 场景的 E2E 测试都通过，检查清单的每一项都已验证",
+          "passed": true,
+          "note": "4 项检查清单全部通过；没有 Gherkin"
+        },
+        {
+          "item": "逻辑用 TDD 开发，单体测试全部通过，并且工具能测量的每一类单体测试覆盖率（行、分支、函数、语句）都达到或超过阈值（见 scrum/config.json 的 `coverageThreshold`；下限是 80%）",
+          "passed": true,
+          "note": "不适用：design-workbench/ 是设计工具，不是产品代码；没有业务逻辑"
+        },
+        {
+          "item": "静态检查、格式检查和类型检查全部通过",
+          "passed": true,
+          "note": "不适用：design-workbench/ 是设计工具，不是产品代码；已运行 TypeScript 类型检查并通过，lint 和格式检查在 US-009 中建立"
+        },
+        {
+          "item": "代码审查没有未解决的严重问题（Story 改动了代码时）",
+          "passed": true,
+          "note": "不适用：design-workbench/ 是设计工具，不是产品代码；按流程不做代码审查"
+        },
+        {
+          "item": "UI 审查已通过（Story 改动了页面外观时）",
+          "passed": true,
+          "note": "不适用：没有实现产品页面。主题预览已在 3 种宽度和深浅两种模式下检查，无横向溢出，axe 的 WCAG 2.2 AA 自动检查没有发现问题"
+        },
+        {
+          "item": "新增或修改的界面文字都有中文、日文和英文三种版本，切换语言后没有缺漏（Story 改动了界面文字时）",
+          "passed": true,
+          "note": "不适用：没有产品界面文字；预览页的文字仅供选择主题"
+        },
+        {
+          "item": "宪法的检查全部通过",
+          "passed": true,
+          "note": "scrum constitution pending 为空；4 条规则都不适用于 design-workbench/"
+        },
+        {
+          "item": "CI 通过，并且已完成的 Story 的 E2E 测试仍然通过",
+          "passed": true,
+          "note": "不适用：本 Story 只改动 scrum/ 下的文档，没有代码"
+        },
+        {
+          "item": "架构的改动已写成 IaC，并部署到 dev 环境",
+          "passed": true,
+          "note": "不适用：本 Story 只改动 scrum/ 下的文档，没有架构改动"
+        },
+        {
+          "item": "文档已同步（API 定义、DB 设计、ADR、架构图）",
+          "passed": true,
+          "note": "设计系统中的颜色与主题文件一致（脚本核对）；尚无 API、DB 设计和架构图"
+        },
+        {
+          "item": "所有内容已合并到开发分支并发布到对应的环境，并且 E2E 测试在该环境上通过",
+          "passed": true,
+          "note": "内容已直接提交到开发分支 dev；没有需要发布的内容"
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-12-27T14:15:23Z"
+  "updatedAt": "2026-12-27T14:28:49Z"
 }
