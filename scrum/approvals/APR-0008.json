@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0008",
+  "type": "adr",
+  "title": "ADR-0002: 在 AWS 东京区域采用 SPA + serverless API，用 CDK 管理",
+  "summary": "静态 SPA（S3 + CloudFront）+ Lambda API，AWS 东京，CDK 管理。得分 4.75；对手：Next.js SSR on Lambda 3.90。放弃：首次请求可能因冷启动变慢，搜索引擎收录较弱。",
+  "artifacts": [
+    "scrum/tech/adr/ADR-0002-spa-serverless-api.md"
+  ],
+  "options": [],
+  "status": "rejected",
+  "choice": null,
+  "comment": "用户要使用 Fargate，并把预算提高到 1,000 美元",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:02:51.341Z",
+  "decidedAt": "2026-12-27T14:13:56.179Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T14:13:56.179Z"
+}

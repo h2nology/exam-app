@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0010",
+  "type": "adr",
+  "title": "ADR-0004: 前端用 React + Vite，多语言用 i18next",
+  "summary": "React 19 + Vite 8、TanStack Router / Query、i18next。得分 4.70；对手：Vue 3 4.65，几乎同分。放弃：没有统一的官方配套方案。",
+  "artifacts": [
+    "scrum/tech/adr/ADR-0004-frontend-react-vite.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:02:51.436Z",
+  "decidedAt": "2026-12-27T14:13:56.058Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T14:13:56.058Z"
+}

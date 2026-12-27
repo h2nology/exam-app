@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0015",
+  "type": "adr",
+  "title": "ADR-0009: 用 Vitest 做单体测试，用 Playwright + playwright-bdd 做 E2E 测试",
+  "summary": "Vitest 5 做单体测试，Playwright + playwright-bdd 执行 Gherkin，k6 做负载测试。得分 4.55；对手：Cucumber.js + Playwright 3.80。放弃：依赖较小的社区项目。",
+  "artifacts": [
+    "scrum/tech/adr/ADR-0009-testing-vitest-playwright-bdd.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:02:51.660Z",
+  "decidedAt": "2026-12-27T14:13:56.139Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T14:13:56.139Z"
+}

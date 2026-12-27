@@ -65,3 +65,26 @@
 {"ts":"2026-12-27T13:52:56.436Z","phase":"sprint","sprint":0,"story":"US-004","type":"approval.approved","approval":"APR-0005","message":"Approved: 宪法：4 条初始规则"}
 {"ts":"2026-12-27T13:53:07.104Z","phase":"sprint","sprint":0,"story":"US-004","type":"story.step","step":"acceptance","message":"US-004: acceptance"}
 {"ts":"2026-12-27T13:53:07.228Z","phase":"sprint","sprint":0,"story":"US-004","type":"story.status","message":"US-004 in_progress → done"}
+{"ts":"2026-12-27T13:53:21.396Z","phase":"sprint","sprint":0,"story":"US-005","type":"story.status","message":"US-005 planned → in_progress"}
+{"ts":"2026-12-27T13:53:21.438Z","phase":"sprint","sprint":0,"story":"US-005","type":"story.step","step":"work","message":"US-005: work"}
+{"ts":"2026-12-27T13:56:38.206Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0006","message":"Waiting for approval: 技术选型标准"}
+{"ts":"2026-12-27T13:56:59.829Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.approved","approval":"APR-0006","message":"Approved: 技术选型标准"}
+{"ts":"2026-12-27T14:02:51.298Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0007","message":"Waiting for approval: ADR-0001: 用 pnpm workspaces 管理单一仓库"}
+{"ts":"2026-12-27T14:02:51.343Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0008","message":"Waiting for approval: ADR-0002: 在 AWS 东京区域采用 SPA + serverless API，用 CDK 管理"}
+{"ts":"2026-12-27T14:02:51.390Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0009","message":"Waiting for approval: ADR-0003: 后端用 TypeScript + Hono + Zod"}
+{"ts":"2026-12-27T14:02:51.437Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0010","message":"Waiting for approval: ADR-0004: 前端用 React + Vite，多语言用 i18next"}
+{"ts":"2026-12-27T14:02:51.481Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0011","message":"Waiting for approval: ADR-0005: UI 组件库用 Mantine"}
+{"ts":"2026-12-27T14:02:51.524Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0012","message":"Waiting for approval: ADR-0006: 数据库用 DynamoDB"}
+{"ts":"2026-12-27T14:02:51.569Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0013","message":"Waiting for approval: ADR-0007: 用户认证用 Amazon Cognito"}
+{"ts":"2026-12-27T14:02:51.613Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0014","message":"Waiting for approval: ADR-0008: 用 TypeScript 严格模式、ESLint 和 Prettier 保证代码质量"}
+{"ts":"2026-12-27T14:02:51.661Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0015","message":"Waiting for approval: ADR-0009: 用 Vitest 做单体测试，用 Playwright + playwright-bdd 做 E2E 测试"}
+{"ts":"2026-12-27T14:02:51.704Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0016","message":"Waiting for approval: ADR-0010: 用 CloudWatch 和 Powertools 做监控和日志"}
+{"ts":"2026-12-27T14:03:58.853Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.approved","approval":"APR-0007","message":"Approved: ADR-0001: 用 pnpm workspaces 管理单一仓库"}
+{"ts":"2026-12-27T14:13:56.060Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.approved","approval":"APR-0010","message":"Approved: ADR-0004: 前端用 React + Vite，多语言用 i18next"}
+{"ts":"2026-12-27T14:13:56.102Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.approved","approval":"APR-0014","message":"Approved: ADR-0008: 用 TypeScript 严格模式、ESLint 和 Prettier 保证代码质量"}
+{"ts":"2026-12-27T14:13:56.141Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.approved","approval":"APR-0015","message":"Approved: ADR-0009: 用 Vitest 做单体测试，用 Playwright + playwright-bdd 做 E2E 测试"}
+{"ts":"2026-12-27T14:13:56.180Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.rejected","approval":"APR-0008","message":"Rejected: ADR-0002: 在 AWS 东京区域采用 SPA + serverless API，用 CDK 管理 (用户要使用 Fargate，并把预算提高到 1,000 美元)"}
+{"ts":"2026-12-27T14:13:56.219Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.rejected","approval":"APR-0009","message":"Rejected: ADR-0003: 后端用 TypeScript + Hono + Zod (用户同意使用 Hono，但后端改为运行在 Fargate 上，需要按此改写)"}
+{"ts":"2026-12-27T14:13:56.260Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.rejected","approval":"APR-0011","message":"Rejected: ADR-0005: UI 组件库用 Mantine (用户要使用 shadcn/ui)"}
+{"ts":"2026-12-27T14:13:56.302Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.rejected","approval":"APR-0012","message":"Rejected: ADR-0006: 数据库用 DynamoDB (用户选择 Aurora Serverless v2)"}
+{"ts":"2026-12-27T14:13:56.342Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.rejected","approval":"APR-0016","message":"Rejected: ADR-0010: 用 CloudWatch 和 Powertools 做监控和日志 (用户改用 Fargate，面向 Lambda 的 Powertools 不再适用，需要改写)"}

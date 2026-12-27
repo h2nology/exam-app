@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0016",
+  "type": "adr",
+  "title": "ADR-0010: 用 CloudWatch 和 Powertools 做监控和日志",
+  "summary": "CloudWatch + Powertools，告警用 SNS 发邮件，费用告警用 AWS Budgets。得分 4.30；对手：CloudWatch + Sentry 3.55。放弃：前端错误不会自动上报。",
+  "artifacts": [
+    "scrum/tech/adr/ADR-0010-monitoring-cloudwatch.md"
+  ],
+  "options": [],
+  "status": "rejected",
+  "choice": null,
+  "comment": "用户改用 Fargate，面向 Lambda 的 Powertools 不再适用，需要改写",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:02:51.702Z",
+  "decidedAt": "2026-12-27T14:13:56.340Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T14:13:56.340Z"
+}

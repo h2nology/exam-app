@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0014",
+  "type": "adr",
+  "title": "ADR-0008: 用 TypeScript 严格模式、ESLint 和 Prettier 保证代码质量",
+  "summary": "TypeScript 6.0 严格模式、ESLint 10、Prettier 3，强制禁止 any。得分 4.30；对手：Biome 3.95。放弃：检查较慢，暂时不能用 TypeScript 7。",
+  "artifacts": [
+    "scrum/tech/adr/ADR-0008-code-quality-eslint.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:02:51.612Z",
+  "decidedAt": "2026-12-27T14:13:56.101Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T14:13:56.101Z"
+}

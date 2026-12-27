@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0012",
+  "type": "adr",
+  "title": "ADR-0006: 数据库用 DynamoDB",
+  "summary": "DynamoDB 按需模式。得分 4.25；对手：Aurora DSQL 3.70。放弃：不能随意连接和汇总，关键字查找能力有限。",
+  "artifacts": [
+    "scrum/tech/adr/ADR-0006-database-dynamodb.md"
+  ],
+  "options": [],
+  "status": "rejected",
+  "choice": null,
+  "comment": "用户选择 Aurora Serverless v2",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:02:51.523Z",
+  "decidedAt": "2026-12-27T14:13:56.301Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T14:13:56.301Z"
+}

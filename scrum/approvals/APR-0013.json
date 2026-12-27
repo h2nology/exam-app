@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0013",
+  "type": "adr",
+  "title": "ADR-0007: 用户认证用 Amazon Cognito",
+  "summary": "Amazon Cognito Essentials，10,000 名活跃用户以内免费。得分 4.45；对手：Cognito Lite 4.10。放弃：以后换平台时，用户要重设密码。",
+  "artifacts": [
+    "scrum/tech/adr/ADR-0007-auth-cognito.md"
+  ],
+  "options": [],
+  "status": "pending",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:02:51.568Z",
+  "decidedAt": null,
+  "decidedVia": null,
+  "consumedAt": null,
+  "acknowledgedAt": null
+}

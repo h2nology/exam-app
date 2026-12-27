@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0006",
+  "type": "adr",
+  "title": "技术选型标准",
+  "summary": "权重：与项目的匹配度 25%、团队熟悉度 20%、成本 20%、可维护性 15%、安全 10%、可扩展性 5%、与其他选择的配合 5%。限制条件：AWS + CDK、数据放在东京、所有环境合计每月 30 美元以内、许可证允许公开运营、能用 lint 禁止 any。",
+  "artifacts": [
+    "scrum/tech/adr/selection-criteria.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T13:56:38.205Z",
+  "decidedAt": "2026-12-27T13:56:59.827Z",
+  "decidedVia": "dashboard",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T13:57:00.376Z"
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0007",
+  "type": "adr",
+  "title": "ADR-0001: 用 pnpm workspaces 管理单一仓库",
+  "summary": "单一仓库，用 pnpm 12 workspaces 管理。得分 4.65；对手：npm workspaces 4.35。放弃：按仓库分别设置权限。",
+  "artifacts": [
+    "scrum/tech/adr/ADR-0001-monorepo-pnpm.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:02:51.296Z",
+  "decidedAt": "2026-12-27T14:03:58.852Z",
+  "decidedVia": "dashboard",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T14:03:58.981Z"
+}

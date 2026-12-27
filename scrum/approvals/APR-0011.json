@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0011",
+  "type": "adr",
+  "title": "ADR-0005: UI 组件库用 Mantine",
+  "summary": "Mantine 9。得分 4.50；对手：MUI 4.15。放弃：社区较小，以后更换几乎要重写页面。",
+  "artifacts": [
+    "scrum/tech/adr/ADR-0005-ui-mantine.md"
+  ],
+  "options": [],
+  "status": "rejected",
+  "choice": null,
+  "comment": "用户要使用 shadcn/ui",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:02:51.479Z",
+  "decidedAt": "2026-12-27T14:13:56.258Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T14:13:56.258Z"
+}
