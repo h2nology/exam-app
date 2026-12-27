@@ -55,3 +55,11 @@
 {"ts":"2026-12-27T12:07:39.314Z","phase":"sprint","sprint":0,"story":"US-003","type":"approval.approved","approval":"APR-0004","message":"Approved: Definition of Ready 和 Definition of Done"}
 {"ts":"2026-12-27T12:07:50.131Z","phase":"sprint","sprint":0,"story":"US-003","type":"story.step","step":"acceptance","message":"US-003: acceptance"}
 {"ts":"2026-12-27T12:07:50.237Z","phase":"sprint","sprint":0,"story":"US-003","type":"story.status","message":"US-003 in_progress → done"}
+{"ts":"2026-12-27T13:50:16.754Z","phase":"sprint","sprint":0,"story":"US-004","type":"story.status","message":"US-004 planned → in_progress"}
+{"ts":"2026-12-27T13:50:16.795Z","phase":"sprint","sprint":0,"story":"US-004","type":"story.step","step":"work","message":"US-004: work"}
+{"ts":"2026-12-27T13:52:06.327Z","phase":"sprint","sprint":0,"story":"US-004","type":"constitution.added","message":"Constitution: added rule R-001: 交卷前不泄露答案"}
+{"ts":"2026-12-27T13:52:06.367Z","phase":"sprint","sprint":0,"story":"US-004","type":"constitution.added","message":"Constitution: added rule R-002: 日志不含敏感信息"}
+{"ts":"2026-12-27T13:52:06.404Z","phase":"sprint","sprint":0,"story":"US-004","type":"constitution.added","message":"Constitution: added rule R-003: 界面文字不写死"}
+{"ts":"2026-12-27T13:52:06.442Z","phase":"sprint","sprint":0,"story":"US-004","type":"constitution.added","message":"Constitution: added rule R-004: 服务器端校验权限"}
+{"ts":"2026-12-27T13:52:06.565Z","phase":"sprint","sprint":0,"story":"US-004","type":"approval.requested","approval":"APR-0005","message":"Waiting for approval: 宪法：4 条初始规则"}
+{"ts":"2026-12-27T13:52:56.436Z","phase":"sprint","sprint":0,"story":"US-004","type":"approval.approved","approval":"APR-0005","message":"Approved: 宪法：4 条初始规则"}
