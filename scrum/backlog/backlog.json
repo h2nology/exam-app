@@ -31,7 +31,7 @@
       "key": "nfr",
       "title": "非功能需求",
       "summary": "确定产品要做到什么水平：可用性、性能、运维、安全、法规。",
-      "status": "in_progress",
+      "status": "done",
       "points": 0,
       "sprint": 0,
       "persona": null,
@@ -49,9 +49,9 @@
         "work",
         "acceptance"
       ],
-      "step": "work",
+      "step": null,
       "createdAt": "2026-12-27T11:43:03.641Z",
-      "updatedAt": "2026-12-27T11:58:28.133Z"
+      "updatedAt": "2026-12-27T12:04:45.583Z"
     },
     {
       "id": "US-003",

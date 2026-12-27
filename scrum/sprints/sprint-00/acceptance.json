@@ -76,7 +76,77 @@
           "note": "内容已直接提交到开发分支 dev；没有需要发布的内容"
         }
       ]
+    },
+    {
+      "id": "US-002",
+      "passed": true,
+      "attempts": 1,
+      "scenarios": [],
+      "criteria": [
+        {
+          "item": "scrum/product/nfr.md 涵盖可用性、性能和扩展性、运维、安全、法规和标准，每项都有可衡量的目标，或者写明“不需要”及理由",
+          "passed": true,
+          "note": "5 个类别都已涵盖，共 35 项，每项都有目标、依据和验证方法；不需要的项目写明了理由"
+        },
+        {
+          "item": "用户已批准（nfr 类型的审批）",
+          "passed": true,
+          "note": "APR-0003 已由用户在 dashboard 批准；批准后只更新了状态标记，目标值没有改动"
+        }
+      ],
+      "dod": [
+        {
+          "item": "满足每一条验收标准：Story 的每个 Gherkin 场景的 E2E 测试都通过，检查清单的每一项都已验证",
+          "passed": true,
+          "note": "2 项检查清单全部通过；没有 Gherkin"
+        },
+        {
+          "item": "逻辑用 TDD 开发，单体测试全部通过，并且工具能测量的每一类单体测试覆盖率（行、分支、函数、语句）都达到或超过阈值（见 scrum/config.json 的 `coverageThreshold`；下限是 80%）",
+          "passed": true,
+          "note": "不适用：本 Story 只改动 scrum/ 下的文档，没有逻辑"
+        },
+        {
+          "item": "静态检查、格式检查和类型检查全部通过",
+          "passed": true,
+          "note": "不适用：本 Story 只改动 scrum/ 下的文档，没有代码"
+        },
+        {
+          "item": "代码审查没有未解决的严重问题（Story 改动了代码时）",
+          "passed": true,
+          "note": "不适用：本 Story 只改动 scrum/ 下的文档，没有代码"
+        },
+        {
+          "item": "UI 审查已通过（Story 改动了页面外观时）",
+          "passed": true,
+          "note": "不适用：本 Story 只改动 scrum/ 下的文档，没有页面改动"
+        },
+        {
+          "item": "宪法的检查全部通过",
+          "passed": true,
+          "note": "宪法目前没有规则（US-004 尚未完成）"
+        },
+        {
+          "item": "CI 通过，并且已完成的 Story 的 E2E 测试仍然通过",
+          "passed": true,
+          "note": "不适用：本 Story 只改动 scrum/ 下的文档，没有代码"
+        },
+        {
+          "item": "架构的改动已写成 IaC，并部署到 dev 环境",
+          "passed": true,
+          "note": "不适用：本 Story 只改动 scrum/ 下的文档，没有架构改动"
+        },
+        {
+          "item": "文档已同步（API 定义、DB 设计、ADR、架构图）",
+          "passed": true,
+          "note": "nfr.md、Story Map 和 Backlog 一致；尚无 API、DB、ADR 和架构图"
+        },
+        {
+          "item": "所有内容已合并到开发分支并发布到对应的环境，并且 E2E 测试在该环境上通过",
+          "passed": true,
+          "note": "内容已直接提交到开发分支 dev；没有需要发布的内容"
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-12-27T11:57:40Z"
+  "updatedAt": "2026-12-27T12:04:45Z"
 }

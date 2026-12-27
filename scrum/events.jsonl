@@ -47,3 +47,5 @@
 {"ts":"2026-12-27T12:04:24.589Z","phase":"sprint","sprint":0,"story":"US-002","type":"approval.approved","approval":"APR-0003","message":"Approved: 非功能需求"}
 {"ts":"2026-12-27T12:04:45.259Z","phase":"sprint","sprint":0,"story":"US-044","type":"backlog.added","message":"Added to the Backlog: US-044 查看隐私政策、使用条款和联系方式"}
 {"ts":"2026-12-27T12:04:45.336Z","phase":"sprint","sprint":0,"story":"US-002","type":"backlog.reordered","message":"Reordered the Backlog"}
+{"ts":"2026-12-27T12:04:45.477Z","phase":"sprint","sprint":0,"story":"US-002","type":"story.step","step":"acceptance","message":"US-002: acceptance"}
+{"ts":"2026-12-27T12:04:45.585Z","phase":"sprint","sprint":0,"story":"US-002","type":"story.status","message":"US-002 in_progress → done"}
