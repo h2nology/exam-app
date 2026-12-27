@@ -31,7 +31,7 @@
       "key": "nfr",
       "title": "非功能需求",
       "summary": "确定产品要做到什么水平：可用性、性能、运维、安全、法规。",
-      "status": "planned",
+      "status": "in_progress",
       "points": 0,
       "sprint": 0,
       "persona": null,
@@ -49,9 +49,9 @@
         "work",
         "acceptance"
       ],
-      "step": null,
+      "step": "work",
       "createdAt": "2026-12-27T11:43:03.641Z",
-      "updatedAt": "2026-12-27T11:47:27.728Z"
+      "updatedAt": "2026-12-27T11:58:28.133Z"
     },
     {
       "id": "US-003",
@@ -760,6 +760,30 @@
       "step": null,
       "createdAt": "2026-12-27T11:54:39.317Z",
       "updatedAt": "2026-12-27T11:54:39.318Z"
+    },
+    {
+      "id": "US-044",
+      "title": "查看隐私政策、使用条款和联系方式",
+      "summary": "用户在注册前就能查看隐私政策、使用条款、联系方式，以及本产品与 AWS 无关的声明",
+      "status": "draft",
+      "points": null,
+      "sprint": null,
+      "persona": "examinee",
+      "activity": "使用账号",
+      "release": "mvp",
+      "type": null,
+      "changes": null,
+      "hasUi": null,
+      "pages": [],
+      "dependsOn": [],
+      "nfr": [
+        "NFR-REG-05",
+        "NFR-REG-06"
+      ],
+      "steps": null,
+      "step": null,
+      "createdAt": "2026-12-27T12:04:45.257Z",
+      "updatedAt": "2026-12-27T12:04:45.296Z"
     },
     {
       "id": "US-033",

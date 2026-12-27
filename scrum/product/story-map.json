@@ -22,7 +22,8 @@
           "id": "account-1",
           "title": "注册",
           "stories": [
-            "US-013"
+            "US-013",
+            "US-044"
           ]
         },
         {

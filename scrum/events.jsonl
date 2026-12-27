@@ -41,3 +41,9 @@
 {"ts":"2026-12-27T11:57:24.552Z","phase":"sprint","sprint":0,"story":"US-001","type":"approval.approved","approval":"APR-0002","message":"Approved: Product Goal 和初始 Product Backlog"}
 {"ts":"2026-12-27T11:57:40.438Z","phase":"sprint","sprint":0,"story":"US-001","type":"story.step","step":"acceptance","message":"US-001: acceptance"}
 {"ts":"2026-12-27T11:57:40.551Z","phase":"sprint","sprint":0,"story":"US-001","type":"story.status","message":"US-001 in_progress → done"}
+{"ts":"2026-12-27T11:58:28.093Z","phase":"sprint","sprint":0,"story":"US-002","type":"story.status","message":"US-002 planned → in_progress"}
+{"ts":"2026-12-27T11:58:28.136Z","phase":"sprint","sprint":0,"story":"US-002","type":"story.step","step":"work","message":"US-002: work"}
+{"ts":"2026-12-27T12:03:07.285Z","phase":"sprint","sprint":0,"story":"US-002","type":"approval.requested","approval":"APR-0003","message":"Waiting for approval: 非功能需求"}
+{"ts":"2026-12-27T12:04:24.589Z","phase":"sprint","sprint":0,"story":"US-002","type":"approval.approved","approval":"APR-0003","message":"Approved: 非功能需求"}
+{"ts":"2026-12-27T12:04:45.259Z","phase":"sprint","sprint":0,"story":"US-044","type":"backlog.added","message":"Added to the Backlog: US-044 查看隐私政策、使用条款和联系方式"}
+{"ts":"2026-12-27T12:04:45.336Z","phase":"sprint","sprint":0,"story":"US-002","type":"backlog.reordered","message":"Reordered the Backlog"}

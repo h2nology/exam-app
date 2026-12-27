@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0003",
+  "type": "nfr",
+  "title": "非功能需求",
+  "summary": "对成本和架构影响最大的几项：所有环境合计每月 30 美元以内；月可用率 99.5%、RTO 8 小时、RPO 24 小时；用户数据存放在东京；注册 1,000 人、同时在线 50 人。待确认的假设：预算按所有环境合计计算、管理员必须使用多因素认证、初期不使用收费 WAF、删除请求 30 天内处理、日志保留 90 天、无障碍以 WCAG 2.2 AA 为目标等，表中标为「假设，待确认」。批准即表示接受这些建议值。",
+  "artifacts": [
+    "scrum/product/nfr.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-002"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T12:03:07.283Z",
+  "decidedAt": "2026-12-27T12:04:24.587Z",
+  "decidedVia": "dashboard",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T12:04:25.550Z"
+}
