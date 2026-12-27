@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0024",
+  "type": "theme",
+  "title": "选择 UI 主题",
+  "summary": "三个方向，都用真实的 shadcn/ui 组件制作，支持深浅两种模式：跃动（紫色、大圆角、动画略带回弹，成就感最强）；清新进阶（青绿色、平整留白，最适合长时间答题和管理题库）；闯关卡片（粗线条、硬投影、蓝黄对比，个性最鲜明）。可以选一个，也可以驳回并说明想要的方向。",
+  "artifacts": [],
+  "options": [
+    {
+      "id": "spark",
+      "label": "跃动",
+      "artifact": "scrum/design/themes/spark.html"
+    },
+    {
+      "id": "fresh",
+      "label": "清新进阶",
+      "artifact": "scrum/design/themes/fresh.html"
+    },
+    {
+      "id": "pop",
+      "label": "闯关卡片",
+      "artifact": "scrum/design/themes/pop.html"
+    }
+  ],
+  "status": "approved",
+  "choice": "fresh",
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-006"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:24:19.018Z",
+  "decidedAt": "2026-12-27T14:27:46.232Z",
+  "decidedVia": "dashboard",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T14:27:46.487Z"
+}

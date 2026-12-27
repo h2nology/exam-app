@@ -107,3 +107,6 @@
 {"ts":"2026-12-27T14:15:23.738Z","phase":"sprint","sprint":0,"story":"US-005","type":"story.status","message":"US-005 in_progress → done"}
 {"ts":"2026-12-27T14:17:02.477Z","phase":"sprint","sprint":0,"story":"US-006","type":"story.status","message":"US-006 planned → in_progress"}
 {"ts":"2026-12-27T14:17:02.517Z","phase":"sprint","sprint":0,"story":"US-006","type":"story.step","step":"work","message":"US-006: work"}
+{"ts":"2026-12-27T14:24:19.019Z","phase":"sprint","sprint":0,"story":"US-006","type":"approval.requested","approval":"APR-0024","message":"Waiting for approval: 选择 UI 主题"}
+{"ts":"2026-12-27T14:27:46.233Z","phase":"sprint","sprint":0,"story":"US-006","type":"approval.approved","approval":"APR-0024","message":"Approved: 选择 UI 主题"}
+{"ts":"2026-12-27T14:28:34.604Z","phase":"sprint","sprint":0,"story":"US-006","type":"design","message":"UI theme decided: 清新进阶 (fresh)"}
