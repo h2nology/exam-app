@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0023",
+  "type": "adr",
+  "title": "ADR-0011: 数据访问用 Drizzle ORM",
+  "summary": "新增：Drizzle ORM 0.45 + pg，迁移用 drizzle-kit。得分 4.35，最高；对手：Prisma 4.00。放弃：尚未发布 1.0，升级时可能要改代码。",
+  "artifacts": [
+    "scrum/tech/adr/ADR-0011-data-access-drizzle.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:14:08.715Z",
+  "decidedAt": "2026-12-27T14:15:14.435Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T14:15:14.435Z"
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0017",
+  "type": "nfr",
+  "title": "预算提高到每月 1,000 美元，并更新相关的非功能需求",
+  "summary": "把「1000 美元」理解为所有环境合计的每月上限。改动：NFR-OPS-01（上限 30 → 1,000 美元，在 400、800、1,000 美元时告警）；NFR-PERF-04 删去冷启动；NFR-AVL-05 和 NFR-SEC-09 更新依据，仍为单一区域、初期不用收费 WAF；更新「对架构的影响」；选型标准的预算限制同步修改，权重不变。其他目标不变。",
+  "artifacts": [
+    "scrum/product/nfr.md",
+    "scrum/tech/adr/selection-criteria.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "用户确认：1000美元是指每月",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:14:08.462Z",
+  "decidedAt": "2026-12-27T14:15:13.950Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T14:15:13.950Z"
+}

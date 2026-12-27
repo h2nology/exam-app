@@ -88,3 +88,18 @@
 {"ts":"2026-12-27T14:13:56.260Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.rejected","approval":"APR-0011","message":"Rejected: ADR-0005: UI 组件库用 Mantine (用户要使用 shadcn/ui)"}
 {"ts":"2026-12-27T14:13:56.302Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.rejected","approval":"APR-0012","message":"Rejected: ADR-0006: 数据库用 DynamoDB (用户选择 Aurora Serverless v2)"}
 {"ts":"2026-12-27T14:13:56.342Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.rejected","approval":"APR-0016","message":"Rejected: ADR-0010: 用 CloudWatch 和 Powertools 做监控和日志 (用户改用 Fargate，面向 Lambda 的 Powertools 不再适用，需要改写)"}
+{"ts":"2026-12-27T14:14:08.464Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0017","message":"Waiting for approval: 预算提高到每月 1,000 美元，并更新相关的非功能需求"}
+{"ts":"2026-12-27T14:14:08.507Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0018","message":"Waiting for approval: ADR-0002: 在 AWS 东京区域采用 SPA + Fargate API，用 CDK 管理"}
+{"ts":"2026-12-27T14:14:08.548Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0019","message":"Waiting for approval: ADR-0003: 后端用 TypeScript + Hono + Zod"}
+{"ts":"2026-12-27T14:14:08.589Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0020","message":"Waiting for approval: ADR-0005: UI 组件用 shadcn/ui + Tailwind CSS"}
+{"ts":"2026-12-27T14:14:08.631Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0021","message":"Waiting for approval: ADR-0006: 数据库用 Aurora Serverless v2（PostgreSQL）"}
+{"ts":"2026-12-27T14:14:08.673Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0022","message":"Waiting for approval: ADR-0010: 用 CloudWatch 和 pino 做监控和日志"}
+{"ts":"2026-12-27T14:14:08.717Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.requested","approval":"APR-0023","message":"Waiting for approval: ADR-0011: 数据访问用 Drizzle ORM"}
+{"ts":"2026-12-27T14:15:13.871Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.approved","approval":"APR-0013","message":"Approved: ADR-0007: 用户认证用 Amazon Cognito"}
+{"ts":"2026-12-27T14:15:13.951Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.approved","approval":"APR-0017","message":"Approved: 预算提高到每月 1,000 美元，并更新相关的非功能需求 (用户确认：1000美元是指每月)"}
+{"ts":"2026-12-27T14:15:14.031Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.approved","approval":"APR-0018","message":"Approved: ADR-0002: 在 AWS 东京区域采用 SPA + Fargate API，用 CDK 管理"}
+{"ts":"2026-12-27T14:15:14.112Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.approved","approval":"APR-0019","message":"Approved: ADR-0003: 后端用 TypeScript + Hono + Zod"}
+{"ts":"2026-12-27T14:15:14.194Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.approved","approval":"APR-0020","message":"Approved: ADR-0005: UI 组件用 shadcn/ui + Tailwind CSS"}
+{"ts":"2026-12-27T14:15:14.277Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.approved","approval":"APR-0021","message":"Approved: ADR-0006: 数据库用 Aurora Serverless v2（PostgreSQL）"}
+{"ts":"2026-12-27T14:15:14.356Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.approved","approval":"APR-0022","message":"Approved: ADR-0010: 用 CloudWatch 和 pino 做监控和日志"}
+{"ts":"2026-12-27T14:15:14.436Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.approved","approval":"APR-0023","message":"Approved: ADR-0011: 数据访问用 Drizzle ORM"}

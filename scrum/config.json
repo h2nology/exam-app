@@ -4,7 +4,7 @@
   "language": "zh-CN",
   "coverageThreshold": 80,
   "hasUi": true,
-  "usesCloud": null,
+  "usesCloud": true,
   "branches": [
     {
       "name": "dev",

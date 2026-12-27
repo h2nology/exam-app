@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0020",
+  "type": "adr",
+  "title": "ADR-0005: UI 组件用 shadcn/ui + Tailwind CSS",
+  "summary": "shadcn/ui + Tailwind CSS 4，配合 React Hook Form 和 TanStack Table。用户指定。得分 3.65，Mantine 为 4.50（开箱即用）。放弃：组件代码要自己维护和更新。",
+  "artifacts": [
+    "scrum/tech/adr/ADR-0005-ui-shadcn.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:14:08.588Z",
+  "decidedAt": "2026-12-27T14:15:14.192Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T14:15:14.192Z"
+}

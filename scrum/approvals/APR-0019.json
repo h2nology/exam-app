@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0019",
+  "type": "adr",
+  "title": "ADR-0003: 后端用 TypeScript + Hono + Zod",
+  "summary": "TypeScript 6.0、Node.js 26 LTS、Hono 5、Zod 4，运行在 Fargate 上。用户指定 Hono。得分 4.40，Fastify 为 4.65（更成熟）。放弃：Hono 5.0 刚发布，成熟度较低。",
+  "artifacts": [
+    "scrum/tech/adr/ADR-0003-backend-hono.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:14:08.547Z",
+  "decidedAt": "2026-12-27T14:15:14.110Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T14:15:14.110Z"
+}

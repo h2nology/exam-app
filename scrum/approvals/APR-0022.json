@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0022",
+  "type": "adr",
+  "title": "ADR-0010: 用 CloudWatch 和 pino 做监控和日志",
+  "summary": "CloudWatch + pino，自动遮盖敏感字段，告警用 SNS 发邮件。得分 4.30，最高；对手：CloudWatch + Sentry 3.55。放弃：前端错误不会自动上报。",
+  "artifacts": [
+    "scrum/tech/adr/ADR-0010-monitoring-cloudwatch.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:14:08.672Z",
+  "decidedAt": "2026-12-27T14:15:14.354Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T14:15:14.354Z"
+}

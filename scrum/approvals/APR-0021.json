@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0021",
+  "type": "adr",
+  "title": "ADR-0006: 数据库用 Aurora Serverless v2（PostgreSQL）",
+  "summary": "Aurora Serverless v2，PostgreSQL 17。prod 最小 0.5 ACU，不暂停；dev、test 空闲时自动暂停。用户指定。得分 3.90，DynamoDB 为 4.25（主要赢在费用）。放弃：prod 每月至少约 55 美元，dev、test 恢复要等约 15 秒。",
+  "artifacts": [
+    "scrum/tech/adr/ADR-0006-database-aurora-serverless-v2.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-005"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T14:14:08.630Z",
+  "decidedAt": "2026-12-27T14:15:14.276Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T14:15:14.276Z"
+}

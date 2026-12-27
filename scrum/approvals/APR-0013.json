@@ -8,7 +8,7 @@
     "scrum/tech/adr/ADR-0007-auth-cognito.md"
   ],
   "options": [],
-  "status": "pending",
+  "status": "approved",
   "choice": null,
   "comment": "",
   "context": {
@@ -17,8 +17,8 @@
   },
   "payload": {},
   "requestedAt": "2026-12-27T14:02:51.568Z",
-  "decidedAt": null,
-  "decidedVia": null,
+  "decidedAt": "2026-12-27T14:15:13.870Z",
+  "decidedVia": "chat",
   "consumedAt": null,
-  "acknowledgedAt": null
+  "acknowledgedAt": "2026-12-27T14:15:13.870Z"
 }
