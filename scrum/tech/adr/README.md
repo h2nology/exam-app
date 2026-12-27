@@ -15,3 +15,8 @@
 | [ADR-0009](ADR-0009-testing-vitest-playwright-bdd.md) | 用 Vitest 做单体测试，用 Playwright + playwright-bdd 做 E2E 测试 | Accepted |
 | [ADR-0010](ADR-0010-monitoring-cloudwatch.md) | 用 CloudWatch 和 pino 做监控和日志 | Accepted |
 | [ADR-0011](ADR-0011-data-access-drizzle.md) | 数据访问用 Drizzle ORM | Accepted |
+| [ADR-0012](ADR-0012-network-redundancy.md) | 只公开 CloudFront，prod 全部冗余 | Accepted |
+| [ADR-0013](ADR-0013-environments-accounts.md) | dev 和 test 共用 AWS 账号，prod 单独 | Accepted |
+| [ADR-0014](ADR-0014-login-design.md) | 两个用户池、托管登录页面和 HttpOnly Cookie | Accepted |
+| [ADR-0015](ADR-0015-code-structure.md) | 后端轻量分层，测试放在单独的 tests 目录 | Accepted |
+| [ADR-0016](ADR-0016-external-monitoring.md) | 用 Route 53 健康检查从外部监控 prod | Accepted |

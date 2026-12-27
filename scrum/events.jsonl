@@ -112,3 +112,5 @@
 {"ts":"2026-12-27T14:28:34.604Z","phase":"sprint","sprint":0,"story":"US-006","type":"design","message":"UI theme decided: 清新进阶 (fresh)"}
 {"ts":"2026-12-27T14:28:47.567Z","phase":"sprint","sprint":0,"story":"US-006","type":"story.step","step":"acceptance","message":"US-006: acceptance"}
 {"ts":"2026-12-27T14:28:49.532Z","phase":"sprint","sprint":0,"story":"US-006","type":"story.status","message":"US-006 in_progress → done"}
+{"ts":"2026-12-27T14:30:16.641Z","phase":"sprint","sprint":0,"story":"US-007","type":"story.status","message":"US-007 planned → in_progress"}
+{"ts":"2026-12-27T14:30:16.704Z","phase":"sprint","sprint":0,"story":"US-007","type":"story.step","step":"work","message":"US-007: work"}

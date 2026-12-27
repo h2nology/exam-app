@@ -164,7 +164,7 @@
       "key": "architecture",
       "title": "架构、IaC 和架构图",
       "summary": "确定架构。使用云服务时，先编写并验证 IaC，再根据 IaC 画部署图。这一步不做 apply。",
-      "status": "planned",
+      "status": "in_progress",
       "points": 0,
       "sprint": 0,
       "persona": null,
@@ -185,9 +185,9 @@
         "code-review",
         "acceptance"
       ],
-      "step": null,
+      "step": "work",
       "createdAt": "2026-12-27T11:43:03.642Z",
-      "updatedAt": "2026-12-27T11:47:27.728Z"
+      "updatedAt": "2026-12-27T14:30:16.701Z"
     },
     {
       "id": "US-008",
