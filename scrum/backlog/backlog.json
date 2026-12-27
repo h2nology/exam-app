@@ -110,7 +110,7 @@
       "key": "tech-selection",
       "title": "仓库组织方式和技术选型",
       "summary": "选择仓库的组织方式和开发产品所用的技术，每个决定写一份 ADR。",
-      "status": "in_progress",
+      "status": "done",
       "points": 0,
       "sprint": 0,
       "persona": null,
@@ -128,9 +128,9 @@
         "work",
         "acceptance"
       ],
-      "step": "work",
+      "step": null,
       "createdAt": "2026-12-27T11:43:03.641Z",
-      "updatedAt": "2026-12-27T13:53:21.435Z"
+      "updatedAt": "2026-12-27T14:15:23.736Z"
     },
     {
       "id": "US-006",
