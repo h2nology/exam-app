@@ -63,3 +63,5 @@
 {"ts":"2026-12-27T13:52:06.442Z","phase":"sprint","sprint":0,"story":"US-004","type":"constitution.added","message":"Constitution: added rule R-004: 服务器端校验权限"}
 {"ts":"2026-12-27T13:52:06.565Z","phase":"sprint","sprint":0,"story":"US-004","type":"approval.requested","approval":"APR-0005","message":"Waiting for approval: 宪法：4 条初始规则"}
 {"ts":"2026-12-27T13:52:56.436Z","phase":"sprint","sprint":0,"story":"US-004","type":"approval.approved","approval":"APR-0005","message":"Approved: 宪法：4 条初始规则"}
+{"ts":"2026-12-27T13:53:07.104Z","phase":"sprint","sprint":0,"story":"US-004","type":"story.step","step":"acceptance","message":"US-004: acceptance"}
+{"ts":"2026-12-27T13:53:07.228Z","phase":"sprint","sprint":0,"story":"US-004","type":"story.status","message":"US-004 in_progress → done"}

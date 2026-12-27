@@ -85,7 +85,7 @@
       "key": "constitution",
       "title": "宪法",
       "summary": "记录项目必须始终遵守的规则，以及每条规则的检查方式。",
-      "status": "in_progress",
+      "status": "done",
       "points": 0,
       "sprint": 0,
       "persona": null,
@@ -101,9 +101,9 @@
         "work",
         "acceptance"
       ],
-      "step": "work",
+      "step": null,
       "createdAt": "2026-12-27T11:43:03.641Z",
-      "updatedAt": "2026-12-27T13:50:16.793Z"
+      "updatedAt": "2026-12-27T13:53:07.226Z"
     },
     {
       "id": "US-005",
