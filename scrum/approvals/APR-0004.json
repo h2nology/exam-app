@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0004",
+  "type": "definitions",
+  "title": "Definition of Ready 和 Definition of Done",
+  "summary": "Definition of Ready 保持默认的 9 项。Definition of Done 共 11 项：默认 10 项，加上「界面文字中、日、英三语齐全」。单体测试覆盖率的门槛为 80%，行、分支、函数、语句每一类都要达到。",
+  "artifacts": [
+    "scrum/governance/definition-of-ready.md",
+    "scrum/governance/definition-of-done.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-003"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T12:07:18.599Z",
+  "decidedAt": "2026-12-27T12:07:39.312Z",
+  "decidedVia": "dashboard",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T12:07:39.794Z"
+}

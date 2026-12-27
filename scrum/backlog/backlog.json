@@ -58,7 +58,7 @@
       "key": "definitions",
       "title": "Definition of Ready 和 Definition of Done",
       "summary": "和用户确认 Story 满足什么条件才能进入 Sprint，满足什么条件才算完成。",
-      "status": "planned",
+      "status": "in_progress",
       "points": 0,
       "sprint": 0,
       "persona": null,
@@ -76,9 +76,9 @@
         "work",
         "acceptance"
       ],
-      "step": null,
+      "step": "work",
       "createdAt": "2026-12-27T11:43:03.641Z",
-      "updatedAt": "2026-12-27T11:47:27.728Z"
+      "updatedAt": "2026-12-27T12:05:01.214Z"
     },
     {
       "id": "US-004",

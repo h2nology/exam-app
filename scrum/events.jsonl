@@ -49,3 +49,7 @@
 {"ts":"2026-12-27T12:04:45.336Z","phase":"sprint","sprint":0,"story":"US-002","type":"backlog.reordered","message":"Reordered the Backlog"}
 {"ts":"2026-12-27T12:04:45.477Z","phase":"sprint","sprint":0,"story":"US-002","type":"story.step","step":"acceptance","message":"US-002: acceptance"}
 {"ts":"2026-12-27T12:04:45.585Z","phase":"sprint","sprint":0,"story":"US-002","type":"story.status","message":"US-002 in_progress → done"}
+{"ts":"2026-12-27T12:05:01.175Z","phase":"sprint","sprint":0,"story":"US-003","type":"story.status","message":"US-003 planned → in_progress"}
+{"ts":"2026-12-27T12:05:01.216Z","phase":"sprint","sprint":0,"story":"US-003","type":"story.step","step":"work","message":"US-003: work"}
+{"ts":"2026-12-27T12:07:18.600Z","phase":"sprint","sprint":0,"story":"US-003","type":"approval.requested","approval":"APR-0004","message":"Waiting for approval: Definition of Ready 和 Definition of Done"}
+{"ts":"2026-12-27T12:07:39.314Z","phase":"sprint","sprint":0,"story":"US-003","type":"approval.approved","approval":"APR-0004","message":"Approved: Definition of Ready 和 Definition of Done"}
