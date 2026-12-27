@@ -1,5 +1,191 @@
 {
   "schemaVersion": 1,
-  "personas": [],
-  "activities": []
+  "personas": [
+    {
+      "id": "examinee",
+      "name": "考生",
+      "description": "正在备考 AWS 认证的人"
+    },
+    {
+      "id": "author",
+      "name": "题库管理员",
+      "description": "编写、校对和发布多语言题目的人"
+    }
+  ],
+  "activities": [
+    {
+      "id": "account",
+      "title": "使用账号",
+      "persona": "examinee",
+      "steps": [
+        {
+          "id": "account-1",
+          "title": "注册",
+          "stories": [
+            "US-013"
+          ]
+        },
+        {
+          "id": "account-2",
+          "title": "登录和退出",
+          "stories": [
+            "US-014",
+            "US-042"
+          ]
+        },
+        {
+          "id": "account-3",
+          "title": "管理账号",
+          "stories": [
+            "US-032",
+            "US-043"
+          ]
+        },
+        {
+          "id": "account-4",
+          "title": "设置语言",
+          "stories": [
+            "US-031"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practice",
+      "title": "刷题练习",
+      "persona": "examinee",
+      "steps": [
+        {
+          "id": "practice-1",
+          "title": "选择题目",
+          "stories": [
+            "US-018"
+          ]
+        },
+        {
+          "id": "practice-2",
+          "title": "作答",
+          "stories": [
+            "US-019"
+          ]
+        },
+        {
+          "id": "practice-3",
+          "title": "查看解析",
+          "stories": [
+            "US-020",
+            "US-038"
+          ]
+        },
+        {
+          "id": "practice-4",
+          "title": "对照语言",
+          "stories": [
+            "US-021",
+            "US-035"
+          ]
+        },
+        {
+          "id": "practice-5",
+          "title": "复习",
+          "stories": [
+            "US-033",
+            "US-037"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mock",
+      "title": "参加模拟考试",
+      "persona": "examinee",
+      "steps": [
+        {
+          "id": "mock-1",
+          "title": "开始考试",
+          "stories": [
+            "US-022",
+            "US-041"
+          ]
+        },
+        {
+          "id": "mock-2",
+          "title": "答题",
+          "stories": [
+            "US-023",
+            "US-028",
+            "US-036"
+          ]
+        },
+        {
+          "id": "mock-3",
+          "title": "交卷",
+          "stories": [
+            "US-024",
+            "US-025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "result",
+      "title": "查看结果",
+      "persona": "examinee",
+      "steps": [
+        {
+          "id": "result-1",
+          "title": "查看成绩",
+          "stories": [
+            "US-026",
+            "US-034"
+          ]
+        },
+        {
+          "id": "result-2",
+          "title": "回顾题目",
+          "stories": [
+            "US-027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bank",
+      "title": "管理题库",
+      "persona": "author",
+      "steps": [
+        {
+          "id": "bank-1",
+          "title": "进入后台",
+          "stories": [
+            "US-015"
+          ]
+        },
+        {
+          "id": "bank-2",
+          "title": "准备题目",
+          "stories": [
+            "US-016",
+            "US-030"
+          ]
+        },
+        {
+          "id": "bank-3",
+          "title": "发布题目",
+          "stories": [
+            "US-017"
+          ]
+        },
+        {
+          "id": "bank-4",
+          "title": "维护题库",
+          "stories": [
+            "US-029",
+            "US-039",
+            "US-040"
+          ]
+        }
+      ]
+    }
+  ]
 }

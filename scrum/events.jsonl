@@ -4,3 +4,38 @@
 {"ts":"2026-12-27T11:47:27.775Z","phase":"sprint","sprint":0,"story":null,"type":"approval.requested","approval":"APR-0001","message":"Waiting for approval: Sprint 0 计划"}
 {"ts":"2026-12-27T11:47:32.717Z","phase":"sprint","sprint":0,"story":null,"type":"approval.approved","approval":"APR-0001","message":"Approved: Sprint 0 计划 (用户在对话中选择：范围到本地骨架，截止日期 2027-01-10)"}
 {"ts":"2026-12-27T11:47:32.758Z","phase":"sprint","sprint":0,"story":null,"type":"sprint.step","step":"implement","message":"Sprint 0: implement"}
+{"ts":"2026-12-27T11:48:54.112Z","phase":"sprint","sprint":0,"story":"US-001","type":"story.status","message":"US-001 planned → in_progress"}
+{"ts":"2026-12-27T11:48:54.154Z","phase":"sprint","sprint":0,"story":"US-001","type":"story.step","step":"work","message":"US-001: work"}
+{"ts":"2026-12-27T11:54:38.536Z","phase":"sprint","sprint":0,"story":"US-013","type":"backlog.added","message":"Added to the Backlog: US-013 用邮箱注册账号"}
+{"ts":"2026-12-27T11:54:38.576Z","phase":"sprint","sprint":0,"story":"US-014","type":"backlog.added","message":"Added to the Backlog: US-014 登录和退出"}
+{"ts":"2026-12-27T11:54:38.618Z","phase":"sprint","sprint":0,"story":"US-015","type":"backlog.added","message":"Added to the Backlog: US-015 只有题库管理员能进入管理后台"}
+{"ts":"2026-12-27T11:54:38.657Z","phase":"sprint","sprint":0,"story":"US-016","type":"backlog.added","message":"Added to the Backlog: US-016 录入多语言题目"}
+{"ts":"2026-12-27T11:54:38.696Z","phase":"sprint","sprint":0,"story":"US-017","type":"backlog.added","message":"Added to the Backlog: US-017 发布和下架题目"}
+{"ts":"2026-12-27T11:54:38.738Z","phase":"sprint","sprint":0,"story":"US-018","type":"backlog.added","message":"Added to the Backlog: US-018 按领域选择题目开始练习"}
+{"ts":"2026-12-27T11:54:38.780Z","phase":"sprint","sprint":0,"story":"US-019","type":"backlog.added","message":"Added to the Backlog: US-019 作答单选题和多选题"}
+{"ts":"2026-12-27T11:54:38.821Z","phase":"sprint","sprint":0,"story":"US-020","type":"backlog.added","message":"Added to the Backlog: US-020 提交后立即查看答案和解析"}
+{"ts":"2026-12-27T11:54:38.864Z","phase":"sprint","sprint":0,"story":"US-021","type":"backlog.added","message":"Added to the Backlog: US-021 切换题目语言"}
+{"ts":"2026-12-27T11:54:38.905Z","phase":"sprint","sprint":0,"story":"US-022","type":"backlog.added","message":"Added to the Backlog: US-022 按领域占比生成模拟卷"}
+{"ts":"2026-12-27T11:54:38.945Z","phase":"sprint","sprint":0,"story":"US-023","type":"backlog.added","message":"Added to the Backlog: US-023 在倒计时下答题"}
+{"ts":"2026-12-27T11:54:38.985Z","phase":"sprint","sprint":0,"story":"US-024","type":"backlog.added","message":"Added to the Backlog: US-024 手动交卷"}
+{"ts":"2026-12-27T11:54:39.027Z","phase":"sprint","sprint":0,"story":"US-025","type":"backlog.added","message":"Added to the Backlog: US-025 到时自动交卷"}
+{"ts":"2026-12-27T11:54:39.067Z","phase":"sprint","sprint":0,"story":"US-026","type":"backlog.added","message":"Added to the Backlog: US-026 查看模拟考试的正确率和各领域得分"}
+{"ts":"2026-12-27T11:54:39.108Z","phase":"sprint","sprint":0,"story":"US-027","type":"backlog.added","message":"Added to the Backlog: US-027 逐题回顾模拟考试"}
+{"ts":"2026-12-27T11:54:39.150Z","phase":"sprint","sprint":0,"story":"US-028","type":"backlog.added","message":"Added to the Backlog: US-028 标记题目并跳转"}
+{"ts":"2026-12-27T11:54:39.193Z","phase":"sprint","sprint":0,"story":"US-029","type":"backlog.added","message":"Added to the Backlog: US-029 查找和编辑已有题目"}
+{"ts":"2026-12-27T11:54:39.236Z","phase":"sprint","sprint":0,"story":"US-030","type":"backlog.added","message":"Added to the Backlog: US-030 用文件批量导入题目"}
+{"ts":"2026-12-27T11:54:39.277Z","phase":"sprint","sprint":0,"story":"US-031","type":"backlog.added","message":"Added to the Backlog: US-031 切换界面语言"}
+{"ts":"2026-12-27T11:54:39.319Z","phase":"sprint","sprint":0,"story":"US-032","type":"backlog.added","message":"Added to the Backlog: US-032 重置密码"}
+{"ts":"2026-12-27T11:54:39.359Z","phase":"sprint","sprint":0,"story":"US-033","type":"backlog.added","message":"Added to the Backlog: US-033 重做错题"}
+{"ts":"2026-12-27T11:54:39.399Z","phase":"sprint","sprint":0,"story":"US-034","type":"backlog.added","message":"Added to the Backlog: US-034 查看历史成绩和趋势"}
+{"ts":"2026-12-27T11:54:39.439Z","phase":"sprint","sprint":0,"story":"US-035","type":"backlog.added","message":"Added to the Backlog: US-035 双语并排显示题目"}
+{"ts":"2026-12-27T11:54:39.481Z","phase":"sprint","sprint":0,"story":"US-036","type":"backlog.added","message":"Added to the Backlog: US-036 中断后继续模拟考试"}
+{"ts":"2026-12-27T11:54:39.524Z","phase":"sprint","sprint":0,"story":"US-037","type":"backlog.added","message":"Added to the Backlog: US-037 收藏题目"}
+{"ts":"2026-12-27T11:54:39.566Z","phase":"sprint","sprint":0,"story":"US-038","type":"backlog.added","message":"Added to the Backlog: US-038 报告题目错误"}
+{"ts":"2026-12-27T11:54:39.608Z","phase":"sprint","sprint":0,"story":"US-039","type":"backlog.added","message":"Added to the Backlog: US-039 查看各语言的翻译进度"}
+{"ts":"2026-12-27T11:54:39.650Z","phase":"sprint","sprint":0,"story":"US-040","type":"backlog.added","message":"Added to the Backlog: US-040 增加其他 AWS 认证"}
+{"ts":"2026-12-27T11:54:39.690Z","phase":"sprint","sprint":0,"story":"US-041","type":"backlog.added","message":"Added to the Backlog: US-041 自选模拟考试的题数和时长"}
+{"ts":"2026-12-27T11:54:39.732Z","phase":"sprint","sprint":0,"story":"US-042","type":"backlog.added","message":"Added to the Backlog: US-042 用第三方账号登录"}
+{"ts":"2026-12-27T11:54:39.775Z","phase":"sprint","sprint":0,"story":"US-043","type":"backlog.added","message":"Added to the Backlog: US-043 注销账号"}
+{"ts":"2026-12-27T11:54:39.903Z","phase":"sprint","sprint":0,"story":"US-001","type":"approval.requested","approval":"APR-0002","message":"Waiting for approval: Product Goal 和初始 Product Backlog"}
+{"ts":"2026-12-27T11:57:24.552Z","phase":"sprint","sprint":0,"story":"US-001","type":"approval.approved","approval":"APR-0002","message":"Approved: Product Goal 和初始 Product Backlog"}

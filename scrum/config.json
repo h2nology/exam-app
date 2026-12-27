@@ -3,7 +3,7 @@
   "projectName": "exam-app",
   "language": "zh-CN",
   "coverageThreshold": 80,
-  "hasUi": null,
+  "hasUi": true,
   "usesCloud": null,
   "branches": [
     {

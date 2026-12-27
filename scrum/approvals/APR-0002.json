@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0002",
+  "type": "backlog",
+  "title": "Product Goal 和初始 Product Backlog",
+  "summary": "2 个用户画像（考生、题库管理员），31 个条目，其中 MVP 20 个、以后 11 个。首批认证 AIP-C01；题目和界面支持中、日、英；考生页面支持 PC、平板、手机。请重点确认：MVP 的范围和顺序，以及「不做的内容」。",
+  "artifacts": [
+    "scrum/product/goal.md",
+    "scrum/product/personas.md",
+    "scrum/product/story-map.json"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-001"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-27T11:54:39.902Z",
+  "decidedAt": "2026-12-27T11:57:24.547Z",
+  "decidedVia": "dashboard",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-27T11:57:24.847Z"
+}
