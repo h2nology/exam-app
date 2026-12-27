@@ -39,3 +39,5 @@
 {"ts":"2026-12-27T11:54:39.775Z","phase":"sprint","sprint":0,"story":"US-043","type":"backlog.added","message":"Added to the Backlog: US-043 注销账号"}
 {"ts":"2026-12-27T11:54:39.903Z","phase":"sprint","sprint":0,"story":"US-001","type":"approval.requested","approval":"APR-0002","message":"Waiting for approval: Product Goal 和初始 Product Backlog"}
 {"ts":"2026-12-27T11:57:24.552Z","phase":"sprint","sprint":0,"story":"US-001","type":"approval.approved","approval":"APR-0002","message":"Approved: Product Goal 和初始 Product Backlog"}
+{"ts":"2026-12-27T11:57:40.438Z","phase":"sprint","sprint":0,"story":"US-001","type":"story.step","step":"acceptance","message":"US-001: acceptance"}
+{"ts":"2026-12-27T11:57:40.551Z","phase":"sprint","sprint":0,"story":"US-001","type":"story.status","message":"US-001 in_progress → done"}

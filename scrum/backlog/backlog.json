@@ -6,7 +6,7 @@
       "key": "product-goal",
       "title": "Product Goal 和初始 Product Backlog",
       "summary": "确定产品为谁而做、要解决什么问题，并用 Story Mapping 建立第一版 Product Backlog。",
-      "status": "in_progress",
+      "status": "done",
       "points": 0,
       "sprint": 0,
       "persona": null,
@@ -22,9 +22,9 @@
         "work",
         "acceptance"
       ],
-      "step": "work",
+      "step": null,
       "createdAt": "2026-12-27T11:43:03.640Z",
-      "updatedAt": "2026-12-27T11:48:54.152Z"
+      "updatedAt": "2026-12-27T11:57:40.549Z"
     },
     {
       "id": "US-002",
