@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "projectName": "exam-app",
+  "language": "zh-CN",
+  "coverageThreshold": 80,
+  "hasUi": null,
+  "usesCloud": null,
+  "branches": [
+    {
+      "name": "dev",
+      "environment": "dev"
+    },
+    {
+      "name": "test",
+      "environment": "test"
+    },
+    {
+      "name": "main",
+      "environment": "prod"
+    }
+  ],
+  "promotion": "pull-request",
+  "useClaudeMd": null
+}

@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "items": [
+    {
+      "id": "US-001",
+      "key": "product-goal",
+      "title": "Product Goal 和初始 Product Backlog",
+      "summary": "确定产品为谁而做、要解决什么问题，并用 Story Mapping 建立第一版 Product Backlog。",
+      "status": "ready",
+      "points": 0,
+      "sprint": null,
+      "persona": null,
+      "activity": null,
+      "release": "mvp",
+      "type": "setup",
+      "changes": [],
+      "hasUi": false,
+      "pages": [],
+      "dependsOn": [],
+      "nfr": [],
+      "steps": [
+        "work",
+        "acceptance"
+      ],
+      "step": null,
+      "createdAt": "2026-12-27T11:43:03.640Z",
+      "updatedAt": "2026-12-27T11:43:03.640Z"
+    },
+    {
+      "id": "US-002",
+      "key": "nfr",
+      "title": "非功能需求",
+      "summary": "确定产品要做到什么水平：可用性、性能、运维、安全、法规。",
+      "status": "ready",
+      "points": 0,
+      "sprint": null,
+      "persona": null,
+      "activity": null,
+      "release": "mvp",
+      "type": "setup",
+      "changes": [],
+      "hasUi": false,
+      "pages": [],
+      "dependsOn": [
+        "US-001"
+      ],
+      "nfr": [],
+      "steps": [
+        "work",
+        "acceptance"
+      ],
+      "step": null,
+      "createdAt": "2026-12-27T11:43:03.641Z",
+      "updatedAt": "2026-12-27T11:43:03.641Z"
+    },
+    {
+      "id": "US-003",
+      "key": "definitions",
+      "title": "Definition of Ready 和 Definition of Done",
+      "summary": "和用户确认 Story 满足什么条件才能进入 Sprint，满足什么条件才算完成。",
+      "status": "ready",
+      "points": 0,
+      "sprint": null,
+      "persona": null,
+      "activity": null,
+      "release": "mvp",
+      "type": "setup",
+      "changes": [],
+      "hasUi": false,
+      "pages": [],
+      "dependsOn": [
+        "US-001"
+      ],
+      "nfr": [],
+      "steps": [
+        "work",
+        "acceptance"
+      ],
+      "step": null,
+      "createdAt": "2026-12-27T11:43:03.641Z",
+      "updatedAt": "2026-12-27T11:43:03.641Z"
+    },
+    {
+      "id": "US-004",
+      "key": "constitution",
+      "title": "宪法",
+      "summary": "记录项目必须始终遵守的规则，以及每条规则的检查方式。",
+      "status": "ready",
+      "points": 0,
+      "sprint": null,
+      "persona": null,
+      "activity": null,
+      "release": "mvp",
+      "type": "setup",
+      "changes": [],
+      "hasUi": false,
+      "pages": [],
+      "dependsOn": [],
+      "nfr": [],
+      "steps": [
+        "work",
+        "acceptance"
+      ],
+      "step": null,
+      "createdAt": "2026-12-27T11:43:03.641Z",
+      "updatedAt": "2026-12-27T11:43:03.641Z"
+    },
+    {
+      "id": "US-005",
+      "key": "tech-selection",
+      "title": "仓库组织方式和技术选型",
+      "summary": "选择仓库的组织方式和开发产品所用的技术，每个决定写一份 ADR。",
+      "status": "ready",
+      "points": 0,
+      "sprint": null,
+      "persona": null,
+      "activity": null,
+      "release": "mvp",
+      "type": "setup",
+      "changes": [],
+      "hasUi": false,
+      "pages": [],
+      "dependsOn": [
+        "US-002"
+      ],
+      "nfr": [],
+      "steps": [
+        "work",
+        "acceptance"
+      ],
+      "step": null,
+      "createdAt": "2026-12-27T11:43:03.641Z",
+      "updatedAt": "2026-12-27T11:43:03.641Z"
+    },
+    {
+      "id": "US-006",
+      "key": "ui-theme",
+      "title": "UI 主题",
+      "summary": "选择产品的 UI 组件库和主题，并编写设计系统。",
+      "status": "ready",
+      "points": 0,
+      "sprint": null,
+      "persona": null,
+      "activity": null,
+      "release": "mvp",
+      "type": "setup",
+      "changes": [],
+      "hasUi": false,
+      "pages": [],
+      "dependsOn": [
+        "US-005"
+      ],
+      "nfr": [],
+      "steps": [
+        "work",
+        "acceptance"
+      ],
+      "step": null,
+      "createdAt": "2026-12-27T11:43:03.642Z",
+      "updatedAt": "2026-12-27T11:43:03.642Z"
+    },
+    {
+      "id": "US-007",
+      "key": "architecture",
+      "title": "架构、IaC 和架构图",
+      "summary": "确定架构。使用云服务时，先编写并验证 IaC，再根据 IaC 画部署图。这一步不做 apply。",
+      "status": "ready",
+      "points": 0,
+      "sprint": null,
+      "persona": null,
+      "activity": null,
+      "release": "mvp",
+      "type": "setup",
+      "changes": [
+        "code"
+      ],
+      "hasUi": false,
+      "pages": [],
+      "dependsOn": [
+        "US-005"
+      ],
+      "nfr": [],
+      "steps": [
+        "work",
+        "code-review",
+        "acceptance"
+      ],
+      "step": null,
+      "createdAt": "2026-12-27T11:43:03.642Z",
+      "updatedAt": "2026-12-27T11:43:03.642Z"
+    },
+    {
+      "id": "US-008",
+      "key": "cicd-design",
+      "title": "CI/CD 和密钥管理设计",
+      "summary": "设计流水线、经过各个环境的发布流程、分支规则，以及密钥的管理方式。",
+      "status": "ready",
+      "points": 0,
+      "sprint": null,
+      "persona": null,
+      "activity": null,
+      "release": "mvp",
+      "type": "setup",
+      "changes": [],
+      "hasUi": false,
+      "pages": [],
+      "dependsOn": [
+        "US-007"
+      ],
+      "nfr": [],
+      "steps": [
+        "work",
+        "acceptance"
+      ],
+      "step": null,
+      "createdAt": "2026-12-27T11:43:03.642Z",
+      "updatedAt": "2026-12-27T11:43:03.642Z"
+    },
+    {
+      "id": "US-009",
+      "key": "skeleton",
+      "title": "项目骨架和本地检查",
+      "summary": "搭建一个能在本地完整运行的空项目，在此基础上可以开始编写业务代码。",
+      "status": "ready",
+      "points": 0,
+      "sprint": null,
+      "persona": null,
+      "activity": null,
+      "release": "mvp",
+      "type": "setup",
+      "changes": [
+        "logic",
+        "code"
+      ],
+      "hasUi": false,
+      "pages": [],
+      "dependsOn": [
+        "US-007",
+        "US-006"
+      ],
+      "nfr": [],
+      "steps": [
+        "tdd",
+        "code-review",
+        "acceptance"
+      ],
+      "step": null,
+      "createdAt": "2026-12-27T11:43:03.643Z",
+      "updatedAt": "2026-12-27T11:43:03.643Z"
+    },
+    {
+      "id": "US-010",
+      "key": "remote-ci",
+      "title": "远程仓库和 CI 检查",
+      "summary": "把代码和各个环境分支推送到远程仓库，并让 CI 检查跑起来。",
+      "status": "ready",
+      "points": 0,
+      "sprint": null,
+      "persona": null,
+      "activity": null,
+      "release": "mvp",
+      "type": "setup",
+      "changes": [
+        "code"
+      ],
+      "hasUi": false,
+      "pages": [],
+      "dependsOn": [
+        "US-009",
+        "US-008"
+      ],
+      "nfr": [],
+      "steps": [
+        "work",
+        "code-review",
+        "acceptance"
+      ],
+      "step": null,
+      "createdAt": "2026-12-27T11:43:03.643Z",
+      "updatedAt": "2026-12-27T11:43:03.643Z"
+    },
+    {
+      "id": "US-011",
+      "key": "cloud-env",
+      "title": "云上的 dev 环境",
+      "summary": "把 IaC apply 到 dev 环境。需要云账号：账号准备好之前，把这个 Story 留在 Product Backlog 里。",
+      "status": "ready",
+      "points": 0,
+      "sprint": null,
+      "persona": null,
+      "activity": null,
+      "release": "mvp",
+      "type": "setup",
+      "changes": [
+        "code",
+        "cloud"
+      ],
+      "hasUi": false,
+      "pages": [],
+      "dependsOn": [
+        "US-007"
+      ],
+      "nfr": [],
+      "steps": [
+        "iac",
+        "code-review",
+        "acceptance"
+      ],
+      "step": null,
+      "createdAt": "2026-12-27T11:43:03.643Z",
+      "updatedAt": "2026-12-27T11:43:03.643Z"
+    },
+    {
+      "id": "US-012",
+      "key": "release",
+      "title": "首次发布到 dev 环境",
+      "summary": "让发布流水线把应用发布到 dev 环境，并用冒烟测试证明发布成功。",
+      "status": "ready",
+      "points": 0,
+      "sprint": null,
+      "persona": null,
+      "activity": null,
+      "release": "mvp",
+      "type": "setup",
+      "changes": [
+        "code"
+      ],
+      "hasUi": false,
+      "pages": [],
+      "dependsOn": [
+        "US-011",
+        "US-010"
+      ],
+      "nfr": [],
+      "steps": [
+        "work",
+        "code-review",
+        "acceptance"
+      ],
+      "step": null,
+      "createdAt": "2026-12-27T11:43:03.643Z",
+      "updatedAt": "2026-12-27T11:43:03.643Z"
+    }
+  ]
+}
