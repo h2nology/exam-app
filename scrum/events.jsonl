@@ -105,3 +105,5 @@
 {"ts":"2026-12-27T14:15:14.436Z","phase":"sprint","sprint":0,"story":"US-005","type":"approval.approved","approval":"APR-0023","message":"Approved: ADR-0011: 数据访问用 Drizzle ORM"}
 {"ts":"2026-12-27T14:15:23.626Z","phase":"sprint","sprint":0,"story":"US-005","type":"story.step","step":"acceptance","message":"US-005: acceptance"}
 {"ts":"2026-12-27T14:15:23.738Z","phase":"sprint","sprint":0,"story":"US-005","type":"story.status","message":"US-005 in_progress → done"}
+{"ts":"2026-12-27T14:17:02.477Z","phase":"sprint","sprint":0,"story":"US-006","type":"story.status","message":"US-006 planned → in_progress"}
+{"ts":"2026-12-27T14:17:02.517Z","phase":"sprint","sprint":0,"story":"US-006","type":"story.step","step":"work","message":"US-006: work"}

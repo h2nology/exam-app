@@ -20,5 +20,6 @@
     }
   ],
   "promotion": "pull-request",
-  "useClaudeMd": null
+  "useClaudeMd": null,
+  "uiLibrary": "shadcn/ui"
 }

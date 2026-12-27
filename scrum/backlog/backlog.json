@@ -137,7 +137,7 @@
       "key": "ui-theme",
       "title": "UI 主题",
       "summary": "选择产品的 UI 组件库和主题，并编写设计系统。",
-      "status": "planned",
+      "status": "in_progress",
       "points": 0,
       "sprint": 0,
       "persona": null,
@@ -155,9 +155,9 @@
         "work",
         "acceptance"
       ],
-      "step": null,
+      "step": "work",
       "createdAt": "2026-12-27T11:43:03.642Z",
-      "updatedAt": "2026-12-27T11:47:27.728Z"
+      "updatedAt": "2026-12-27T14:17:02.515Z"
     },
     {
       "id": "US-007",
