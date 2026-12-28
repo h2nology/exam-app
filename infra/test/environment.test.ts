@@ -59,6 +59,31 @@ const NAME_PROPS: Record<string, string> = {
   'AWS::SNS::Topic': 'TopicName',
 };
 
+/** 每种资源中表示标签的属性 */
+const TAG_PROPS: Record<string, string> = {
+  'AWS::Budgets::Budget': 'ResourceTags',
+  'AWS::CloudFront::Distribution': 'Tags',
+  'AWS::Cognito::UserPool': 'UserPoolTags',
+  'AWS::EC2::NatGateway': 'Tags',
+  'AWS::EC2::VPC': 'Tags',
+  'AWS::ECR::Repository': 'Tags',
+  'AWS::ECS::Service': 'Tags',
+  'AWS::ElasticLoadBalancingV2::LoadBalancer': 'Tags',
+  'AWS::IAM::Role': 'Tags',
+  'AWS::Logs::LogGroup': 'Tags',
+  'AWS::RDS::DBCluster': 'Tags',
+  'AWS::RDS::DBInstance': 'Tags',
+  'AWS::Route53::HealthCheck': 'HealthCheckTags',
+  'AWS::S3::Bucket': 'Tags',
+  'AWS::SNS::Topic': 'Tags',
+};
+
+function alarm(env: (typeof envNames)[number], purpose: string, stack = 'monitor'): Record<string, unknown> {
+  const found = resourcesOf(get(env, stack)).find(([, r]) => r.Properties?.['AlarmName'] === `exam-${env}-${purpose}`);
+  if (!found?.[1].Properties) throw new Error(`${env} 没有 ${purpose} 告警`);
+  return found[1].Properties;
+}
+
 describe.each(envNames)('%s 环境', (env) => {
   const stacks = Object.entries(templates[env]);
 
@@ -86,15 +111,86 @@ describe.each(envNames)('%s 环境', (env) => {
     expect(checked.size).toBe(Object.keys(NAME_PROPS).length - (env === 'prod' ? 0 : 1));
   });
 
-  test('所有支持标签的资源都带有项目、环境和工具标签', () => {
+  test('产生费用或保存数据的资源都带有项目、环境和工具标签', () => {
+    const seen = new Set<string>();
     for (const [, template] of stacks) {
-      for (const [id, { Properties = {} }] of resourcesOf(template)) {
-        if (!Array.isArray(Properties['Tags'])) continue;
-        expect(Properties['Tags'], id).toEqual(expect.arrayContaining([
-          { Key: 'Project', Value: 'exam' },
-          { Key: 'Environment', Value: env },
-          { Key: 'ManagedBy', Value: 'cdk' },
-        ]));
+      for (const [id, { Type, Properties = {} }] of resourcesOf(template)) {
+        const prop = TAG_PROPS[Type];
+        if (!prop) continue;
+        seen.add(Type);
+        const raw = Properties[prop] ?? [];
+        const tags = Array.isArray(raw)
+          ? Object.fromEntries((raw as { Key: string; Value: string }[]).map((t) => [t.Key, t.Value]))
+          : raw;
+        expect(tags, id).toMatchObject({ Project: 'exam', Environment: env, ManagedBy: 'cdk' });
+      }
+    }
+    expect(seen.size).toBe(Object.keys(TAG_PROPS).length - (env === 'prod' ? 0 : 1));
+  });
+
+  test('任务继承标签，费用才能按环境统计', () => {
+    get(env, 'app').hasResourceProperties('AWS::ECS::Service', { PropagateTags: 'SERVICE' });
+  });
+
+  test('外部检查和业务请求使用不同的目标组，不影响告警的比例', () => {
+    const app = get(env, 'app');
+    app.resourceCountIs('AWS::ElasticLoadBalancingV2::TargetGroup', 2);
+    app.hasResourceProperties('AWS::ElasticLoadBalancingV2::ListenerRule', {
+      Conditions: [{ Field: 'path-pattern', PathPatternConfig: { Values: ['/api/health'] } }],
+    });
+    expect(JSON.stringify(alarm(env, 'api-5xx-rate')['Metrics'])).not.toContain('HealthTargets');
+  });
+
+  test('5xx 告警：没有可用任务时，负载均衡器自己返回的错误也计入', () => {
+    const { Metrics, ...rest } = alarm(env, 'api-5xx-rate');
+    expect(rest).toMatchObject({
+      Threshold: 5, ComparisonOperator: 'GreaterThanThreshold', EvaluationPeriods: 1, TreatMissingData: 'notBreaching',
+    });
+    const metrics = Metrics as { Expression?: string; MetricStat?: { Metric: { MetricName: string }; Period: number } }[];
+    const expression = metrics.find((m) => m.Expression)?.Expression ?? '';
+    // 用实际数值计算表达式
+    const rate = (target: number, elb: number, requests: number) =>
+      new Function('target', 'elb', 'requests', 'FILL', 'IF', `return ${expression}`)(
+        target, elb, requests, (m: number) => m, (c: boolean, a: number, b: number) => (c ? a : b),
+      ) as number;
+    expect(rate(0, 0, 0)).toBe(0);
+    expect(rate(1, 0, 10)).toBe(10);
+    expect(rate(0, 3, 0)).toBe(100);
+    expect(metrics.flatMap((m) => m.MetricStat?.Metric.MetricName ?? []).sort()).toEqual([
+      'HTTPCode_ELB_5XX_Count', 'HTTPCode_Target_5XX_Count', 'RequestCount',
+    ]);
+  });
+
+  test('延迟和数据库容量告警的阈值', () => {
+    for (const [purpose, metric, threshold, statistic] of [
+      ['api-latency-p95', 'TargetResponseTime', 1, 'p95'],
+      ['api-latency-p99', 'TargetResponseTime', 3, 'p99'],
+      ['db-capacity', 'ACUUtilization', 90, undefined],
+    ] as const) {
+      expect(alarm(env, purpose)).toMatchObject({
+        MetricName: metric, Threshold: threshold, EvaluationPeriods: 3, Period: 300,
+        ComparisonOperator: 'GreaterThanThreshold', ...(statistic && { ExtendedStatistic: statistic }),
+      });
+    }
+  });
+
+  test('所有告警都会发送故障和恢复的通知', () => {
+    for (const [, template] of stacks) {
+      for (const [id, { Type, Properties = {} }] of resourcesOf(template)) {
+        if (Type !== 'AWS::CloudWatch::Alarm') continue;
+        expect(Properties['AlarmActions'], id).toHaveLength(1);
+        expect(Properties['OKActions'], id).toHaveLength(1);
+      }
+    }
+  });
+
+  test('IAM 权限只限于本环境的资源', () => {
+    for (const [id, { Properties = {} }] of resourcesOf(get(env, 'iam'))) {
+      for (const policy of Properties['Policies'] as { PolicyDocument: { Statement: { Action: unknown; Resource: unknown }[] } }[]) {
+        for (const { Action, Resource } of policy.PolicyDocument.Statement) {
+          if (Action === 'ecr:GetAuthorizationToken') continue;
+          expect(JSON.stringify(Resource), id).toMatch(new RegExp(`exam[-_]${env}[-_]`));
+        }
       }
     }
   });
@@ -201,7 +297,7 @@ describe('环境之间的差异', () => {
         ['AWS::RDS::DBCluster', 'AWS::Cognito::UserPool'].includes(r.Type));
       expect(stores).toHaveLength(3);
       for (const [id, r] of stores) {
-        expect(r.DeletionPolicy, id).toBe('Retain');
+        expect(r.DeletionPolicy, id).toBe('RetainExceptOnCreate');
         expect(r.Properties?.['DeletionProtection'], id).toBeOneOf([true, 'ACTIVE']);
       }
     }
@@ -209,6 +305,25 @@ describe('环境之间的差异', () => {
 
   test('预算合计 1,000 美元', () => {
     expect(envNames.reduce((sum, env) => sum + loadConfig(env).monthlyBudgetUsd, 0)).toBe(1000);
+  });
+
+  test('共用账号的环境按标签统计预算，prod 统计整个账号', () => {
+    const filters = (env: (typeof envNames)[number]) => {
+      const [budget] = resourcesOf(get(env, 'monitor')).filter(([, r]) => r.Type === 'AWS::Budgets::Budget');
+      return (budget?.[1].Properties?.['Budget'] as { CostFilters?: unknown }).CostFilters;
+    };
+    expect(filters('dev')).toEqual({ TagKeyValue: ['user:Environment$dev'] });
+    expect(filters('test')).toEqual({ TagKeyValue: ['user:Environment$test'] });
+    expect(filters('prod')).toBeUndefined();
+  });
+
+  test('prod 连续 5 分钟没有正常任务或无法从外部访问时告警，没有数据也算故障', () => {
+    expect(alarm('prod', 'api-no-healthy-task')).toMatchObject({
+      MetricName: 'HealthyHostCount', Threshold: 1, EvaluationPeriods: 5, Period: 60, TreatMissingData: 'breaching',
+    });
+    expect(alarm('prod', 'site-unreachable', 'external')).toMatchObject({
+      MetricName: 'HealthCheckStatus', Threshold: 1, EvaluationPeriods: 5, Period: 60, TreatMissingData: 'breaching',
+    });
   });
 
   test('只有 prod 从外部监控', () => {
@@ -238,4 +353,16 @@ test('设置域名后使用 TLS 1.2 以上和自己的网址', () => {
 test('未指定或写错环境时报错', () => {
   expect(() => loadConfig(undefined)).toThrow('-c env=');
   expect(() => loadConfig('production')).toThrow('production');
+});
+
+test('前端路由返回 index.html，文件保持原路径', () => {
+  const [fn] = resourcesOf(get('dev', 'app')).filter(([, r]) => r.Type === 'AWS::CloudFront::Function');
+  const handler = new Function(`${String(fn?.[1].Properties?.['FunctionCode'])}; return handler;`)() as (
+    event: { request: { uri: string } },
+  ) => { uri: string };
+  const route = (uri: string) => handler({ request: { uri } }).uri;
+  expect(route('/')).toBe('/index.html');
+  expect(route('/exams/12')).toBe('/index.html');
+  expect(route('/v1.2/exams')).toBe('/index.html');
+  expect(route('/assets/app.js')).toBe('/assets/app.js');
 });

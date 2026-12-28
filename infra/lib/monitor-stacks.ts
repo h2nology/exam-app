@@ -10,7 +10,7 @@ import type { Construct } from 'constructs';
 import type { AppStack } from './app-stack.ts';
 import type { EnvConfig } from './config.ts';
 import type { DataStack } from './data-stack.ts';
-import { name } from './naming.ts';
+import { HEALTH_PATH, name } from './naming.ts';
 
 /** 接收告警的邮箱是个人信息，所以部署时传入，不写进仓库 */
 function alertEmail(stack: cdk.Stack): string {
@@ -51,17 +51,19 @@ export class MonitorStack extends cdk.Stack {
       created.addOkAction(action);
     };
 
-    const { metrics } = app.loadBalancer;
+    const { metrics } = app.targetGroup;
     const fiveMinutes = { period: cdk.Duration.minutes(5) };
     alarm('api-5xx-rate', {
       alarmDescription: '5xx 超过全部请求的 5%（NFR-OPS-02）',
       metric: new cw.MathExpression({
         label: '5xx (%)',
-        expression: '100 * (FILL(target, 0) + FILL(elb, 0)) / requests',
+        // 没有可用任务时，负载均衡器自己返回 503，而且不计入 requests
+        expression:
+          'IF(FILL(requests, 0) + FILL(elb, 0) > 0, 100 * (FILL(target, 0) + FILL(elb, 0)) / (FILL(requests, 0) + FILL(elb, 0)), 0)',
         usingMetrics: {
           target: metrics.httpCodeTarget(elbv2.HttpCodeTarget.TARGET_5XX_COUNT, fiveMinutes),
-          elb: metrics.httpCodeElb(elbv2.HttpCodeElb.ELB_5XX_COUNT, fiveMinutes),
-          requests: metrics.requestCount(fiveMinutes),
+          elb: app.loadBalancer.metrics.httpCodeElb(elbv2.HttpCodeElb.ELB_5XX_COUNT, fiveMinutes),
+          requests: metrics.custom('RequestCount', { ...fiveMinutes, statistic: 'Sum' }),
         },
         ...fiveMinutes,
       }),
@@ -99,14 +101,16 @@ export class MonitorStack extends cdk.Stack {
       });
     }
 
-    // 没有 L2。按标签区分环境，需要先在账单中启用 Environment 成本分配标签
+    // 没有 L2。共用账号的环境按标签区分，需要在账单中启用 Environment 成本分配标签
     new budgets.CfnBudget(this, 'Budget', {
       budget: {
         budgetName: name(cfg, 'monthly'),
         budgetType: 'COST',
         timeUnit: 'MONTHLY',
         budgetLimit: { amount: cfg.monthlyBudgetUsd, unit: 'USD' },
-        costFilters: { TagKeyValue: [`user:Environment$${cfg.env}`] },
+        ...(cfg.sharedAccount && {
+          costFilters: { TagKeyValue: [`user:Environment$${cfg.env}`] },
+        }),
       },
       notificationsWithSubscribers: cfg.budgetAlertPercents.map((threshold) => ({
         notification: {
@@ -132,7 +136,7 @@ export class ExternalMonitorStack extends cdk.Stack {
     const healthCheck = new route53.HealthCheck(this, 'SiteCheck', {
       type: route53.HealthCheckType.HTTPS,
       fqdn: siteHost.valueAsString,
-      resourcePath: '/api/health',
+      resourcePath: HEALTH_PATH,
       requestInterval: cdk.Duration.seconds(30),
       failureThreshold: 3,
     });

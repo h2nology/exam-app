@@ -6,7 +6,10 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run --coverage",
-    "synth": "for e in dev test prod; do cdk synth -q -c env=$e -o cdk.out/$e || exit 1; done"
+    "synth": "pnpm run \"/^synth:/\"",
+    "synth:dev": "cdk synth -q -c env=dev -o cdk.out/dev",
+    "synth:test": "cdk synth -q -c env=test -o cdk.out/test",
+    "synth:prod": "cdk synth -q -c env=prod -o cdk.out/prod"
   },
   "dependencies": {
     "aws-cdk-lib": "2.279.0",

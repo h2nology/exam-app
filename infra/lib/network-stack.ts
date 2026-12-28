@@ -3,7 +3,7 @@ import * as ec2 from 'aws-cdk-lib/aws-ec2';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import type { Construct } from 'constructs';
-import type { EnvConfig } from './config.ts';
+import { type EnvConfig, removalPolicyOf } from './config.ts';
 import { API_PORT, DB_PORT, name } from './naming.ts';
 
 export type SecurityGroupRole = 'alb' | 'app' | 'db';
@@ -87,7 +87,7 @@ export class NetworkStack extends cdk.Stack {
     const logGroup = new logs.LogGroup(this, 'FlowLogsGroup', {
       logGroupName: `/vpc/${name(cfg, 'flow-logs')}`,
       retention: cfg.logDays,
-      removalPolicy: cdk.RemovalPolicy.RETAIN,
+      removalPolicy: removalPolicyOf(cfg),
     });
     this.vpc.addFlowLog('FlowLogs', {
       destination: ec2.FlowLogDestination.toCloudWatchLogs(

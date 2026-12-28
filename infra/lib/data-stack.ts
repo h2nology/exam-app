@@ -4,7 +4,7 @@ import * as ec2 from 'aws-cdk-lib/aws-ec2';
 import * as ecr from 'aws-cdk-lib/aws-ecr';
 import * as rds from 'aws-cdk-lib/aws-rds';
 import type { Construct } from 'constructs';
-import type { EnvConfig } from './config.ts';
+import { type EnvConfig, removalPolicyOf } from './config.ts';
 import { DB_NAME, DB_PORT, name } from './naming.ts';
 import type { NetworkStack } from './network-stack.ts';
 
@@ -22,7 +22,7 @@ export class DataStack extends cdk.Stack {
     props: cdk.StackProps,
   ) {
     super(scope, id, props);
-    const removalPolicy = cfg.protectData ? cdk.RemovalPolicy.RETAIN : cdk.RemovalPolicy.DESTROY;
+    const removalPolicy = removalPolicyOf(cfg);
 
     this.cluster = this.#createDatabase(cfg, network, removalPolicy);
 

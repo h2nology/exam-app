@@ -12,9 +12,9 @@ import * as logs from 'aws-cdk-lib/aws-logs';
 import * as s3 from 'aws-cdk-lib/aws-s3';
 import * as appscaling from 'aws-cdk-lib/aws-applicationautoscaling';
 import type { Construct } from 'constructs';
-import type { EnvConfig } from './config.ts';
+import { type EnvConfig, removalPolicyOf } from './config.ts';
 import type { DataStack } from './data-stack.ts';
-import { API_PORT, DB_NAME, DB_PORT, dbUser, name } from './naming.ts';
+import { API_PORT, DB_NAME, DB_PORT, dbUser, HEALTH_PATH, name } from './naming.ts';
 import type { NetworkStack, SecurityGroupRole } from './network-stack.ts';
 
 /** 没有扩展名的路径是前端路由，返回 index.html */
@@ -39,6 +39,7 @@ const CONTENT_SECURITY_POLICY = [
 export class AppStack extends cdk.Stack {
   readonly loadBalancer: elbv2.ApplicationLoadBalancer;
   readonly targetGroup: elbv2.ApplicationTargetGroup;
+  private readonly healthTargetGroup: elbv2.ApplicationTargetGroup;
 
   constructor(
     scope: Construct,
@@ -50,16 +51,9 @@ export class AppStack extends cdk.Stack {
   ) {
     super(scope, id, props);
 
-    this.targetGroup = new elbv2.ApplicationTargetGroup(this, 'ApiTargets', {
-      targetGroupName: name(cfg, 'api'),
-      vpc: network.vpc,
-      port: API_PORT,
-      protocol: elbv2.ApplicationProtocol.HTTP,
-      targetType: elbv2.TargetType.IP,
-      // 这个地址不访问数据库，否则 dev 和 test 的数据库无法自动暂停
-      healthCheck: { path: '/api/health', interval: cdk.Duration.seconds(15) },
-      deregistrationDelay: cdk.Duration.seconds(30),
-    });
+    this.targetGroup = this.#createTargetGroup('ApiTargets', 'api');
+    // 外部检查约每 2 秒访问一次。与业务请求分开统计，否则会拉低 5xx 比例和延迟
+    this.healthTargetGroup = this.#createTargetGroup('HealthTargets', 'health');
     this.loadBalancer = this.#createLoadBalancer();
     const distribution = this.#createDistribution();
     const siteOrigin = `https://${cfg.domain?.name ?? distribution.distributionDomainName}`;
@@ -97,6 +91,19 @@ export class AppStack extends cdk.Stack {
     );
   }
 
+  #createTargetGroup(id: string, purpose: string): elbv2.ApplicationTargetGroup {
+    return new elbv2.ApplicationTargetGroup(this, id, {
+      targetGroupName: name(this.cfg, purpose),
+      vpc: this.network.vpc,
+      port: API_PORT,
+      protocol: elbv2.ApplicationProtocol.HTTP,
+      targetType: elbv2.TargetType.IP,
+      // 这个地址不访问数据库，否则 dev 和 test 的数据库无法自动暂停
+      healthCheck: { path: HEALTH_PATH, interval: cdk.Duration.seconds(15) },
+      deregistrationDelay: cdk.Duration.seconds(30),
+    });
+  }
+
   #createLoadBalancer(): elbv2.ApplicationLoadBalancer {
     const loadBalancer = new elbv2.ApplicationLoadBalancer(this, 'LoadBalancer', {
       loadBalancerName: name(this.cfg, 'api'),
@@ -108,11 +115,16 @@ export class AppStack extends cdk.Stack {
       deletionProtection: this.cfg.protectData,
     });
     // 只在 VPC 内使用 HTTP；公网一侧由 CloudFront 提供 HTTPS
-    loadBalancer.addListener('Http', {
+    const listener = loadBalancer.addListener('Http', {
       port: 80,
       protocol: elbv2.ApplicationProtocol.HTTP,
       open: false,
       defaultTargetGroups: [this.targetGroup],
+    });
+    listener.addTargetGroups('Health', {
+      priority: 1,
+      conditions: [elbv2.ListenerCondition.pathPatterns([HEALTH_PATH])],
+      targetGroups: [this.healthTargetGroup],
     });
     return loadBalancer;
   }
@@ -127,7 +139,7 @@ export class AppStack extends cdk.Stack {
       // 发布出错时可以取回上一版本的文件
       versioned: true,
       lifecycleRules: [{ noncurrentVersionExpiration: cdk.Duration.days(30) }],
-      removalPolicy: cfg.protectData ? cdk.RemovalPolicy.RETAIN : cdk.RemovalPolicy.DESTROY,
+      removalPolicy: removalPolicyOf(cfg),
     });
     const responseHeadersPolicy = new cloudfront.ResponseHeadersPolicy(this, 'SecurityHeaders', {
       responseHeadersPolicyName: name(cfg, 'security-headers'),
@@ -266,7 +278,7 @@ export class AppStack extends cdk.Stack {
         logGroup: new logs.LogGroup(this, 'ApiLogs', {
           logGroupName: `/ecs/${name(cfg, 'api')}`,
           retention: cfg.logDays,
-          removalPolicy: cfg.protectData ? cdk.RemovalPolicy.RETAIN : cdk.RemovalPolicy.DESTROY,
+          removalPolicy: removalPolicyOf(cfg),
         }),
       }),
     });
@@ -278,6 +290,8 @@ export class AppStack extends cdk.Stack {
         vpc: network.vpc,
       }),
       taskDefinition,
+      // Fargate 按任务计费，任务有标签才能按环境统计费用
+      propagateTags: ecs.PropagatedTagSource.SERVICE,
       vpcSubnets: { subnetGroupName: 'app' },
       securityGroups: [this.#securityGroup('app')],
       // 先启动新任务再停止旧任务；新任务不健康时自动回退（NFR-OPS-07）
@@ -287,6 +301,7 @@ export class AppStack extends cdk.Stack {
       healthCheckGracePeriod: cdk.Duration.seconds(60),
     });
     service.attachToApplicationTargetGroup(this.targetGroup);
+    service.attachToApplicationTargetGroup(this.healthTargetGroup);
     this.#scale(service);
   }
 

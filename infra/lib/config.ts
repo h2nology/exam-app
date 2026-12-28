@@ -1,3 +1,5 @@
+import { RemovalPolicy } from 'aws-cdk-lib';
+
 /** 各环境的设置。环境之间的差异只写在这里，不包含任何密钥。 */
 export interface EnvConfig {
   readonly project: string;
@@ -5,6 +7,8 @@ export interface EnvConfig {
   readonly region: string;
   /** 创建云上环境时（US-011）填写；未填时合成的模板不绑定账号 */
   readonly account?: string;
+  /** 与其他环境共用账号，费用要按标签区分 */
+  readonly sharedAccount: boolean;
   readonly vpcCidr: string;
   /** CloudFront VPC origin 不支持 apne1-az3，填写账号后要核对可用区名称对应的 ID */
   readonly availabilityZones: readonly string[];
@@ -52,6 +56,7 @@ const common = {
 
 const nonProd = {
   ...common,
+  sharedAccount: true,
   natGateways: 1,
   api: {
     cpu: 256,
@@ -83,6 +88,7 @@ const configs: Record<EnvName, EnvConfig> = {
   prod: {
     ...common,
     env: 'prod',
+    sharedAccount: false,
     vpcCidr: '10.30.0.0/16',
     natGateways: 2,
     api: { cpu: 512, memoryMiB: 1024, minTasks: 2, maxTasks: 4 },
@@ -93,6 +99,10 @@ const configs: Record<EnvName, EnvConfig> = {
     monthlyBudgetUsd: 600,
   },
 };
+
+/** 首次创建失败时不保留，否则残留的同名资源会让重新部署失败 */
+export const removalPolicyOf = (cfg: EnvConfig): RemovalPolicy =>
+  cfg.protectData ? RemovalPolicy.RETAIN_ON_UPDATE_OR_DELETE : RemovalPolicy.DESTROY;
 
 export function loadConfig(env: unknown): EnvConfig {
   const found = envNames.find((name) => name === env);

@@ -8,5 +8,6 @@ export const name = (cfg: EnvConfig, purpose: string): string =>
 export const dbUser = (cfg: EnvConfig): string => `${cfg.project}_${cfg.env}_app`;
 
 export const API_PORT = 8080;
+export const HEALTH_PATH = '/api/health';
 export const DB_PORT = 5432;
 export const DB_NAME = 'exam';
