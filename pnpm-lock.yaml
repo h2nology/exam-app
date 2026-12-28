@@ -210,8 +210,8 @@ importers:
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@10.2.2))
       '@scrumkit/dashboard':
-        specifier: ^0.3.1
-        version: 0.3.1
+        specifier: ^0.3.2
+        version: 0.3.2
       eslint:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)(supports-color@10.2.2)
@@ -1288,8 +1288,8 @@ packages:
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
-  '@scrumkit/dashboard@0.3.1':
-    resolution: {integrity: sha512-RC5IFbQi5xnid1z8JoDm1z61qoDhTZOoT5+q2qZAGYyY0p7CMskfQR4GU85gVjWBgSKc2MPVO16aQkLzVoZp4g==}
+  '@scrumkit/dashboard@0.3.2':
+    resolution: {integrity: sha512-8ouB9Avjjn91eTve0Hs67ZBH04qQGgbAUSfQ9iyjPAGhFvgL0AZOtlVOOIkP/VNLeXmdJLx8FgHDf2C0bk4eDA==}
     engines: {node: '>=20'}
     hasBin: true
 
@@ -4543,7 +4543,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
-  '@scrumkit/dashboard@0.3.1': {}
+  '@scrumkit/dashboard@0.3.2': {}
 
   '@sec-ant/readable-stream@0.4.1': {}
 
