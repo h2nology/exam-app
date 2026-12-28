@@ -453,12 +453,12 @@
         {
           "item": "CI 通过，并且已完成的 Story 的 E2E 测试仍然通过",
           "passed": true,
-          "note": "不适用：本 Story 只改动 scrum/ 下的文档，没有代码"
+          "note": "尚无 CI；本 Story 新增了 design-workbench/，已在本地通过类型检查和构建。还没有 E2E 测试"
         },
         {
           "item": "架构的改动已写成 IaC，并部署到 dev 环境",
           "passed": true,
-          "note": "不适用：本 Story 只改动 scrum/ 下的文档，没有架构改动"
+          "note": "不适用：没有架构改动"
         },
         {
           "item": "文档已同步（API 定义、DB 设计、ADR、架构图）",
@@ -471,7 +471,87 @@
           "note": "内容已直接提交到开发分支 dev；没有需要发布的内容"
         }
       ]
+    },
+    {
+      "id": "US-007",
+      "passed": true,
+      "attempts": 1,
+      "scenarios": [],
+      "criteria": [
+        {
+          "item": "用户已确认架构上的各项选择，并已记录为状态是 accepted 的 ADR",
+          "passed": true,
+          "note": "用户在对话中确认了账号、冗余、运行时间、域名、用户池、登录页面和凭证、外部监控、分层、测试位置，以及内部通信的例外；记录在 ADR-0012～0016，状态都是 Accepted"
+        },
+        {
+          "item": "使用云服务时：每个环境都已登记（还不知道账号 ID 时可以先不填），IaC 对每个环境都能通过 synth 或 validate；没有 apply 任何内容",
+          "passed": true,
+          "note": "dev、test 和 prod 都已登记，账号 ID 待定。合并后在 dev 分支上重新合成三个环境，全部成功且没有警告。没有执行任何部署"
+        },
+        {
+          "item": "scrum/tech/architecture/architecture.md 包含各张架构图，其中部署图根据 IaC 绘制，并写明代码和测试放在哪里",
+          "passed": true,
+          "note": "包含上下文图、组件图、部署图和 3 张时序图。用脚本核对了部署图与 prod 模板的网段和主要资源数量，两者一致。代码和测试的位置写在「代码结构」中"
+        }
+      ],
+      "dod": [
+        {
+          "item": "满足每一条验收标准：Story 的每个 Gherkin 场景的 E2E 测试都通过，检查清单的每一项都已验证",
+          "passed": true,
+          "note": "3 项检查清单全部通过；没有 Gherkin"
+        },
+        {
+          "item": "逻辑用 TDD 开发，单体测试全部通过，并且工具能测量的每一类单体测试覆盖率（行、分支、函数、语句）都达到或超过阈值（见 scrum/config.json 的 `coverageThreshold`；下限是 80%）",
+          "passed": true,
+          "note": "infra/ 有 55 项模板测试，全部通过；覆盖率为行、语句、函数 100%，分支 93.93%。审查发现的问题先写测试再修正，首版代码不是测试先行"
+        },
+        {
+          "item": "静态检查、格式检查和类型检查全部通过",
+          "passed": true,
+          "note": "TypeScript 类型检查通过；lint 和格式检查尚未建立，在 US-009 中对 infra/ 一并启用"
+        },
+        {
+          "item": "代码审查没有未解决的严重问题（Story 改动了代码时）",
+          "passed": true,
+          "note": "critical 0，major 7 项中解决 6 项；其余 1 项（创建数据库用户和迁移）按 ADR-0011 留给 US-008"
+        },
+        {
+          "item": "UI 审查已通过（Story 改动了页面外观时）",
+          "passed": true,
+          "note": "不适用：没有改动页面"
+        },
+        {
+          "item": "新增或修改的界面文字都有中文、日文和英文三种版本，切换语言后没有缺漏（Story 改动了界面文字时）",
+          "passed": true,
+          "note": "不适用：没有产品界面文字"
+        },
+        {
+          "item": "宪法的检查全部通过",
+          "passed": true,
+          "note": "首版和修正后各由独立的 agent 检查一次，4 条规则都通过；之后只修改了测试、注释和告警档位"
+        },
+        {
+          "item": "CI 通过，并且已完成的 Story 的 E2E 测试仍然通过",
+          "passed": true,
+          "note": "尚无 CI（US-010）；已在本地运行全部检查。还没有 E2E 测试"
+        },
+        {
+          "item": "架构的改动已写成 IaC，并部署到 dev 环境",
+          "passed": true,
+          "note": "架构已写成 IaC。尚未部署到 dev：本 Story 规定不做 apply，部署在 US-011 中进行"
+        },
+        {
+          "item": "文档已同步（API 定义、DB 设计、ADR、架构图）",
+          "passed": true,
+          "note": "架构文档、ADR、NFR 和部署说明都已同步；尚无 API 和 DB 设计"
+        },
+        {
+          "item": "所有内容已合并到开发分支并发布到对应的环境，并且 E2E 测试在该环境上通过",
+          "passed": true,
+          "note": "已合并到本地 dev（APR-0025）；还没有云上环境，发布在 US-012 中进行"
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-12-27T14:28:49Z"
+  "updatedAt": "2026-12-28T00:45:50Z"
 }

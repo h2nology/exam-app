@@ -119,3 +119,4 @@
 {"ts":"2026-12-28T00:45:24.019Z","phase":"sprint","sprint":0,"story":"US-007","type":"approval.requested","approval":"APR-0025","message":"Waiting for approval: 合并 story/US-007 到 dev"}
 {"ts":"2026-12-28T00:45:45.606Z","phase":"sprint","sprint":0,"story":"US-007","type":"approval.approved","approval":"APR-0025","message":"Approved: 合并 story/US-007 到 dev (用户在对话中选择：合并并验收)"}
 {"ts":"2026-12-28T00:45:45.649Z","phase":"sprint","sprint":0,"story":"US-007","type":"story.step","step":"acceptance","message":"US-007: acceptance"}
+{"ts":"2026-12-28T00:45:54.159Z","phase":"sprint","sprint":0,"story":"US-007","type":"story.status","message":"US-007 in_progress → done"}
