@@ -3,6 +3,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vitest/config';
+import { coverageThresholds } from '../../infra/coverage-thresholds.ts';
 import { CONTENT_SECURITY_POLICY } from '../../infra/lib/content-security-policy.ts';
 
 // 与云上一样，前端和 API 使用同一个网址
@@ -38,7 +39,7 @@ export default defineConfig({
         // 由 shadcn CLI 添加，不属于业务代码（ADR-0005）
         'src/components/ui/**',
       ],
-      thresholds: { lines: 80, branches: 80, functions: 80, statements: 80 },
+      thresholds: coverageThresholds,
     },
   },
 });

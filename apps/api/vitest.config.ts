@@ -1,4 +1,5 @@
 import { defineConfig } from 'vitest/config';
+import { coverageThresholds } from '../../infra/coverage-thresholds.ts';
 
 export default defineConfig({
   test: {
@@ -8,7 +9,7 @@ export default defineConfig({
       include: ['src/**'],
       // 只有启动和关闭的步骤，由 E2E 测试覆盖
       exclude: ['src/main.ts'],
-      thresholds: { lines: 80, branches: 80, functions: 80, statements: 80 },
+      thresholds: coverageThresholds,
     },
   },
 });
