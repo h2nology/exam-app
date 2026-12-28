@@ -326,8 +326,20 @@ describe('环境之间的差异', () => {
     }
   });
 
-  test('预算合计 1,000 美元', () => {
-    expect(envNames.reduce((sum, env) => sum + loadConfig(env).monthlyBudgetUsd, 0)).toBe(1000);
+  test('各环境的费用告警合计为 600、800 和 1,000 美元', () => {
+    const totals = [0, 0, 0];
+    for (const env of envNames) {
+      const [found] = resourcesOf(get(env, 'monitor')).filter(([, r]) => r.Type === 'AWS::Budgets::Budget');
+      const { Budget, NotificationsWithSubscribers } = found?.[1].Properties as {
+        Budget: { BudgetLimit: { Amount: number } };
+        NotificationsWithSubscribers: { Notification: { Threshold: number } }[];
+      };
+      expect(NotificationsWithSubscribers).toHaveLength(totals.length);
+      NotificationsWithSubscribers.forEach(({ Notification }, i) => {
+        totals[i] = (totals[i] ?? 0) + (Budget.BudgetLimit.Amount * Notification.Threshold) / 100;
+      });
+    }
+    expect(totals).toEqual([600, 800, 1000]);
   });
 
   test('共用账号的环境按标签统计预算，prod 统计整个账号', () => {

@@ -51,7 +51,7 @@ const common = {
   region: 'ap-northeast-1',
   availabilityZones: ['ap-northeast-1a', 'ap-northeast-1c'],
   logDays: 90,
-  budgetAlertPercents: [40, 80, 100],
+  budgetAlertPercents: [60, 80, 100],
 } as const;
 
 const nonProd = {
