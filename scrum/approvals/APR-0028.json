@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0028",
+  "type": "story",
+  "title": "US-009 验收",
+  "summary": "4 项验收标准和 5 个场景全部通过。未确认：CI、云上环境、UI 审查。",
+  "artifacts": [
+    "scrum/sprints/sprint-00/acceptance.json"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "用户在对话中回复：同意，合并到 dev 并验收 US-009",
+  "context": {
+    "sprint": 0,
+    "story": "US-009"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-28T06:08:49.559Z",
+  "decidedAt": "2026-12-28T06:08:49.601Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-28T06:08:49.601Z"
+}

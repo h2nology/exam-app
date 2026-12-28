@@ -551,7 +551,114 @@
           "note": "已合并到本地 dev（APR-0025）；还没有云上环境，发布在 US-012 中进行"
         }
       ]
+    },
+    {
+      "id": "US-009",
+      "passed": true,
+      "attempts": 1,
+      "commit": "62aad5dc5ade412fcc4054bd3b74d4249f25ae89",
+      "scenarios": [
+        {
+          "name": "首页用浏览器的语言显示服务正常（zh-CN）",
+          "status": "passed"
+        },
+        {
+          "name": "首页用浏览器的语言显示服务正常（ja-JP）",
+          "status": "passed"
+        },
+        {
+          "name": "首页用浏览器的语言显示服务正常（en-US）",
+          "status": "passed"
+        },
+        {
+          "name": "首页用浏览器的语言显示服务正常（fr-FR）",
+          "status": "passed"
+        },
+        {
+          "name": "首页没有无障碍问题",
+          "status": "passed"
+        }
+      ],
+      "criteria": [
+        {
+          "item": "项目骨架符合各份 ADR，以及 architecture.md 里关于代码结构的说明",
+          "passed": true,
+          "note": "目录、分层和工具与 ADR-0001～0015 及 architecture.md 一致；在各层写入违规引用，都被 ESLint 拦下"
+        },
+        {
+          "item": "静态检查、格式检查、类型检查、单体测试（每一类覆盖率都达到阈值）和构建各用一条命令就能运行，并且全部通过",
+          "passed": true,
+          "note": "合并后在 dev 上运行 pnpm check，静态检查、格式、类型、测试和构建全部通过，也可以各用一条命令单独运行。单体测试 111 项，覆盖率最低的是前端的分支 86.36%"
+        },
+        {
+          "item": "有一个健康检查，配有单体测试和一个 E2E 场景，这个场景能在测试自己启动的环境上通过",
+          "passed": true,
+          "note": "GET /api/health 有单体测试；5 个场景在测试自己启动的环境上通过，浏览器为 Chromium、Firefox、WebKit 和手机尺寸"
+        },
+        {
+          "item": "README 写明了怎样在本地启动项目，.gitignore 排除了 .env、构建产物和 IaC 的 state",
+          "passed": true,
+          "note": "合并前按 README 的步骤启动过，首页显示服务正常。用 git check-ignore 确认了 .env、dist、cdk.out 和 tfstate 都被排除"
+        }
+      ],
+      "dod": [
+        {
+          "item": "满足每一条验收标准：Story 的每个 Gherkin 场景的 E2E 测试都通过，检查清单的每一项都已验证",
+          "passed": true,
+          "note": "4 项检查清单和 5 个场景全部通过"
+        },
+        {
+          "item": "逻辑用 TDD 开发，单体测试全部通过，并且工具能测量的每一类单体测试覆盖率（行、分支、函数、语句）都达到或超过阈值（见 scrum/config.json 的 `coverageThreshold`；下限是 80%）",
+          "passed": true,
+          "note": "行 / 分支 / 函数 / 语句：api 100 / 91.89 / 96.55 / 98.8，web 96.42 / 86.36 / 95.83 / 96.87，infra 100 / 93.93 / 100 / 100"
+        },
+        {
+          "item": "静态检查、格式检查和类型检查全部通过",
+          "passed": true,
+          "note": "合并后在 dev 上全部通过，包括 infra/"
+        },
+        {
+          "item": "代码审查没有未解决的严重问题（Story 改动了代码时）",
+          "passed": true,
+          "note": "critical 0；major 3 项全部解决；minor 10 项解决 9 项，剩余 1 项留给第一个接收输入的 Story"
+        },
+        {
+          "item": "UI 审查已通过（Story 改动了页面外观时）",
+          "passed": null,
+          "note": "没有做正式的 UI 审查：首页是临时页面，计划中没有这一步。只看过截图，并用 axe 检查了首页。用户知情并同意验收"
+        },
+        {
+          "item": "新增或修改的界面文字都有中文、日文和英文三种版本，切换语言后没有缺漏（Story 改动了界面文字时）",
+          "passed": true,
+          "note": "用测试确认三种语言的键一致且没有空的文字；E2E 确认首页按浏览器语言显示。还没有手动切换语言的功能"
+        },
+        {
+          "item": "宪法的检查全部通过",
+          "passed": true,
+          "note": "由独立的 agent 检查三次，覆盖全部改动，没有违反"
+        },
+        {
+          "item": "CI 通过，并且已完成的 Story 的 E2E 测试仍然通过",
+          "passed": null,
+          "note": "CI 尚未建立（US-010）；已在本地运行全部检查和 E2E"
+        },
+        {
+          "item": "架构的改动已写成 IaC，并部署到 dev 环境",
+          "passed": true,
+          "note": "不适用：架构没有变化，修改前后合成的 16 个模板完全相同"
+        },
+        {
+          "item": "文档已同步（API 定义、DB 设计、ADR、架构图）",
+          "passed": true,
+          "note": "新增 openapi.yaml 和 README，更新了 architecture.md；还没有数据表，所以没有 DB 设计"
+        },
+        {
+          "item": "所有内容已合并到开发分支并发布到对应的环境，并且 E2E 测试在该环境上通过",
+          "passed": null,
+          "note": "已合并到本地 dev（APR-0027）。还没有 dev 环境（US-011、US-012）；已在本地检查"
+        }
+      ]
     }
   ],
-  "updatedAt": "2026-12-28T00:45:50Z"
+  "updatedAt": "2026-12-28T06:08:49Z"
 }

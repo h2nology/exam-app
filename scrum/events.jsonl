@@ -128,3 +128,6 @@
 {"ts":"2026-12-28T06:02:59.527Z","phase":"sprint","sprint":0,"story":"US-009","type":"story.step","step":"acceptance","message":"US-009: acceptance"}
 {"ts":"2026-12-28T06:02:59.571Z","phase":"sprint","sprint":0,"story":"US-009","type":"approval.requested","approval":"APR-0027","message":"Waiting for approval: 合并 story/US-009 到 dev（项目骨架和本地检查）"}
 {"ts":"2026-12-28T06:08:12.920Z","phase":"sprint","sprint":0,"story":"US-009","type":"approval.approved","approval":"APR-0027","message":"Approved: 合并 story/US-009 到 dev（项目骨架和本地检查） (用户在对话中回复：同意，合并到 dev 并验收 US-009)"}
+{"ts":"2026-12-28T06:08:49.560Z","phase":"sprint","sprint":0,"story":"US-009","type":"approval.requested","approval":"APR-0028","message":"Waiting for approval: US-009 验收"}
+{"ts":"2026-12-28T06:08:49.602Z","phase":"sprint","sprint":0,"story":"US-009","type":"approval.approved","approval":"APR-0028","message":"Approved: US-009 验收 (用户在对话中回复：同意，合并到 dev 并验收 US-009)"}
+{"ts":"2026-12-28T06:08:49.644Z","phase":"sprint","sprint":0,"story":"US-009","type":"story.status","message":"US-009 in_progress → done"}
