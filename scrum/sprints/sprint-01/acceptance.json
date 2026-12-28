@@ -6,7 +6,7 @@
       "id": "US-008",
       "passed": true,
       "attempts": 1,
-      "commit": "fd427f6759689dfaf36fe8ed8463c6a50002060a",
+      "commit": "ffdad4a99fad39eff6cb219234b2869fec087458",
       "scenarios": [],
       "criteria": [
         {

@@ -556,7 +556,7 @@
       "id": "US-009",
       "passed": true,
       "attempts": 1,
-      "commit": "62aad5dc5ade412fcc4054bd3b74d4249f25ae89",
+      "commit": "0ccab4e56e97ad9e3210496e84d52bae3db99bd8",
       "scenarios": [
         {
           "name": "首页用浏览器的语言显示服务正常（zh-CN）",
@@ -663,7 +663,7 @@
   "updatedAt": "2026-12-28T06:12:37Z",
   "final": {
     "branch": "dev",
-    "commit": "d7a6b099be6924069a277e5747ee40fc430283f4",
+    "commit": "70fce39b44dbe0dce60661fcdeb229c17d55f1e8",
     "environment": "dev",
     "passed": true,
     "scenarios": {
