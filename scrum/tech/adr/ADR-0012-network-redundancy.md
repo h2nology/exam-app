@@ -23,7 +23,7 @@ ADR-0002 选定了 CloudFront、ALB 和 Fargate，但任务数量、可用区、
 | prod 冗余 | 应用冗余，数据库单实例（当时的推荐） | 已能满足目标，每月便宜约 55 美元；用户选择更高的可用性 |
 | prod 冗余 | 全部单份 | 任何一处故障都会停止服务 |
 | 入口 | 面向公网的 ALB | 多一个公开入口；没有域名时也无法为它配置证书 |
-| 访问 AWS 服务 | 接口端点代替 NAT | 5 个端点 × 2 个可用区每月约 100 美元，不比 NAT 便宜 |
+| 访问 AWS 服务 | 接口端点代替 NAT | 需要 4 个端点，三个环境合计每月约 164 美元，比 NAT 便宜约 32 美元。但 VPC 端点不支持访问 Cognito 的登录域名，必须放弃托管登录页面（ADR-0014）。用户确认保留 NAT（2026-12-28 更正：原来按 5 个端点估算，误写为不比 NAT 便宜） |
 
 ## 理由
 
@@ -41,6 +41,7 @@ VPC origin 让 ALB 不必公开，也不需要自己的证书，适合目前没�
 
 - VPC origin：https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html
 - TLS 版本：https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesGeneral.html
+- Cognito 的 VPC 端点：https://docs.aws.amazon.com/cognito/latest/developerguide/vpc-interface-endpoints.html
 - 自动暂停：https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2-auto-pause.html
 - 东京价格：https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/
 - 未核实：VPC origin 是否另外收费；Aurora PostgreSQL 17.9 是否支持自动暂停

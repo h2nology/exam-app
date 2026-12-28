@@ -229,6 +229,12 @@ describe.each(envNames)('%s 环境', (env) => {
     }
   });
 
+  test('只有 S3 使用 VPC 端点', () => {
+    const endpoints = Object.values(get(env, 'network').findResources('AWS::EC2::VPCEndpoint')) as Resource[];
+    expect(endpoints).toHaveLength(1);
+    expect(JSON.stringify(endpoints[0]?.Properties?.['ServiceName'])).toContain('.s3');
+  });
+
   test('数据库只接受来自 API 的连接，并且加密', () => {
     const ingress = Object.values(get(env, 'network').findResources('AWS::EC2::SecurityGroupIngress')) as Resource[];
     const toDb = ingress.filter((r) => r.Properties?.['FromPort'] === 5432);

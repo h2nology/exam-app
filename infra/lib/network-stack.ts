@@ -32,7 +32,6 @@ export class NetworkStack extends cdk.Stack {
       // 网关端点免费，让 ECR 镜像层等流量不经过 NAT
       gatewayEndpoints: {
         S3: { service: ec2.GatewayVpcEndpointAwsService.S3 },
-        DynamoDb: { service: ec2.GatewayVpcEndpointAwsService.DYNAMODB },
       },
     });
     for (const tier of ['public', 'app', 'data']) {
