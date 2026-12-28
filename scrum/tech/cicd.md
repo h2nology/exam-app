@@ -1,6 +1,6 @@
 # CI/CD 说明
 
-流水线、发布流程、分支规则和密钥见 [cicd.yaml](cicd.yaml)。本文说明理由和操作方法。流水线文件在 US-010 和 US-012 中编写，**目前还没有运行过**。
+流水线、发布流程、分支规则和密钥见 [cicd.yaml](cicd.yaml)。本文说明理由和操作方法。流水线文件是 `.github/workflows/` 中的 `ci.yml`、`source-branch.yml` 和 `release.yml`。发布使用的 `release` 和 `smoke` 命令在 US-012 中编写，在那之前 `DEPLOY_ENABLED` 为 `false`：推送到环境分支时只运行检查，不发布。
 
 相关决定：[ADR-0017](adr/ADR-0017-github-actions.md)、[ADR-0018](adr/ADR-0018-rolling-release.md)。
 
@@ -51,8 +51,8 @@ dev 和 test 在东京时间 0:00～8:00 停止。这段时间内发布会在第
 - **新任务启动失败**：ECS 自动恢复上一版本，发布标为失败。
 - **冒烟测试失败，或发布后发现问题**：在 GitHub 上手动运行 `release.yml`，填写上一个正常的提交 ID。镜像已经存在，所以不用重新构建；前端从这个提交重新构建。
   - 不再运行 `ci`：这个版本发布时已经通过。如果重新检查，之后公布的依赖漏洞会让回退失败。
-  - 只接受对应环境分支上的提交，不能借此发布没有合并的代码。
-  - 先取消正在运行或等待批准的发布，否则回退可能要排队。
+  - 只接受在对应环境分支上成功发布过的版本，不能借此发布没有合并或没有通过检查的代码。打开 `DEPLOY_ENABLED` 之前的运行只有检查，也算成功，但不能作为回退目标。
+  - 先取消正在运行或等待批准的发布，否则回退可能要排队。回退完成之前不要合并 PR：新的发布会取代排队中的回退。完成后确认运行的版本。
 - **表结构**：不回退。迁移只做新旧版本都能运行的改动，要删除的列或表，等不再使用之后在另一个版本中删除。
 
 ## 数据库用户
@@ -69,22 +69,23 @@ dev 和 test 在东京时间 0:00～8:00 停止。这段时间内发布会在第
 
 - pnpm 的下载缓存以 lock 文件为键，Playwright 的浏览器以版本为键。
 - `pnpm check` 同时运行静态检查、格式、类型、测试和构建，不拆成多个 job，避免重复安装依赖。
+- 镜像先从 ECR Public 下载。GitHub 的机器共用 IP，匿名下载可能被限流，这时改从 `mirror.gcr.io` 下载同一个官方镜像，再改成原来的名称。项目中的镜像名称不变；镜像的版本修改时，`ci.yml` 中的也要改。
 - `security` 与 `check` 同时运行；`e2e` 等 `check` 通过后才运行。
 - 同一分支有新的推送时，取消旧的 CI。发布不取消。
 
 ## 需要注意的 GitHub 行为
 
-- **只改动 `scrum/` 的推送**不运行 CI，也不发布。所以 `scrum/tech/api/openapi.yaml` 的改动、把 Story 改为开始的 `backlog.json`，以及已开始的 Story 的 `.feature` 文件，要在 Story 分支上提交，否则出错时要到下一个 PR 才会发现。PR 不使用这个过滤：必需检查没有运行时，PR 会一直等待。
+- **只改动 `scrum/` 的推送**不运行 CI，也不发布。所以 `scrum/tech/api/openapi.yaml` 的改动、把 Story 改为开始的 `backlog.json`，已开始的 Story 的 `.feature` 文件，以及 `scrum/config.json` 的 `coverageThreshold`，要在 Story 分支上提交，否则出错时要到下一个 PR 才会发现。PR 不使用这个过滤：必需检查没有运行时，PR 会一直等待。
 - **冒烟测试不使用 environment「prod」**：每个使用它的 job 都要再批准一次。冒烟测试只访问公开的网址，不需要云凭证。
 - **来自 fork 的 PR**：检查可以运行，但得不到密钥和云凭证。不使用 `pull_request_target`。外部贡献者的检查要先由用户批准才运行。
-- **第三方 action** 固定到完整的提交 SHA。
+- **第三方 action** 固定到完整的提交 SHA，由 Dependabot 每周提出更新。
 
 ## 仓库公开
 
 代码、`scrum/` 中的全部文档和完整的提交历史，任何人都能看到。
 
 - 题目和解析只保存在数据库中，不放进仓库，测试数据也不使用正式的题目。
-- 流水线的运行记录和上传的文件（例如 Playwright 的 trace）也是公开的。迁移失败时只显示退出码和日志流的名称，不显示数据库的错误原文，因为其中可能有邮箱或题目；详细内容到 CloudWatch 中查看。发布用的角色也不能读取日志。
+- 流水线的运行记录和上传的文件也是公开的。Playwright 的 trace 中可能有测试账号的登录信息，所以对 dev 环境运行 E2E 时不上传报告，失败时在本地对 dev 重新运行；CI 中的 E2E 使用临时环境，可以上传。迁移失败时只显示退出码和日志流的名称，不显示数据库的错误原文，因为其中可能有邮箱或题目；详细内容到 CloudWatch 中查看。发布用的角色也不能读取日志。
 - 发现漏洞时，修复发布之前不要在公开的 issue、PR 或文档中写明细节。
 - 首次推送之前（US-010），要处理提交历史中的个人邮箱，并用 gitleaks 检查全部历史。
 - AWS 账号 ID 不是密钥，但是否写进公开的仓库，在 US-011 登记账号之前决定。
@@ -102,13 +103,13 @@ dev 和 test 在东京时间 0:00～8:00 停止。这段时间内发布会在第
 
 **US-010**
 
-1. 创建公开的 GitHub 仓库。
-2. 为 `dev`、`test`、`main` 设置分支规则（见 cicd.yaml）。只在 `dev` 的规则中，把 Repository admin 加入 bypass 名单，用来直接推送流程记录。GitHub 不检查推送了哪些文件，所以误推代码时不会被拦住。
+1. 创建公开的 GitHub 仓库 `h2nology/exam-app`，默认分支为 `dev`：手动运行 `release.yml`（回退）要求默认分支上有这个文件。
+2. 为 `dev`、`test`、`main` 设置分支规则（见 cicd.yaml）。`dev` 分成两条规则：禁止强制推送和删除的规则没有例外；要求 PR 和 CI 的规则把 Repository admin 加入 bypass 名单，用来直接推送流程记录。GitHub 不检查推送了哪些文件，所以误推代码时不会被拦住。
 3. 创建 environment `dev`、`test`、`prod`，各自只允许对应的分支。`prod` 的批准人设为本人，并且不勾选「Prevent self-review」，否则没有人能批准。
 4. 设置外部贡献者的 workflow 需要批准。
 5. 仓库变量 `DEPLOY_ENABLED` 设为 `false`。
 
 **US-012**
 
-1. 在每个 environment 中设置变量 `AWS_ROLE_ARN`。
+1. 在每个 environment 中设置变量 `AWS_ROLE_ARN`，并设置仓库变量 `E2E_BASE_URL_DEV`（dev 的网址）。
 2. dev 环境准备好之后，把 `DEPLOY_ENABLED` 改为 `true`。它只在首次发布之前关闭，以后不能用它绕过失败的发布。

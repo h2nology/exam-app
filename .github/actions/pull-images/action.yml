@@ -1,0 +1,22 @@
+name: 下载基础镜像
+description: 从 ECR Public 下载；被限流时改从 mirror.gcr.io 下载同一个官方镜像，并改成项目使用的名称
+
+inputs:
+  images:
+    description: 官方镜像的名称和标签，用空格隔开
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        IMAGES: ${{ inputs.images }}
+      run: |
+        for image in $IMAGES; do
+          name="public.ecr.aws/docker/library/$image"
+          docker pull --quiet "$name" && continue
+          echo "::notice::ECR Public 下载失败，改从 mirror.gcr.io 下载 $image"
+          docker pull --quiet "mirror.gcr.io/library/$image"
+          docker tag "mirror.gcr.io/library/$image" "$name"
+        done

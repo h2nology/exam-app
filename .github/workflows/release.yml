@@ -1,0 +1,133 @@
+# 设计见 scrum/tech/cicd.yaml 和 cicd.md，修改时要同时更新。
+# DEPLOY_ENABLED 不是 true 时只运行检查，不发布。release 和 smoke 命令在 US-012 中编写
+name: Release
+
+on:
+  push:
+    branches: [dev, test, main]
+    paths-ignore: ['scrum/**']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 要回退到的版本：以前在这个分支上成功发布过的提交 ID（完整的 40 位）
+        required: true
+
+permissions:
+  contents: read
+
+# 同一环境同时只运行一次发布，不取消正在运行的
+concurrency:
+  group: release-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  target:
+    name: target
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      environment: ${{ steps.target.outputs.environment }}
+      version: ${{ steps.target.outputs.version }}
+    steps:
+      - id: target
+        name: 确定环境和版本
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ROLLBACK_TO: ${{ inputs.version }}
+        run: |
+          case "$GITHUB_REF" in
+            refs/heads/dev) environment=dev ;;
+            refs/heads/test) environment=test ;;
+            refs/heads/main) environment=prod ;;
+            *) echo "::error::只能从 dev、test、main 发布"; exit 1 ;;
+          esac
+          version=$GITHUB_SHA
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            # 回退不再运行 ci，所以只接受在这个分支上成功运行过本流水线的版本
+            if ! [[ "$ROLLBACK_TO" =~ ^[0-9a-f]{40}$ ]]; then
+              echo '::error::要用完整的 40 位提交 ID'
+              exit 1
+            fi
+            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?event=push&status=success&branch=$GITHUB_REF_NAME&head_sha=$ROLLBACK_TO" --jq .total_count)
+            if [ "$runs" -eq 0 ]; then
+              echo "::error::这个版本没有在 $GITHUB_REF_NAME 分支上成功发布过"
+              exit 1
+            fi
+            version=$ROLLBACK_TO
+          fi
+          echo "environment=$environment" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  # 回退时跳过：这个版本发布时已经通过
+  ci:
+    if: github.event_name == 'push'
+    uses: ./.github/workflows/ci.yml
+
+  deploy:
+    name: deploy-${{ needs.target.outputs.environment }}
+    needs: [target, ci]
+    # ci 被跳过时，后面的 job 默认也会跳过，所以要写明条件
+    if: >-
+      !cancelled() && vars.DEPLOY_ENABLED == 'true' && needs.target.result == 'success' &&
+      (needs.ci.result == 'success' || (github.event_name == 'workflow_dispatch' && needs.ci.result == 'skipped'))
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    # prod 在这里等待批准
+    environment: ${{ needs.target.outputs.environment }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ needs.target.outputs.version }}
+      - uses: ./.github/actions/setup
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ap-northeast-1
+      - run: pnpm run release --env "$TARGET"
+        env:
+          TARGET: ${{ needs.target.outputs.environment }}
+
+  # 不使用 environment：prod 的每个 job 都要再批准一次，而这里不需要云凭证
+  smoke:
+    name: smoke-${{ needs.target.outputs.environment }}
+    needs: [target, deploy]
+    if: ${{ !cancelled() && needs.deploy.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ needs.target.outputs.version }}
+      - uses: ./.github/actions/setup
+      - run: pnpm run smoke --env "$TARGET"
+        env:
+          TARGET: ${{ needs.target.outputs.environment }}
+
+  e2e:
+    name: e2e-dev
+    needs: [target, smoke]
+    if: ${{ !cancelled() && needs.smoke.result == 'success' && needs.target.outputs.environment == 'dev' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          ref: ${{ needs.target.outputs.version }}
+      - uses: ./.github/actions/setup
+      - run: pnpm --filter @exam/e2e exec playwright install --with-deps chromium
+      - name: 确认已设置测试的网址
+        run: test -n "$E2E_BASE_URL" || { echo '::error::没有设置 E2E_BASE_URL_DEV'; exit 1; }
+        env:
+          E2E_BASE_URL: ${{ vars.E2E_BASE_URL_DEV }}
+      # 不上传报告：仓库是公开的，其中的 trace 可能含有 dev 环境测试账号的登录信息
+      - run: pnpm e2e
+        env:
+          E2E_BASE_URL: ${{ vars.E2E_BASE_URL_DEV }}

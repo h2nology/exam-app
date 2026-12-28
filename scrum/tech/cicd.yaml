@@ -17,44 +17,52 @@ pipelines:
         run: pnpm audit --audit-level high && gitleaks git
         gate: "依赖中有 high 或 critical 漏洞；提交历史中有密钥"
         required: true
-      - name: source-branch
-        kind: other
-        run: 检查 PR 的来源分支
-        gate: "test 只接受 dev 和 hotfix/*；main 只接受 test 和 hotfix/*；晋升的 PR 来自 fork"
-        required: true
-        description: GitHub 的规则不能限制来源分支，所以用检查代替
       - name: e2e
         kind: e2e
         run: pnpm e2e
         needs: [check]
         required: true
         description: 用 docker compose 自己启动正式的 API 镜像和空数据库，不访问云上的环境。只运行已经开始实现的 Story 的场景
+  - name: 来源分支
+    file: .github/workflows/source-branch.yml
+    on: [pull request to dev, pull request to test, pull request to main, 修改 PR 的目标分支]
+    description: 与 CI 分开，推送时不会产生同名的成功结果
+    jobs:
+      - name: source-branch
+        kind: other
+        run: 检查 PR 的来源分支
+        gate: "test 只接受 dev 和 hotfix/*；main 只接受 test 和 hotfix/*；晋升的 PR 来自 fork"
+        required: true
+        description: GitHub 的规则不能限制来源分支，所以用检查代替
   - name: 发布 dev
     file: .github/workflows/release.yml
     on: [push to dev（只改动 scrum/ 时除外）, 手动运行并指定版本（回退）]
-    description: 回退时跳过 ci，因为这个版本发布时已经通过；只接受 dev 分支上的提交
+    description: 回退时跳过 ci，因为这个版本发布时已经通过；只接受在 dev 上成功发布过的版本
     jobs:
+      - { name: target, kind: other, run: 确定环境和版本, gate: 回退的版本没有在这个环境分支上成功发布过 }
       - { name: ci, kind: build, run: 调用 ci.yml, description: 对合并后的结果运行全部检查 }
-      - { name: deploy-dev, kind: deploy, environment: dev, needs: [ci], run: pnpm release --env dev, description: "构建并推送镜像，执行未应用的迁移，更新 API，最后上传前端" }
-      - { name: smoke-dev, kind: verify, environment: dev, needs: [deploy-dev], run: pnpm smoke --env dev, gate: "运行的版本不是本次发布的版本；首页、健康检查或读取数据库失败" }
+      - { name: deploy-dev, kind: deploy, environment: dev, needs: [target, ci], run: pnpm run release --env dev, description: "构建并推送镜像，执行未应用的迁移，更新 API，最后上传前端" }
+      - { name: smoke-dev, kind: verify, environment: dev, needs: [deploy-dev], run: pnpm run smoke --env dev, gate: "运行的版本不是本次发布的版本；首页、健康检查或读取数据库失败" }
       - { name: e2e-dev, kind: e2e, environment: dev, needs: [smoke-dev], run: pnpm e2e, description: 设置 E2E_BASE_URL，对 dev 环境运行已完成的全部场景 }
   - name: 发布 test
     file: .github/workflows/release.yml
     on: [push to test（从 dev 晋升）, 手动运行并指定版本（回退）]
-    description: 回退时同样跳过 ci，只接受 test 分支上的提交
+    description: 回退时同样跳过 ci，只接受在 test 上成功发布过的版本
     jobs:
+      - { name: target, kind: other, run: 确定环境和版本, gate: 回退的版本没有在这个环境分支上成功发布过 }
       - { name: ci, kind: build, run: 调用 ci.yml }
-      - { name: deploy-test, kind: deploy, environment: test, needs: [ci], run: pnpm release --env test }
-      - { name: smoke-test, kind: verify, environment: test, needs: [deploy-test], run: pnpm smoke --env test, gate: 同 dev }
+      - { name: deploy-test, kind: deploy, environment: test, needs: [target, ci], run: pnpm run release --env test }
+      - { name: smoke-test, kind: verify, environment: test, needs: [deploy-test], run: pnpm run smoke --env test, gate: 同 dev }
   - name: 发布 prod
     file: .github/workflows/release.yml
     on: [push to main（从 test 晋升）, 手动运行并指定版本（回退）]
-    description: 回退时同样跳过 ci，只接受 main 分支上的提交；仍然需要批准
+    description: 回退时同样跳过 ci，只接受在 main 上成功发布过的版本；仍然需要批准
     jobs:
+      - { name: target, kind: other, run: 确定环境和版本, gate: 回退的版本没有在这个环境分支上成功发布过 }
       - { name: ci, kind: build, run: 调用 ci.yml }
-      - { name: approve-prod, kind: approval, environment: prod, needs: [ci], description: GitHub 的 environment「prod」暂停 deploy-prod，等用户批准。它不是单独的 job }
-      - { name: deploy-prod, kind: deploy, environment: prod, needs: [approve-prod], run: pnpm release --env prod }
-      - { name: smoke-prod, kind: verify, environment: prod, needs: [deploy-prod], run: pnpm smoke --env prod, gate: 同 dev, description: 只读取，不写入数据 }
+      - { name: approve-prod, kind: approval, environment: prod, needs: [target, ci], description: GitHub 的 environment「prod」暂停 deploy-prod，等用户批准。它不是单独的 job }
+      - { name: deploy-prod, kind: deploy, environment: prod, needs: [approve-prod], run: pnpm run release --env prod }
+      - { name: smoke-prod, kind: verify, environment: prod, needs: [deploy-prod], run: pnpm run smoke --env prod, gate: 同 dev, description: 只读取，不写入数据 }
 releases:
   - environment: dev
     trigger: 每次推送到 dev（Story 的 PR 被合并）
@@ -85,8 +93,8 @@ branches:
     - 标为 required 的 CI job 必须通过
     - 不要求他人审查，因为只有一名开发者，而 GitHub 不允许批准自己的 PR
     - main 只接受来自 test 和 hotfix/* 的 PR
-    - 禁止强制推送
-    - 禁止删除
+    - 禁止强制推送，管理员也不例外
+    - 禁止删除，管理员也不例外
 cloudAccess:
   - environment: dev
     method: oidc
