@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0032",
+  "type": "story",
+  "title": "US-013 用邮箱注册账号",
+  "summary": "8 点。改动功能行为、页面、API 和云资源（验证邮件模板）。8 个场景（正常 3、异常或边界 5）。依赖 US-012。",
+  "artifacts": [
+    "scrum/backlog/stories/US-013.md",
+    "scrum/backlog/features/US-013.feature"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": null,
+    "story": "US-013"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-28T07:11:26.252Z",
+  "decidedAt": "2026-12-28T07:12:30.252Z",
+  "decidedVia": "dashboard",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-28T07:12:30.585Z"
+}

@@ -141,3 +141,12 @@
 {"ts":"2026-12-28T07:07:20.709Z","phase":"refinement","sprint":null,"story":null,"type":"approval.requested","approval":"APR-0031","message":"Waiting for approval: 合并 chore/scrumkit-0.3.2 到 dev"}
 {"ts":"2026-12-28T07:07:20.751Z","phase":"refinement","sprint":null,"story":null,"type":"approval.approved","approval":"APR-0031","message":"Approved: 合并 chore/scrumkit-0.3.2 到 dev (用户在对话中回复：合并)"}
 {"ts":"2026-12-28T07:07:53.296Z","phase":"refinement","sprint":null,"story":null,"type":"constitution.checked","message":"Constitution LLM check passed"}
+{"ts":"2026-12-28T07:11:26.253Z","phase":"refinement","sprint":null,"story":null,"type":"approval.requested","approval":"APR-0032","message":"Waiting for approval: US-013 用邮箱注册账号"}
+{"ts":"2026-12-28T07:12:30.258Z","phase":"refinement","sprint":null,"story":null,"type":"approval.approved","approval":"APR-0032","message":"Approved: US-013 用邮箱注册账号"}
+{"ts":"2026-12-28T07:12:39.480Z","phase":"refinement","sprint":null,"story":"US-013","type":"story.status","message":"US-013 draft → ready"}
+{"ts":"2026-12-28T07:13:30.881Z","phase":"refinement","sprint":null,"story":null,"type":"approval.requested","approval":"APR-0033","message":"Waiting for approval: US-014 登录和退出"}
+{"ts":"2026-12-28T07:14:17.223Z","phase":"refinement","sprint":null,"story":null,"type":"approval.approved","approval":"APR-0033","message":"Approved: US-014 登录和退出"}
+{"ts":"2026-12-28T07:14:41.895Z","phase":"refinement","sprint":null,"story":"US-014","type":"story.status","message":"US-014 draft → ready"}
+{"ts":"2026-12-28T07:16:15.672Z","phase":"refinement","sprint":null,"story":null,"type":"approval.requested","approval":"APR-0034","message":"Waiting for approval: US-015 只有题库管理员能进入管理后台"}
+{"ts":"2026-12-28T07:17:51.614Z","phase":"refinement","sprint":null,"story":null,"type":"approval.approved","approval":"APR-0034","message":"Approved: US-015 只有题库管理员能进入管理后台"}
+{"ts":"2026-12-28T07:17:57.563Z","phase":"refinement","sprint":null,"story":"US-015","type":"story.status","message":"US-015 draft → ready"}

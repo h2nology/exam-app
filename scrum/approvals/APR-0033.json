@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0033",
+  "type": "story",
+  "title": "US-014 登录和退出",
+  "summary": "5 点。改动功能行为、页面和 API，新增账号页面。8 个场景（正常 3、异常或边界 5）。依赖 US-013。",
+  "artifacts": [
+    "scrum/backlog/stories/US-014.md",
+    "scrum/backlog/features/US-014.feature"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": null,
+    "story": "US-014"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-28T07:13:30.880Z",
+  "decidedAt": "2026-12-28T07:14:17.221Z",
+  "decidedVia": "dashboard",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-28T07:14:17.893Z"
+}

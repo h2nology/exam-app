@@ -344,65 +344,143 @@
     {
       "id": "US-013",
       "title": "用邮箱注册账号",
-      "summary": "考生用邮箱和密码注册账号，验证邮箱后即可使用",
-      "status": "draft",
-      "points": null,
+      "summary": "考生用邮箱和密码注册账号，验证邮箱后自动登录",
+      "status": "ready",
+      "points": 8,
       "sprint": null,
       "persona": "examinee",
       "activity": "使用账号",
       "release": "mvp",
-      "type": null,
-      "changes": null,
-      "hasUi": null,
-      "pages": [],
-      "dependsOn": [],
-      "nfr": [],
-      "steps": null,
+      "type": "feature",
+      "changes": [
+        "behavior",
+        "logic",
+        "code",
+        "ui",
+        "api",
+        "cloud"
+      ],
+      "hasUi": true,
+      "pages": [
+        "首页"
+      ],
+      "dependsOn": [
+        "US-012"
+      ],
+      "nfr": [
+        "NFR-SEC-01",
+        "NFR-SEC-04",
+        "NFR-SEC-05",
+        "NFR-OPS-04",
+        "NFR-REG-02",
+        "NFR-REG-07"
+      ],
+      "steps": [
+        "mockup",
+        "design",
+        "iac",
+        "tdd",
+        "code-review",
+        "ui-review",
+        "acceptance"
+      ],
       "step": null,
       "createdAt": "2026-12-27T11:54:38.534Z",
-      "updatedAt": "2026-12-27T11:54:38.535Z"
+      "updatedAt": "2026-12-28T07:12:39.478Z"
     },
     {
       "id": "US-014",
       "title": "登录和退出",
-      "summary": "用户用邮箱和密码登录，使用结束后可以退出",
-      "status": "draft",
-      "points": null,
+      "summary": "考生用邮箱和密码登录，保持 30 天，使用结束后可以退出当前设备",
+      "status": "ready",
+      "points": 5,
       "sprint": null,
       "persona": "examinee",
       "activity": "使用账号",
       "release": "mvp",
-      "type": null,
-      "changes": null,
-      "hasUi": null,
-      "pages": [],
-      "dependsOn": [],
-      "nfr": [],
-      "steps": null,
+      "type": "feature",
+      "changes": [
+        "behavior",
+        "logic",
+        "code",
+        "ui",
+        "api"
+      ],
+      "hasUi": true,
+      "pages": [
+        "首页",
+        "账号页面"
+      ],
+      "dependsOn": [
+        "US-013"
+      ],
+      "nfr": [
+        "NFR-SEC-01",
+        "NFR-SEC-03",
+        "NFR-SEC-04",
+        "NFR-SEC-05",
+        "NFR-OPS-04",
+        "NFR-REG-07"
+      ],
+      "steps": [
+        "mockup",
+        "design",
+        "tdd",
+        "code-review",
+        "ui-review",
+        "acceptance"
+      ],
       "step": null,
       "createdAt": "2026-12-27T11:54:38.574Z",
-      "updatedAt": "2026-12-27T11:54:38.575Z"
+      "updatedAt": "2026-12-28T07:14:41.894Z"
     },
     {
       "id": "US-015",
       "title": "只有题库管理员能进入管理后台",
-      "summary": "题库管理员登录后能进入管理后台，考生不能访问",
-      "status": "draft",
-      "points": null,
+      "summary": "题库管理员用多因素认证登录后能进入管理后台，考生不能访问",
+      "status": "ready",
+      "points": 5,
       "sprint": null,
       "persona": "author",
       "activity": "管理题库",
       "release": "mvp",
-      "type": null,
-      "changes": null,
-      "hasUi": null,
-      "pages": [],
-      "dependsOn": [],
-      "nfr": [],
-      "steps": null,
+      "type": "feature",
+      "changes": [
+        "behavior",
+        "logic",
+        "code",
+        "ui",
+        "db",
+        "api"
+      ],
+      "hasUi": true,
+      "pages": [
+        "管理后台首页"
+      ],
+      "dependsOn": [
+        "US-014"
+      ],
+      "nfr": [
+        "NFR-SEC-01",
+        "NFR-SEC-02",
+        "NFR-SEC-03",
+        "NFR-SEC-04",
+        "NFR-OPS-04",
+        "NFR-OPS-05",
+        "NFR-REG-02"
+      ],
+      "steps": [
+        "mockup",
+        "design",
+        "tdd",
+        "work",
+        "code-review",
+        "ui-review",
+        "acceptance"
+      ],
       "step": null,
       "createdAt": "2026-12-27T11:54:38.616Z",
-      "updatedAt": "2026-12-27T11:54:38.617Z"
+      "updatedAt": "2026-12-28T07:17:57.561Z"
     },
     {
       "id": "US-016",

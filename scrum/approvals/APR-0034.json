@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0034",
+  "type": "story",
+  "title": "US-015 只有题库管理员能进入管理后台",
+  "summary": "5 点。改动功能行为、页面、API 和 DB（审计表）。10 个场景（正常 3、异常或边界 7）。依赖 US-014。",
+  "artifacts": [
+    "scrum/backlog/stories/US-015.md",
+    "scrum/backlog/features/US-015.feature"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": null,
+    "story": "US-015"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-28T07:16:15.671Z",
+  "decidedAt": "2026-12-28T07:17:51.612Z",
+  "decidedVia": "dashboard",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-28T07:17:52.077Z"
+}
