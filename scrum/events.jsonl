@@ -122,3 +122,9 @@
 {"ts":"2026-12-28T00:45:54.159Z","phase":"sprint","sprint":0,"story":"US-007","type":"story.status","message":"US-007 in_progress → done"}
 {"ts":"2026-12-28T01:06:05.096Z","phase":"sprint","sprint":0,"story":null,"type":"approval.requested","approval":"APR-0026","message":"Waiting for approval: 合并 story/US-007 到 dev（去掉 DynamoDB 端点）"}
 {"ts":"2026-12-28T01:06:05.140Z","phase":"sprint","sprint":0,"story":null,"type":"approval.approved","approval":"APR-0026","message":"Approved: 合并 story/US-007 到 dev（去掉 DynamoDB 端点） (用户在对话中同意：合并到 dev)"}
+{"ts":"2026-12-28T05:42:03.596Z","phase":"sprint","sprint":0,"story":"US-009","type":"story.status","message":"US-009 planned → in_progress"}
+{"ts":"2026-12-28T05:42:03.638Z","phase":"sprint","sprint":0,"story":"US-009","type":"story.step","step":"tdd","message":"US-009: tdd"}
+{"ts":"2026-12-28T05:50:18.283Z","phase":"sprint","sprint":0,"story":"US-009","type":"story.step","step":"code-review","message":"US-009: code-review"}
+{"ts":"2026-12-28T06:02:59.527Z","phase":"sprint","sprint":0,"story":"US-009","type":"story.step","step":"acceptance","message":"US-009: acceptance"}
+{"ts":"2026-12-28T06:02:59.571Z","phase":"sprint","sprint":0,"story":"US-009","type":"approval.requested","approval":"APR-0027","message":"Waiting for approval: 合并 story/US-009 到 dev（项目骨架和本地检查）"}
+{"ts":"2026-12-28T06:08:12.920Z","phase":"sprint","sprint":0,"story":"US-009","type":"approval.approved","approval":"APR-0027","message":"Approved: 合并 story/US-009 到 dev（项目骨架和本地检查） (用户在对话中回复：同意，合并到 dev 并验收 US-009)"}

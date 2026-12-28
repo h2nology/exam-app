@@ -268,7 +268,7 @@ design-workbench/         设计工作台，不是产品代码
 scrum/                    需求、设计和过程记录
 ```
 
-除 `infra/`、`design-workbench/` 和 `scrum/` 外，其余目录在 US-009 中创建。
+`usecases/` 和 `domain/` 在第一个需要它们的 Story 中创建，依赖规则已写在 `eslint.config.js` 中。
 
 ### 依赖规则
 
@@ -323,6 +323,7 @@ flowchart LR
 ## 对后续 Story 的要求
 
 - **US-008**：设计怎样创建 API 的数据库用户（`exam_<环境>_app`，授予 `rds_iam`）和执行迁移。数据库在隔离的子网中，目前只有 API 任务能连接，而 API 不能读取主密码。
+- **第一个接收输入的 Story**：输入有误时返回 4xx 和对应的错误代码。目前所有异常都返回 500，会计入 5xx 告警。
 - **US-008**：ECS 服务使用两个目标组，选择发布方式时要确认支持这种设置。
 
 ## 上线前必须完成

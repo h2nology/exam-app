@@ -1,6 +1,18 @@
 /* 主题：清新进阶（shadcn/ui 的 CSS 变量格式） */
-@font-face { font-family: "Figtree Variable"; font-weight: 200 900; font-display: swap; src: url("@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2") format("woff2-variations"); }
-@font-face { font-family: "JetBrains Mono Variable"; font-weight: 200 900; font-display: swap; src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations"); }
+@font-face {
+  font-family: 'Figtree Variable';
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2')
+    format('woff2-variations');
+}
+@font-face {
+  font-family: 'JetBrains Mono Variable';
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2')
+    format('woff2-variations');
+}
 
 :root {
   --radius: 0.625rem;
@@ -10,9 +22,15 @@
   --motion-slow: 260ms;
   --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-leave: cubic-bezier(0.7, 0, 0.84, 0);
-  --app-font-heading: "Figtree Variable", "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-  --app-font-body: "Figtree Variable", "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
-  --app-font-mono: "JetBrains Mono Variable", "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", "Microsoft YaHei", monospace;
+  --app-font-heading:
+    'Figtree Variable', 'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Microsoft YaHei',
+    sans-serif;
+  --app-font-body:
+    'Figtree Variable', 'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC', 'Microsoft YaHei',
+    sans-serif;
+  --app-font-mono:
+    'JetBrains Mono Variable', 'PingFang SC', 'Hiragino Sans', 'Noto Sans CJK SC',
+    'Microsoft YaHei', monospace;
   --background: oklch(1 0 0);
   --foreground: oklch(0.25 0.025 190);
   --card: oklch(1 0 0);
@@ -97,7 +115,11 @@
 }
 
 :lang(ja) {
-  --app-font-heading: "Figtree Variable", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic UI", "Meiryo", sans-serif;
-  --app-font-body: "Figtree Variable", "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic UI", "Meiryo", sans-serif;
+  --app-font-heading:
+    'Figtree Variable', 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic UI', 'Meiryo', sans-serif;
+  --app-font-body:
+    'Figtree Variable', 'Hiragino Sans', 'Noto Sans CJK JP', 'Yu Gothic UI', 'Meiryo', sans-serif;
 }
-:lang(ja) { font-family: var(--app-font-body); }
+:lang(ja) {
+  font-family: var(--app-font-body);
+}

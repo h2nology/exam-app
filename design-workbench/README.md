@@ -5,16 +5,17 @@
 ## 使用方法
 
 ```bash
+pnpm install          # 在仓库根目录执行一次即可
 cd design-workbench
-pnpm install
 pnpm typecheck
 pnpm build:themes   # 输出到 scrum/design/themes/<id>.html
 ```
 
 ## 结构
 
-- `themes/<id>.css`：主题文件，shadcn/ui 的 CSS 变量格式，应用会原样使用选定的那一个
-- `src/index.css`：Tailwind 和 shadcn/ui 的入口，并把组件的动画时长换成主题的 token
+- `../apps/web/src/styles/fresh.css`：选定的主题。应用和工作台共用这一个文件，只在那里修改
+- `../apps/web/src/styles/base.css`：Tailwind 和 shadcn/ui 的入口，并把组件的动画时长换成主题的 token，同样共用
+- `themes/<id>.css`：没有选中的主题，留作记录
 - `src/theme-preview.tsx`：所有主题共用的预览页
 - `src/theme-info.ts`：预览页顶部的说明文字
 - `src/components/ui/`：用 shadcn CLI 添加的组件

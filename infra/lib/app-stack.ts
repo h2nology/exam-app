@@ -14,6 +14,7 @@ import * as appscaling from 'aws-cdk-lib/aws-applicationautoscaling';
 import type { Construct } from 'constructs';
 import { type EnvConfig, removalPolicyOf } from './config.ts';
 import type { DataStack } from './data-stack.ts';
+import { CONTENT_SECURITY_POLICY } from './content-security-policy.ts';
 import { API_PORT, DB_NAME, DB_PORT, dbUser, HEALTH_PATH, name } from './naming.ts';
 import type { NetworkStack, SecurityGroupRole } from './network-stack.ts';
 
@@ -23,17 +24,6 @@ const SPA_ROUTING = `function handler(event) {
   if (!request.uri.split('/').pop().includes('.')) request.uri = '/index.html';
   return request;
 }`;
-
-const CONTENT_SECURITY_POLICY = [
-  "default-src 'self'",
-  // 组件库会写入行内样式
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
-  "object-src 'none'",
-  "base-uri 'self'",
-  "form-action 'self'",
-  "frame-ancestors 'none'",
-].join('; ');
 
 /** 入口、前端文件和 API */
 export class AppStack extends cdk.Stack {
@@ -46,7 +36,7 @@ export class AppStack extends cdk.Stack {
     id: string,
     private readonly cfg: EnvConfig,
     private readonly network: NetworkStack,
-    private readonly data: DataStack,
+    data: DataStack,
     props: cdk.StackProps,
   ) {
     super(scope, id, props);
@@ -58,7 +48,12 @@ export class AppStack extends cdk.Stack {
     const distribution = this.#createDistribution();
     const siteOrigin = `https://${cfg.domain?.name ?? distribution.distributionDomainName}`;
 
-    const examinee = this.#createLogin('examinee', data.examineePool, siteOrigin, cdk.Duration.days(30));
+    const examinee = this.#createLogin(
+      'examinee',
+      data.examineePool,
+      siteOrigin,
+      cdk.Duration.days(30),
+    );
     const admin = this.#createLogin('admin', data.adminPool, siteOrigin, cdk.Duration.hours(12));
 
     this.#createApi({
@@ -324,7 +319,11 @@ export class AppStack extends cdk.Stack {
         minCapacity: minTasks,
         maxCapacity: maxTasks,
       });
-      scaling.scaleOnSchedule('Stop', { ...at(runningHours.stopHour), minCapacity: 0, maxCapacity: 0 });
+      scaling.scaleOnSchedule('Stop', {
+        ...at(runningHours.stopHour),
+        minCapacity: 0,
+        maxCapacity: 0,
+      });
     }
   }
 }

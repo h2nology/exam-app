@@ -1,0 +1,16 @@
+# 需求和过程记录由 scrumkit 管理；设计工作台不是产品代码
+scrum/
+design-workbench/
+.claude/
+pnpm-lock.yaml
+
+# 自动生成，或由 shadcn CLI 添加
+*.gen.ts
+apps/web/src/components/ui/
+
+dist/
+cdk.out/
+coverage/
+.features-gen/
+test-results/
+playwright-report/

@@ -4,8 +4,10 @@
 
 ## 检查（不需要 AWS 账号，不改变云上的任何内容）
 
+先在仓库根目录执行 `pnpm install`。
+
 ```bash
-pnpm install
+cd infra
 pnpm typecheck
 pnpm test
 pnpm synth
@@ -19,14 +21,14 @@ dev 和 test 必须先经过 scrumkit 的云变更审批；prod 由用户在自�
 
 按以下顺序部署：
 
-| 顺序 | Stack | 内容 | 部署时传入的参数 |
-| --- | --- | --- | --- |
-| 1 | `exam-<env>-iam` | 全部 IAM 角色 | 无 |
-| 2 | `exam-<env>-network` | VPC、子网、NAT、安全组 | `CloudFrontPrefixListId` |
-| 3 | `exam-<env>-data` | Aurora、Cognito 用户池、ECR | 无 |
-| 4 | `exam-<env>-app` | CloudFront、S3、ALB、ECS、登录页面 | `ApiImageTag`，ECR 中必须已有这个镜像 |
-| 5 | `exam-<env>-monitor` | 告警和预算 | `AlertEmail` |
-| 6 | `exam-prod-external-monitor` | 外部检查（us-east-1，只有 prod） | `SiteHost`、`AlertEmail` |
+| 顺序 | Stack                        | 内容                               | 部署时传入的参数                      |
+| ---- | ---------------------------- | ---------------------------------- | ------------------------------------- |
+| 1    | `exam-<env>-iam`             | 全部 IAM 角色                      | 无                                    |
+| 2    | `exam-<env>-network`         | VPC、子网、NAT、安全组             | `CloudFrontPrefixListId`              |
+| 3    | `exam-<env>-data`            | Aurora、Cognito 用户池、ECR        | 无                                    |
+| 4    | `exam-<env>-app`             | CloudFront、S3、ALB、ECS、登录页面 | `ApiImageTag`，ECR 中必须已有这个镜像 |
+| 5    | `exam-<env>-monitor`         | 告警和预算                         | `AlertEmail`                          |
+| 6    | `exam-prod-external-monitor` | 外部检查（us-east-1，只有 prod）   | `SiteHost`、`AlertEmail`              |
 
 ### 首次部署前
 

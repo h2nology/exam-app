@@ -1,0 +1,45 @@
+openapi: 3.1.0
+info:
+  title: exam-app API
+  version: 0.1.0
+  description: 前端使用的类型从本文件生成（`pnpm --filter @exam/web generate:api`）。
+servers:
+  - url: /
+paths:
+  /api/health:
+    get:
+      operationId: getHealth
+      summary: 健康检查
+      description: 只表示 API 进程能处理请求，不检查数据库。不需要登录。
+      security: []
+      responses:
+        '200':
+          description: 正常
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+components:
+  schemas:
+    Health:
+      type: object
+      required: [status, version]
+      properties:
+        status:
+          type: string
+          const: ok
+        version:
+          type: string
+          description: 正在运行的版本（Git 的提交 ID）
+          examples: [a1b2c3d]
+    Error:
+      type: object
+      description: 所有错误共用的格式。不含可以直接显示的文字，由前端按代码查找对应语言的文字。
+      required: [code, requestId]
+      properties:
+        code:
+          type: string
+          enum: [NOT_FOUND, INTERNAL_ERROR]
+        requestId:
+          type: string
+          format: uuid

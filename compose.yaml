@@ -1,0 +1,29 @@
+# 本地开发和单体测试用的数据库。只监听本机；密码仅供本地使用。
+name: exam-app-local
+
+x-postgres: &postgres
+  image: public.ecr.aws/docker/library/postgres:17
+  environment:
+    POSTGRES_DB: exam
+    POSTGRES_USER: exam
+    POSTGRES_PASSWORD: local-only
+  healthcheck:
+    test: [CMD-SHELL, pg_isready -h 127.0.0.1 -U exam]
+    interval: 1s
+    timeout: 3s
+    retries: 30
+
+services:
+  db:
+    <<: *postgres
+    ports: ['127.0.0.1:5432:5432']
+    volumes: ['db:/var/lib/postgresql/data']
+
+  # 单体测试用，数据只放在内存中
+  db-test:
+    <<: *postgres
+    ports: ['127.0.0.1:55432:5432']
+    tmpfs: /var/lib/postgresql/data
+
+volumes:
+  db:

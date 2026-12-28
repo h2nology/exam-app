@@ -1,4 +1,5 @@
 import { RemovalPolicy } from 'aws-cdk-lib';
+import { RetentionDays } from 'aws-cdk-lib/aws-logs';
 
 /** 各环境的设置。环境之间的差异只写在这里，不包含任何密钥。 */
 export interface EnvConfig {
@@ -35,7 +36,7 @@ export interface EnvConfig {
   readonly flowLogs: boolean;
   /** 从外部检查可访问性（Route 53，资源在 us-east-1） */
   readonly externalMonitoring: boolean;
-  readonly logDays: 90;
+  readonly logDays: RetentionDays;
   /** 各环境之和等于 NFR-OPS-01 的 1,000 美元 */
   readonly monthlyBudgetUsd: number;
   readonly budgetAlertPercents: readonly number[];
@@ -50,7 +51,7 @@ const common = {
   project: 'exam',
   region: 'ap-northeast-1',
   availabilityZones: ['ap-northeast-1a', 'ap-northeast-1c'],
-  logDays: 90,
+  logDays: RetentionDays.THREE_MONTHS,
   budgetAlertPercents: [60, 80, 100],
 } as const;
 

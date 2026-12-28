@@ -73,7 +73,10 @@ export class MonitorStack extends cdk.Stack {
       comparisonOperator: cw.ComparisonOperator.GREATER_THAN_THRESHOLD,
       evaluationPeriods: 1,
     });
-    for (const [statistic, seconds] of [['p95', 1], ['p99', 3]] as const) {
+    for (const [statistic, seconds] of [
+      ['p95', 1],
+      ['p99', 3],
+    ] as const) {
       alarm(`api-latency-${statistic}`, {
         alarmDescription: `API 响应时间的 ${statistic} 超过 ${seconds} 秒，持续 15 分钟（NFR-PERF-04）`,
         metric: metrics.targetResponseTime({ ...fiveMinutes, statistic }),
