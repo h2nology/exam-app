@@ -268,7 +268,7 @@ design-workbench/         设计工作台，不是产品代码
 scrum/                    需求、设计和过程记录
 ```
 
-除 `infra/`、`design-workbench/` 和 `scrum/` 外，其余目录在 US-009 中创建。
+`usecases/` 和 `domain/` 在第一个需要它们的 Story 中创建，依赖规则已写在 `eslint.config.js` 中。
 
 ### 依赖规则
 

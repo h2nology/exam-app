@@ -221,7 +221,7 @@
       "key": "skeleton",
       "title": "项目骨架和本地检查",
       "summary": "搭建一个能在本地完整运行的空项目，在此基础上可以开始编写业务代码。",
-      "status": "planned",
+      "status": "in_progress",
       "points": 0,
       "sprint": 0,
       "persona": null,
@@ -244,9 +244,9 @@
         "code-review",
         "acceptance"
       ],
-      "step": null,
+      "step": "tdd",
       "createdAt": "2026-12-27T11:43:03.643Z",
-      "updatedAt": "2026-12-27T11:47:27.728Z"
+      "updatedAt": "2026-12-28T05:42:03.636Z"
     },
     {
       "id": "US-010",

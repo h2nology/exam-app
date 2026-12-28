@@ -122,3 +122,5 @@
 {"ts":"2026-12-28T00:45:54.159Z","phase":"sprint","sprint":0,"story":"US-007","type":"story.status","message":"US-007 in_progress → done"}
 {"ts":"2026-12-28T01:06:05.096Z","phase":"sprint","sprint":0,"story":null,"type":"approval.requested","approval":"APR-0026","message":"Waiting for approval: 合并 story/US-007 到 dev（去掉 DynamoDB 端点）"}
 {"ts":"2026-12-28T01:06:05.140Z","phase":"sprint","sprint":0,"story":null,"type":"approval.approved","approval":"APR-0026","message":"Approved: 合并 story/US-007 到 dev（去掉 DynamoDB 端点） (用户在对话中同意：合并到 dev)"}
+{"ts":"2026-12-28T05:42:03.596Z","phase":"sprint","sprint":0,"story":"US-009","type":"story.status","message":"US-009 planned → in_progress"}
+{"ts":"2026-12-28T05:42:03.638Z","phase":"sprint","sprint":0,"story":"US-009","type":"story.step","step":"tdd","message":"US-009: tdd"}
