@@ -166,3 +166,4 @@
 {"ts":"2026-12-28T07:44:16.529Z","phase":"sprint","sprint":1,"story":"US-008","type":"constitution.checked","message":"Constitution LLM check passed"}
 {"ts":"2026-12-28T07:44:16.688Z","phase":"sprint","sprint":1,"story":"US-008","type":"story.step","step":"acceptance","message":"US-008: acceptance"}
 {"ts":"2026-12-28T07:44:16.730Z","phase":"sprint","sprint":1,"story":"US-008","type":"approval.requested","approval":"APR-0036","message":"Waiting for approval: Merge story/US-008 into dev"}
+{"ts":"2026-12-28T07:47:40.268Z","phase":"sprint","sprint":1,"story":"US-008","type":"approval.approved","approval":"APR-0036","message":"Approved: Merge story/US-008 into dev"}

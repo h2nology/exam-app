@@ -10,7 +10,7 @@
     "scrum/sprints/sprint-01/code-review.md"
   ],
   "options": [],
-  "status": "pending",
+  "status": "approved",
   "choice": null,
   "comment": "",
   "context": {
@@ -19,8 +19,8 @@
   },
   "payload": {},
   "requestedAt": "2026-12-28T07:44:16.729Z",
-  "decidedAt": null,
-  "decidedVia": null,
+  "decidedAt": "2026-12-28T07:47:40.266Z",
+  "decidedVia": "dashboard",
   "consumedAt": null,
-  "acknowledgedAt": null
+  "acknowledgedAt": "2026-12-28T07:47:40.819Z"
 }
