@@ -1,5 +1,30 @@
 {
   "schemaVersion": 1,
   "iac": "cdk",
-  "environments": []
+  "environments": [
+    {
+      "name": "dev",
+      "kind": "dev",
+      "provider": "aws",
+      "accountId": null,
+      "region": "ap-northeast-1",
+      "profile": null
+    },
+    {
+      "name": "test",
+      "kind": "staging",
+      "provider": "aws",
+      "accountId": null,
+      "region": "ap-northeast-1",
+      "profile": null
+    },
+    {
+      "name": "prod",
+      "kind": "prod",
+      "provider": "aws",
+      "accountId": null,
+      "region": "ap-northeast-1",
+      "profile": null
+    }
+  ]
 }

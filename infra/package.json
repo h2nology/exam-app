@@ -1,0 +1,26 @@
+{
+  "name": "@exam/infra",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --coverage",
+    "synth": "pnpm run \"/^synth:/\"",
+    "synth:dev": "cdk synth -q -c env=dev -o cdk.out/dev",
+    "synth:test": "cdk synth -q -c env=test -o cdk.out/test",
+    "synth:prod": "cdk synth -q -c env=prod -o cdk.out/prod"
+  },
+  "dependencies": {
+    "aws-cdk-lib": "2.279.0",
+    "constructs": "^10.8.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "aws-cdk": "^2.1152.0",
+    "tsx": "^4.23.16",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}
