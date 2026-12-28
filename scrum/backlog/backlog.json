@@ -256,7 +256,7 @@
       "key": "remote-ci",
       "title": "远程仓库和 CI 检查",
       "summary": "把代码和各个环境分支推送到远程仓库，并让 CI 检查跑起来。",
-      "status": "in_progress",
+      "status": "done",
       "points": 0,
       "sprint": 1,
       "persona": null,
@@ -278,9 +278,9 @@
         "code-review",
         "acceptance"
       ],
-      "step": "acceptance",
+      "step": null,
       "createdAt": "2026-12-27T11:43:03.643Z",
-      "updatedAt": "2026-12-28T12:56:06.895Z"
+      "updatedAt": "2026-12-28T13:09:50.955Z"
     },
     {
       "id": "US-011",
