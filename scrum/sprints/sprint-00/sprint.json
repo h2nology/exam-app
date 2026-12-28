@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "number": 0,
   "goal": "产品方向和技术方案已确定，空项目能在本地完整运行",
-  "status": "active",
+  "status": "acceptance",
   "stories": [
     "US-001",
     "US-002",
