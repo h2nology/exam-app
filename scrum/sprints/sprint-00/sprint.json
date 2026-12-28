@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "number": 0,
   "goal": "产品方向和技术方案已确定，空项目能在本地完整运行",
-  "status": "retrospective",
+  "status": "done",
   "stories": [
     "US-001",
     "US-002",
@@ -14,9 +14,9 @@
     "US-009"
   ],
   "plannedPoints": 0,
-  "velocity": null,
-  "goalAchieved": null,
+  "velocity": 0,
+  "goalAchieved": true,
   "deadline": "2027-01-10",
   "startedAt": "2026-12-27T11:47:27.727Z",
-  "endedAt": null
+  "endedAt": "2026-12-28T06:41:47.511Z"
 }

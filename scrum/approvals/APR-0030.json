@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0030",
+  "type": "retro-actions",
+  "title": "Sprint 0 的改进措施",
+  "summary": "修改 Definition of Done 的两项：1. 审查发现的严重和主要问题，修正后要有测试，并确认去掉修正时测试会失败。2. 宪法检查的范围改为 Story 分支的全部改动，不只是 hook 记录的文件。可以只同意其中一项。",
+  "artifacts": [
+    "scrum/sprints/sprint-00/retrospective.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "用户在对话中回复：同意这两项修改，结束 Sprint 0",
+  "context": {
+    "sprint": 0,
+    "story": null
+  },
+  "payload": {},
+  "requestedAt": "2026-12-28T06:16:53.661Z",
+  "decidedAt": "2026-12-28T06:41:47.436Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-28T06:41:47.436Z"
+}
