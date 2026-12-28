@@ -157,3 +157,5 @@
 {"ts":"2026-12-28T07:23:47.347Z","phase":"sprint","sprint":1,"story":null,"type":"approval.requested","approval":"APR-0035","message":"Waiting for approval: Sprint 1 计划"}
 {"ts":"2026-12-28T07:23:47.390Z","phase":"sprint","sprint":1,"story":null,"type":"approval.approved","approval":"APR-0035","message":"Approved: Sprint 1 计划 (用户在对话中选择了范围（到 US-014，13 点）和截止日期 2027-01-11)"}
 {"ts":"2026-12-28T07:23:47.431Z","phase":"sprint","sprint":1,"story":null,"type":"sprint.step","step":"implement","message":"Sprint 1: implement"}
+{"ts":"2026-12-28T07:24:22.366Z","phase":"sprint","sprint":1,"story":"US-008","type":"story.status","message":"US-008 planned → in_progress"}
+{"ts":"2026-12-28T07:29:19.824Z","phase":"sprint","sprint":1,"story":"US-008","type":"note","message":"CI/CD 的选择（用户在对话中确认）：GitHub Actions；公开仓库，生产发布由指定批准人在 GitHub 上批准；API 滚动更新；Story 用 PR 合并，由用户合并"}

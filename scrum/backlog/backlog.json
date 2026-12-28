@@ -194,14 +194,16 @@
       "key": "cicd-design",
       "title": "CI/CD 和密钥管理设计",
       "summary": "设计流水线、经过各个环境的发布流程、分支规则，以及密钥的管理方式。",
-      "status": "planned",
+      "status": "in_progress",
       "points": 0,
       "sprint": 1,
       "persona": null,
       "activity": null,
       "release": "mvp",
       "type": "setup",
-      "changes": [],
+      "changes": [
+        "code"
+      ],
       "hasUi": false,
       "pages": [],
       "dependsOn": [
@@ -210,11 +212,12 @@
       "nfr": [],
       "steps": [
         "work",
+        "code-review",
         "acceptance"
       ],
       "step": null,
       "createdAt": "2026-12-27T11:43:03.642Z",
-      "updatedAt": "2026-12-28T07:23:47.302Z"
+      "updatedAt": "2026-12-28T07:29:19.782Z"
     },
     {
       "id": "US-009",
