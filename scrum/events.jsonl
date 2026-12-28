@@ -168,3 +168,5 @@
 {"ts":"2026-12-28T07:44:16.730Z","phase":"sprint","sprint":1,"story":"US-008","type":"approval.requested","approval":"APR-0036","message":"Waiting for approval: Merge story/US-008 into dev"}
 {"ts":"2026-12-28T07:47:40.268Z","phase":"sprint","sprint":1,"story":"US-008","type":"approval.approved","approval":"APR-0036","message":"Approved: Merge story/US-008 into dev"}
 {"ts":"2026-12-28T07:48:34.456Z","phase":"sprint","sprint":1,"story":"US-008","type":"story.status","message":"US-008 in_progress → done"}
+{"ts":"2026-12-28T07:54:58.666Z","phase":"sprint","sprint":1,"story":"US-010","type":"story.status","message":"US-010 planned → in_progress"}
+{"ts":"2026-12-28T07:55:58.341Z","phase":"sprint","sprint":1,"story":"US-010","type":"story.step","step":"work","message":"US-010: work"}

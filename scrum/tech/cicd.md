@@ -1,6 +1,6 @@
 # CI/CD 说明
 
-流水线、发布流程、分支规则和密钥见 [cicd.yaml](cicd.yaml)。本文说明理由和操作方法。流水线文件在 US-010 和 US-012 中编写，**目前还没有运行过**。
+流水线、发布流程、分支规则和密钥见 [cicd.yaml](cicd.yaml)。本文说明理由和操作方法。流水线文件是 `.github/workflows/ci.yml` 和 `release.yml`。发布使用的 `release` 和 `smoke` 命令在 US-012 中编写，在那之前 `DEPLOY_ENABLED` 为 `false`：推送到环境分支时只运行检查，不发布。
 
 相关决定：[ADR-0017](adr/ADR-0017-github-actions.md)、[ADR-0018](adr/ADR-0018-rolling-release.md)。
 
@@ -102,7 +102,7 @@ dev 和 test 在东京时间 0:00～8:00 停止。这段时间内发布会在第
 
 **US-010**
 
-1. 创建公开的 GitHub 仓库。
+1. 创建公开的 GitHub 仓库 `h2nology/exam-app`，默认分支为 `dev`：手动运行 `release.yml`（回退）要求默认分支上有这个文件。
 2. 为 `dev`、`test`、`main` 设置分支规则（见 cicd.yaml）。只在 `dev` 的规则中，把 Repository admin 加入 bypass 名单，用来直接推送流程记录。GitHub 不检查推送了哪些文件，所以误推代码时不会被拦住。
 3. 创建 environment `dev`、`test`、`prod`，各自只允许对应的分支。`prod` 的批准人设为本人，并且不勾选「Prevent self-review」，否则没有人能批准。
 4. 设置外部贡献者的 workflow 需要批准。
@@ -110,5 +110,5 @@ dev 和 test 在东京时间 0:00～8:00 停止。这段时间内发布会在第
 
 **US-012**
 
-1. 在每个 environment 中设置变量 `AWS_ROLE_ARN`。
+1. 在每个 environment 中设置变量 `AWS_ROLE_ARN`，并设置仓库变量 `E2E_BASE_URL_DEV`（dev 的网址）。
 2. dev 环境准备好之后，把 `DEPLOY_ENABLED` 改为 `true`。它只在首次发布之前关闭，以后不能用它绕过失败的发布。
