@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0026",
+  "type": "merge",
+  "title": "合并 story/US-007 到 dev（去掉 DynamoDB 端点）",
+  "summary": "去掉没有使用的 DynamoDB 端点，更正 ADR-0012。只合并到本地 dev，不推送。",
+  "artifacts": [
+    "scrum/tech/architecture/architecture.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "用户在对话中同意：合并到 dev",
+  "context": {
+    "sprint": 0,
+    "story": "US-007"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-28T01:06:05.095Z",
+  "decidedAt": "2026-12-28T01:06:05.139Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-28T01:06:05.139Z"
+}
