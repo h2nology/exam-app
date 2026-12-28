@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0027",
+  "type": "merge",
+  "title": "合并 story/US-009 到 dev（项目骨架和本地检查）",
+  "summary": "加入前端、API 和 E2E 的骨架，改用 pnpm workspace，并统一静态检查和格式。代码审查：critical 0，major 3 项全部解决，minor 10 项解决 9 项。还没有 CI，本地检查全部通过。只合并到本地 dev，不推送。",
+  "artifacts": [
+    "README.md",
+    "scrum/backlog/features/US-009.feature",
+    "scrum/sprints/sprint-00/code-review.md"
+  ],
+  "options": [],
+  "status": "pending",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": "US-009"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-28T06:02:59.570Z",
+  "decidedAt": null,
+  "decidedVia": null,
+  "consumedAt": null,
+  "acknowledgedAt": null
+}
