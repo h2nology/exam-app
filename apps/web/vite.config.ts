@@ -27,6 +27,8 @@ export default defineConfig({
   build: { assetsInlineLimit: 0 },
   test: {
     environment: 'jsdom',
+    // 要长于 tests/support/setup.ts 中等待元素的时间
+    testTimeout: 20_000,
     include: ['tests/**/*.test.{ts,tsx}'],
     setupFiles: 'tests/support/setup.ts',
     coverage: {
