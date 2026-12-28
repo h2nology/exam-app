@@ -74,7 +74,7 @@ dev 和 test 在东京时间 0:00～8:00 停止。这段时间内发布会在第
 
 ## 需要注意的 GitHub 行为
 
-- **只改动 `scrum/` 的推送**不运行 CI，也不发布。所以 `scrum/tech/api/openapi.yaml` 的改动，以及把 Story 改为开始或完成的 `backlog.json`，要在 Story 分支上提交，否则出错时要到下一个 PR 才会发现。PR 不使用这个过滤：必需检查没有运行时，PR 会一直等待。
+- **只改动 `scrum/` 的推送**不运行 CI，也不发布。所以 `scrum/tech/api/openapi.yaml` 的改动、把 Story 改为开始的 `backlog.json`，以及已开始的 Story 的 `.feature` 文件，要在 Story 分支上提交，否则出错时要到下一个 PR 才会发现。PR 不使用这个过滤：必需检查没有运行时，PR 会一直等待。
 - **冒烟测试不使用 environment「prod」**：每个使用它的 job 都要再批准一次。冒烟测试只访问公开的网址，不需要云凭证。
 - **来自 fork 的 PR**：检查可以运行，但得不到密钥和云凭证。不使用 `pull_request_target`。外部贡献者的检查要先由用户批准才运行。
 - **第三方 action** 固定到完整的提交 SHA。

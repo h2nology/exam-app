@@ -336,9 +336,10 @@ describe.each(envNames)('%s 环境', (env) => {
       'ssm:PutParameter',
     ]);
     // 共用账号的环境有各自的集群，不能在别的集群中运行任务
-    expect(JSON.stringify(statements.find((s) => s.Action === 'ecs:RunTask')?.Condition)).toContain(
-      `cluster/exam-${env}-app"`,
-    );
+    const { ArnEquals } = statements.find((s) => s.Action === 'ecs:RunTask')?.Condition as {
+      ArnEquals: Record<string, unknown>;
+    };
+    expect(JSON.stringify(ArnEquals['ecs:cluster'])).toContain(`cluster/exam-${env}-app"`);
     expect(statements.find((s) => s.Action === 'ecs:TagResource')?.Condition).toEqual({
       StringEquals: { 'ecs:CreateAction': ['RegisterTaskDefinition', 'RunTask'] },
     });
@@ -601,16 +602,19 @@ describe('环境之间的差异', () => {
     });
   });
 
-  test('每个账号只有一个 GitHub 的 OIDC 提供商，由 dev 和 prod 创建', () => {
-    for (const [env, count] of [
-      ['dev', 1],
-      ['test', 0],
-      ['prod', 1],
-    ] as const) {
-      get(env, 'iam').resourceCountIs('AWS::IAM::OIDCProvider', count);
+  test('GitHub 的 OIDC 提供商只由指定的环境创建，共用账号的环境中最多一个', () => {
+    // 账号中已有提供商时，所有环境都不创建（infra/README.md）
+    const creators = envNames.filter((env) => loadConfig(env).createsGitHubProvider);
+    expect(creators.filter((env) => loadConfig(env).sharedAccount).length).toBeLessThanOrEqual(1);
+    for (const env of envNames) {
+      get(env, 'iam').resourceCountIs('AWS::IAM::OIDCProvider', creators.includes(env) ? 1 : 0);
     }
-    // test 也依赖它，所以不随 dev 的 stack 删除
-    get('dev', 'iam').hasResource('AWS::IAM::OIDCProvider', {
+  });
+
+  test('OIDC 提供商不随 stack 删除，因为同一账号的其他环境也使用它', () => {
+    const { iam } = synth({ ...loadConfig('dev'), createsGitHubProvider: true });
+    if (!iam) throw new Error('没有 iam stack');
+    iam.hasResource('AWS::IAM::OIDCProvider', {
       Properties: {
         Url: 'https://token.actions.githubusercontent.com',
         ClientIdList: ['sts.amazonaws.com'],

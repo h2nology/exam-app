@@ -2,9 +2,9 @@
 
 ## US-008 CI/CD 和密钥管理设计
 
-- 审查范围：dev..669730f
-- 审查者：一个没有参与实现的 agent
-- 结果：critical 0 / major 4（已解决 4）/ minor 9（已解决 9）
+- 审查范围：dev..669730f；修正后复查 669730f..92565d6
+- 审查者：一个没有参与实现的 agent，负责首次审查和复查
+- 结果：critical 0 / major 4（已解决 4）/ minor 12（已解决 12）
 
 | # | 级别 | 位置 | 问题 | 处理 |
 | --- | --- | --- | --- | --- |
@@ -21,3 +21,6 @@
 | 11 | minor | scrum/tech/cicd.md | openapi.yaml 等文件直接推送时不经过 CI | 已修正：写明必须在 Story 分支上提交 |
 | 12 | minor | scrum/tech/architecture/architecture.md | 部署图缺少镜像版本参数和发布路径 | 已修正 |
 | 13 | minor | scrum/tech/cicd.md | 发布和 IaC 部署同时进行时，可能退回旧版本 | 已修正：写明不能同时进行 |
+| 14 | minor | infra/test/environment.test.ts | 复查：按 README 改为不创建 OIDC 提供商时，测试会失败 | 已修正：测试按设置判断，并确认改为不创建时测试通过 |
+| 15 | minor | scrum/tech/cicd.md | 复查：要求在 Story 分支上提交「完成」状态，与验收流程矛盾 | 已修正 |
+| 16 | minor | infra/test/environment.test.ts | 复查：集群条件的键写错时，测试发现不了 | 已修正，并确认键写错时测试失败 |
