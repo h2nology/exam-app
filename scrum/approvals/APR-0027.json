@@ -10,17 +10,17 @@
     "scrum/sprints/sprint-00/code-review.md"
   ],
   "options": [],
-  "status": "pending",
+  "status": "approved",
   "choice": null,
-  "comment": "",
+  "comment": "用户在对话中回复：同意，合并到 dev 并验收 US-009",
   "context": {
     "sprint": 0,
     "story": "US-009"
   },
   "payload": {},
   "requestedAt": "2026-12-28T06:02:59.570Z",
-  "decidedAt": null,
-  "decidedVia": null,
+  "decidedAt": "2026-12-28T06:08:12.919Z",
+  "decidedVia": "chat",
   "consumedAt": null,
-  "acknowledgedAt": null
+  "acknowledgedAt": "2026-12-28T06:08:12.919Z"
 }
