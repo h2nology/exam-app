@@ -1,10 +1,19 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
 import { defineBddConfig } from 'playwright-bdd';
+
+// Refinement 会提前写好场景。还没开始实现的 Story 没有步骤代码，不参与运行；
+// 开始实现之后，缺少步骤就会失败
+const { items } = JSON.parse(
+  readFileSync(new URL('../scrum/backlog/backlog.json', import.meta.url), 'utf8'),
+) as { items: { id: string; status: string }[] };
+const notStarted = items.filter(({ status }) => status !== 'in_progress' && status !== 'done');
 
 const testDir = defineBddConfig({
   featuresRoot: '../scrum/backlog/features',
   features: '../scrum/backlog/features/**/*.feature',
   steps: ['steps/**/*.ts', 'support/fixtures.ts'],
+  tags: notStarted.map(({ id }) => `not @${id}`).join(' and '),
 });
 
 // 指定 E2E_BASE_URL 时测试已有的环境，否则自己启动一套

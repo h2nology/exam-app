@@ -16,7 +16,7 @@ flowchart LR
 ```
 
 - 考生和题库管理员都用浏览器访问，运维者由开发者本人担任。
-- 除 AWS 的服务外，不连接任何外部系统。
+- 运行时除 AWS 的服务外，不连接任何外部系统。发布由 GitHub Actions 执行，见 [cicd.md](../cicd.md)。
 
 ## 组件
 
@@ -50,6 +50,7 @@ title: prod（东京 ap-northeast-1）
 direction: right
 nodes:
   - { id: users, type: users, label: 考生和管理员 }
+  - { id: github, type: external, label: GitHub Actions, note: 发布应用 }
   - type: cloud
     children:
       - { id: cf, type: cloudfront, note: 唯一的公网入口 }
@@ -60,6 +61,7 @@ nodes:
           - { id: cognito, type: cognito, note: 考生池和管理员池 }
           - { id: web, type: s3-bucket, label: 前端文件 }
           - { id: ecr, type: ecr, label: API 镜像 }
+          - { id: tag, type: parameter-store, label: 镜像版本 }
           - { id: cw, type: cloudwatch, label: 日志和告警 }
           - { id: secret, type: secrets-manager, label: 数据库主密码, note: 由 RDS 保管 }
           - type: vpc
@@ -78,6 +80,7 @@ nodes:
                     label: 应用子网 10.30.16.0/20
                     children:
                       - { id: api-a, type: fargate, label: API 任务, note: 0.5 vCPU / 1 GB }
+                      - { id: migrate, type: fargate, label: 迁移任务, note: 只在发布时运行一次 }
                   - type: private-subnet
                     label: 数据子网（隔离）10.30.48.0/24
                     children:
@@ -105,6 +108,11 @@ edges:
   - { from: cf, to: alb, label: VPC origin }
   - { from: alb, to: [api-a, api-c], label: HTTP 8080 }
   - { from: [api-a, api-c], to: db-a, label: TLS 5432 }
+  - { from: migrate, to: db-a, style: dashed }
+  - { from: github, to: ecr, label: 推送镜像, style: dashed }
+  - { from: github, to: tag, label: 记录版本, style: dashed }
+  - { from: github, to: web, label: 上传, style: dashed }
+  - { from: github, to: [migrate, api-a], label: 运行和更新, style: dashed }
   - { from: [api-a, api-c], to: vpce, label: 下载镜像, style: dashed }
   - { from: api-a, to: nat-a, style: dashed }
   - { from: api-c, to: nat-c, style: dashed }
@@ -116,6 +124,8 @@ edges:
 - API 任务经 NAT 访问 Cognito、ECR 和 CloudWatch Logs。ECR 的镜像内容保存在 S3，经免费的网关端点下载。
 - VPC 必须有互联网网关才能使用 VPC origin，NAT 也需要它。
 - `/api/health` 使用单独的目标组。外部检查约每 2 秒访问一次，与业务请求分开统计，才不会拉低 5xx 比例和延迟。
+- 迁移任务与 API 使用同一个镜像和安全组，但角色和数据库用户不同，下载镜像和写日志的方式也与 API 相同。它可能在任一可用区运行，图中只画一处。
+- 正在运行的镜像版本保存在 SSM 参数 `exam-<env>-api-image-tag` 中，由发布流程更新，部署 IaC 时读取。GitHub Actions 通过 AWS 的 API 发布，不进入 VPC。
 - 外部健康检查和它的告警在 us-east-1，因为 Route 53 的指标只在那里提供。
 
 ### 环境之间的差异
@@ -123,6 +133,7 @@ edges:
 | 项目 | dev | test | prod |
 | --- | --- | --- | --- |
 | AWS 账号 | 与 test 共用 | 与 dev 共用 | 单独 |
+| GitHub 的 OIDC 提供商（每个账号一个） | 由 dev 创建 | 使用 dev 创建的 | 有 |
 | VPC | 10.10.0.0/16 | 10.20.0.0/16 | 10.30.0.0/16 |
 | API 任务 | 1 个，0.25 vCPU / 0.5 GB | 同 dev | 2～4 个，0.5 vCPU / 1 GB |
 | 运行时间（东京） | 8:00～24:00 | 8:00～24:00 | 24 小时 |
@@ -296,6 +307,7 @@ flowchart LR
 | 审计日志 | 写入数据库的单独的表，与被记录的操作在同一事务中，保留 1 年 |
 | 请求频率限制 | API 按用户限制。计数放在各任务的内存中，因此实际上限会随任务数量放大 |
 | 设置 | 用环境变量传入，启动时用 Zod 检查，缺少时拒绝启动 |
+| 发布权限 | 每个环境有自己的角色 `exam-<env>-deploy`，由 GitHub Actions 通过 OIDC 使用，只能发布应用 |
 | 密钥 | API 不需要任何密钥：数据库用 IAM 登录，Cognito 用 PKCE。数据库主密码由 RDS 保管，只供管理使用 |
 | 多语言 | 界面文字放在前端的资源文件中，题目的各语言版本放在数据库中 |
 
@@ -310,7 +322,7 @@ flowchart LR
 | PERF-04 API 响应 | prod 的数据库不暂停；p95 和 p99 超过目标时告警 |
 | OPS-01 费用 | 每个环境一项预算，合计 1,000 美元，达到 60%、80%、100% 时发邮件（合计 600、800、1,000 美元） |
 | OPS-02 告警 | 所有环境：5xx 比例、延迟和数据库容量。prod 另有任务健康告警和外部监控。在 dev 验证时，停止任务后访问网站，确认收到 5xx 告警 |
-| OPS-07 发布 | 先启动新任务再停止旧任务，失败时自动回退。具体做法在 US-008 中设计 |
+| OPS-07 发布 | 先启动新任务再停止旧任务，失败时自动回退。见 [cicd.md](../cicd.md) |
 | SEC-01～SEC-03 登录 | 两个 Cognito 用户池，管理员强制多因素认证，有效期分别为 30 天和 12 小时 |
 | SEC-05 加密 | 存储全部加密；数据库强制 TLS。CloudFront 到 ALB 再到 API 使用 HTTP，是用户确认的例外。**有域名之前，CloudFront 的最低版本是 TLS 1.0，未满足要求** |
 | SEC-07 防止抓取 | API 不缓存，必须登录，按用户限制频率 |
@@ -322,9 +334,9 @@ flowchart LR
 
 ## 对后续 Story 的要求
 
-- **US-008**：设计怎样创建 API 的数据库用户（`exam_<环境>_app`，授予 `rds_iam`）和执行迁移。数据库在隔离的子网中，目前只有 API 任务能连接，而 API 不能读取主密码。
+- **US-011**：按 `infra/README.md` 创建数据库用户，并确认创建之后 `exam_master` 仍能用密码登录。部署前先检查账号中是否已有同名资源和 GitHub 的 OIDC 提供商。
+- **US-012**：编写迁移程序 `apps/api/src/migrate.ts`。除了执行迁移，它还要以自己的身份设置默认权限，让 `DB_APP_USER` 能读写新建的表，但不能修改表结构。日志不能包含数据库错误中的数据（宪法 R-002）。回退时跳过 CI 之后，确认后面的 job 仍会运行，并实际演练一次。
 - **第一个接收输入的 Story**：输入有误时返回 4xx 和对应的错误代码。目前所有异常都返回 500，会计入 5xx 告警。
-- **US-008**：ECS 服务使用两个目标组，选择发布方式时要确认支持这种设置。
 
 ## 上线前必须完成
 
@@ -332,4 +344,4 @@ flowchart LR
 2. **改用 Amazon SES 发送邮件**：Cognito 自带的邮件功能每个账号每天约只能发 50 封。
 3. **演练恢复**：从备份恢复一次并计时（NFR-OPS-06）。
 
-相关决定：[ADR-0012](../adr/ADR-0012-network-redundancy.md) 网络和冗余、[ADR-0013](../adr/ADR-0013-environments-accounts.md) 账号、[ADR-0014](../adr/ADR-0014-login-design.md) 登录、[ADR-0015](../adr/ADR-0015-code-structure.md) 代码结构、[ADR-0016](../adr/ADR-0016-external-monitoring.md) 外部监控。
+相关决定：[ADR-0012](../adr/ADR-0012-network-redundancy.md) 网络和冗余、[ADR-0013](../adr/ADR-0013-environments-accounts.md) 账号、[ADR-0014](../adr/ADR-0014-login-design.md) 登录、[ADR-0015](../adr/ADR-0015-code-structure.md) 代码结构、[ADR-0016](../adr/ADR-0016-external-monitoring.md) 外部监控、[ADR-0017](../adr/ADR-0017-github-actions.md) CI/CD、[ADR-0018](../adr/ADR-0018-rolling-release.md) 发布和迁移。

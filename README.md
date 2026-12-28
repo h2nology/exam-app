@@ -50,6 +50,8 @@ pnpm --filter @exam/e2e exec playwright install chromium   # 运行全部浏览�
 | 运行三种浏览器和手机尺寸 | `E2E_ALL_BROWSERS=1 pnpm e2e`     |
 | 测试已部署的环境         | `E2E_BASE_URL=https://… pnpm e2e` |
 
+还没有开始实现的 Story 不参与运行，以 `scrum/backlog/backlog.json` 中的状态为准。
+
 默认由测试自己启动一套环境：构建正式的 API 镜像，启动空的数据库，并运行构建后的前端，结束后删除。结果写入 `e2e/test-results/results.json`，失败时保存截图和 trace。
 
 以下内容与云上不同，只能在 dev 环境中验证：

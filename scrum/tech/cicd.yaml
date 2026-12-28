@@ -1,0 +1,114 @@
+name: exam-app
+service: github-actions
+description: 每次推送和 PR 都运行检查；合并到环境分支后，自动发布到对应的环境。prod 要由用户批准。流水线只发布应用，不修改基础设施。
+pipelines:
+  - name: CI
+    file: .github/workflows/ci.yml
+    on: [push to story/*, push to hotfix/*, pull request to dev, pull request to test, pull request to main]
+    description: 也被发布流水线调用，合并后的结果会再检查一次。全部 job 都没有云凭证
+    jobs:
+      - name: check
+        kind: build
+        run: pnpm install --frozen-lockfile && pnpm check
+        gate: "任何一类覆盖率 < 80%（scrum/config.json 的 coverageThreshold）；静态检查、格式、类型、单体测试、构建或 cdk synth 失败"
+        required: true
+      - name: security
+        kind: security
+        run: pnpm audit --audit-level high && gitleaks git
+        gate: "依赖中有 high 或 critical 漏洞；提交历史中有密钥"
+        required: true
+      - name: source-branch
+        kind: other
+        run: 检查 PR 的来源分支
+        gate: "test 只接受 dev 和 hotfix/*；main 只接受 test 和 hotfix/*；晋升的 PR 来自 fork"
+        required: true
+        description: GitHub 的规则不能限制来源分支，所以用检查代替
+      - name: e2e
+        kind: e2e
+        run: pnpm e2e
+        needs: [check]
+        required: true
+        description: 用 docker compose 自己启动正式的 API 镜像和空数据库，不访问云上的环境。只运行已经开始实现的 Story 的场景
+  - name: 发布 dev
+    file: .github/workflows/release.yml
+    on: [push to dev（只改动 scrum/ 时除外）, 手动运行并指定版本（回退）]
+    description: 回退时跳过 ci，因为这个版本发布时已经通过；只接受 dev 分支上的提交
+    jobs:
+      - { name: ci, kind: build, run: 调用 ci.yml, description: 对合并后的结果运行全部检查 }
+      - { name: deploy-dev, kind: deploy, environment: dev, needs: [ci], run: pnpm release --env dev, description: "构建并推送镜像，执行未应用的迁移，更新 API，最后上传前端" }
+      - { name: smoke-dev, kind: verify, environment: dev, needs: [deploy-dev], run: pnpm smoke --env dev, gate: "运行的版本不是本次发布的版本；首页、健康检查或读取数据库失败" }
+      - { name: e2e-dev, kind: e2e, environment: dev, needs: [smoke-dev], run: pnpm e2e, description: 设置 E2E_BASE_URL，对 dev 环境运行已完成的全部场景 }
+  - name: 发布 test
+    file: .github/workflows/release.yml
+    on: [push to test（从 dev 晋升）, 手动运行并指定版本（回退）]
+    description: 回退时同样跳过 ci，只接受 test 分支上的提交
+    jobs:
+      - { name: ci, kind: build, run: 调用 ci.yml }
+      - { name: deploy-test, kind: deploy, environment: test, needs: [ci], run: pnpm release --env test }
+      - { name: smoke-test, kind: verify, environment: test, needs: [deploy-test], run: pnpm smoke --env test, gate: 同 dev }
+  - name: 发布 prod
+    file: .github/workflows/release.yml
+    on: [push to main（从 test 晋升）, 手动运行并指定版本（回退）]
+    description: 回退时同样跳过 ci，只接受 main 分支上的提交；仍然需要批准
+    jobs:
+      - { name: ci, kind: build, run: 调用 ci.yml }
+      - { name: approve-prod, kind: approval, environment: prod, needs: [ci], description: GitHub 的 environment「prod」暂停 deploy-prod，等用户批准。它不是单独的 job }
+      - { name: deploy-prod, kind: deploy, environment: prod, needs: [approve-prod], run: pnpm release --env prod }
+      - { name: smoke-prod, kind: verify, environment: prod, needs: [deploy-prod], run: pnpm smoke --env prod, gate: 同 dev, description: 只读取，不写入数据 }
+releases:
+  - environment: dev
+    trigger: 每次推送到 dev（Story 的 PR 被合并）
+    method: rolling
+    migrations: 更新 API 之前，用一次性的 ECS 任务执行；没有未应用的迁移时什么也不做。只做新旧版本都能运行的改动，删除放到之后的版本
+    verify: 冒烟测试，然后运行全部 E2E 场景
+    rollback: 新任务不健康时 ECS 自动回退。冒烟测试失败时，手动运行发布流水线并指定上一个版本
+  - environment: test
+    trigger: 每次推送到 test（从 dev 晋升）
+    method: rolling
+    migrations: 同 dev
+    verify: 冒烟测试
+    rollback: 同 dev
+  - environment: prod
+    trigger: 每次推送到 main（从 test 晋升）
+    approval: 用户本人，在 GitHub 的 environment「prod」中批准
+    method: rolling
+    migrations: 同 dev
+    verify: 冒烟测试；之后观察 5xx 和延迟告警
+    rollback: 同 dev，同样需要批准；目标是 30 分钟以内（NFR-OPS-07）
+branches:
+  environments: [dev, test, main]
+  work: story/<Story ID>
+  merge: pull-request
+  promotion: pull-request
+  protection:
+    - 只能通过 PR 修改；dev 例外，仓库管理员可以直接推送。只推送改动 scrum/ 的提交，这一点由 scrumkit 的流程保证，GitHub 不检查路径
+    - 标为 required 的 CI job 必须通过
+    - 不要求他人审查，因为只有一名开发者，而 GitHub 不允许批准自己的 PR
+    - main 只接受来自 test 和 hotfix/* 的 PR
+    - 禁止强制推送
+    - 禁止删除
+cloudAccess:
+  - environment: dev
+    method: oidc
+    identity: exam-dev-deploy
+    permissions: 只能发布 dev 的应用，不能修改基础设施和 IAM；只信任本仓库 environment「dev」中的 job
+  - environment: test
+    method: oidc
+    identity: exam-test-deploy
+    permissions: 只能发布 test 的应用；只信任本仓库 environment「test」中的 job
+  - environment: prod
+    method: oidc
+    identity: exam-prod-deploy
+    permissions: 只能发布 prod 的应用；只信任本仓库 environment「prod」中的 job，批准后才能使用
+secrets:
+  - name: exam_master
+    purpose: 数据库主用户的密码，只用来创建数据库用户和应急处理
+    store: AWS Secrets Manager，由 RDS 创建和保管
+    environments: [dev, test, prod]
+    access: 运维者。应用和 CI/CD 都不能读取
+    rotation: 由 RDS 自动轮换
+  - name: GITHUB_TOKEN
+    purpose: 流水线读取代码
+    store: GitHub Actions 自动生成
+    access: 正在运行的 job，只有读取代码的权限
+    rotation: 每个 job 单独生成，结束后失效

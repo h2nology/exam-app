@@ -86,6 +86,8 @@ export class DataStack extends cdk.Stack {
       credentials: rds.Credentials.fromUsername('exam_master'),
       manageMasterUserPassword: true,
       iamAuthentication: true,
+      // 创建数据库用户时使用（infra/README.md）。只有能读取主密码的 IAM 身份才能调用
+      enableDataApi: true,
       writer: rds.ClusterInstance.serverlessV2('Writer', {
         instanceIdentifier: name(cfg, 'db-1'),
         availabilityZone: primaryAz,
