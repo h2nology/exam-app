@@ -15,10 +15,11 @@ import {
 /**
  * 页面显示失败时的提示。
  * 用普通链接重新请求整个页面，因为发布新版本后，旧页面需要的文件可能已经不存在。
+ * 网址不含 #，否则浏览器只在页内跳转。
  */
 export function PageError() {
   const { t } = useTranslation();
-  const href = useLocation({ select: (location) => location.href });
+  const href = useLocation({ select: ({ pathname, searchStr }) => pathname + searchStr });
   return (
     <Empty role="alert">
       <EmptyHeader>

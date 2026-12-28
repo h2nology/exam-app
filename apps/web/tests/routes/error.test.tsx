@@ -15,7 +15,8 @@ it.each([
 ] as const)('页面出错时用 %s 说明，不显示细节，并能重新加载', async (language, title, reload) => {
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
 
-  await renderApp('/?from=mail', language);
+  // 网址带 # 时，浏览器只在页内跳转而不重新加载，所以链接要去掉它
+  await renderApp('/?from=mail#section', language);
 
   expect(await screen.findByRole('alert')).toHaveTextContent(title);
   expect(screen.getByRole('link', { name: reload })).toHaveAttribute('href', '/?from=mail');

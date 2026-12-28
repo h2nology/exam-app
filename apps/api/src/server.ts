@@ -14,9 +14,15 @@ export function startServer(
   app: Pick<Hono, 'fetch'>,
   { port, stopTimeoutMs = 20_000, onListen }: Options,
 ) {
+  let stopping = false;
   const server = serve(
     {
-      fetch: app.fetch,
+      fetch: async (request, env) => {
+        const response = await app.fetch(request, env);
+        // 让 ALB 不再使用这个连接，避免新请求撞上正在关闭的连接
+        if (stopping) response.headers.set('Connection', 'close');
+        return response;
+      },
       port,
       // 要比 ALB 的空闲时间（60 秒）长，否则 ALB 可能用到刚被关闭的连接而返回 502
       serverOptions: { keepAliveTimeout: 65_000 },
@@ -28,6 +34,7 @@ export function startServer(
     /** 不再接受新连接，处理完进行中的请求后结束；到时限时强制断开 */
     stop: () =>
       new Promise<void>((resolve) => {
+        stopping = true;
         // close() 只关闭当时空闲的连接，之后响应完的连接要反复关闭
         const closingIdle = setInterval(() => {
           server.closeIdleConnections();

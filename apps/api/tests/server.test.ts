@@ -1,4 +1,4 @@
-import { Agent, get } from 'node:http';
+import { Agent, get, type IncomingMessage } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { Hono } from 'hono';
 import { afterEach, expect, it } from 'vitest';
@@ -23,10 +23,10 @@ async function setup(stopTimeoutMs?: number) {
   const server = startServer(app, { port: 0, stopTimeoutMs, onListen: listen });
   const { port } = await listening;
 
-  const response = new Promise<number | undefined>((resolve, reject) => {
+  const response = new Promise<IncomingMessage>((resolve, reject) => {
     get({ host: '127.0.0.1', port, path: '/slow', agent }, (res) => {
       res.resume().on('end', () => {
-        resolve(res.statusCode);
+        resolve(res);
       });
     }).on('error', reject);
   });
@@ -46,7 +46,10 @@ it('停止时先完成进行中的请求，然后立即结束，不等连接空�
   const stopped = server.stop();
   release();
 
-  expect(await response).toBe(200);
+  const { statusCode, headers } = await response;
+  expect(statusCode).toBe(200);
+  // 告诉 ALB 不要再用这个连接
+  expect(headers.connection).toBe('close');
   await stopped;
 }, 3_000);
 

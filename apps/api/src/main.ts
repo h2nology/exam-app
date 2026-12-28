@@ -16,8 +16,18 @@ const server = startServer(createApp({ logger, version }), {
   },
 });
 
+let stopping = false;
 async function stop(signal: string): Promise<void> {
+  // 停止期间再次收到信号（例如连按 Ctrl+C）时立即退出
+  if (stopping) process.exit(1);
+  stopping = true;
   logger.info({ signal }, 'stopping');
+  // 关闭数据库连接要等查询结束，卡住时在 ECS 强制结束（30 秒）之前自己退出
+  setTimeout(() => {
+    logger.error('stop timed out');
+    process.exit(1);
+  }, 25_000).unref();
+
   await server.stop();
   await database.close();
   logger.info('stopped');
@@ -25,5 +35,5 @@ async function stop(signal: string): Promise<void> {
 
 // ECS 停止任务时先发送 SIGTERM
 for (const signal of ['SIGTERM', 'SIGINT'] as const) {
-  process.once(signal, () => void stop(signal));
+  process.on(signal, () => void stop(signal));
 }

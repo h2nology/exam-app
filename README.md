@@ -40,7 +40,7 @@ pnpm dev
 场景在 `scrum/backlog/features/`，步骤在 `e2e/steps/`。首次运行前安装浏览器：
 
 ```bash
-pnpm --filter @exam/e2e exec playwright install chromium
+pnpm --filter @exam/e2e exec playwright install chromium   # 运行全部浏览器时，再加上 firefox webkit
 ```
 
 | 目的                     | 命令                              |
