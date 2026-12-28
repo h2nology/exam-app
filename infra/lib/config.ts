@@ -10,6 +10,8 @@ export interface EnvConfig {
   readonly account?: string;
   /** 与其他环境共用账号，费用要按标签区分 */
   readonly sharedAccount: boolean;
+  /** 每个账号只能有一个 GitHub 的 OIDC 提供商；共用账号时只由一个环境创建 */
+  readonly createsGitHubProvider: boolean;
   readonly vpcCidr: string;
   /** CloudFront VPC origin 不支持 apne1-az3，填写账号后要核对可用区名称对应的 ID */
   readonly availabilityZones: readonly string[];
@@ -75,6 +77,7 @@ const configs: Record<EnvName, EnvConfig> = {
   dev: {
     ...nonProd,
     env: 'dev',
+    createsGitHubProvider: true,
     vpcCidr: '10.10.0.0/16',
     db: { minAcu: 0, maxAcu: 2, standby: false, backupDays: 1 },
     protectData: false,
@@ -82,6 +85,7 @@ const configs: Record<EnvName, EnvConfig> = {
   test: {
     ...nonProd,
     env: 'test',
+    createsGitHubProvider: false,
     vpcCidr: '10.20.0.0/16',
     db: { minAcu: 0, maxAcu: 4, standby: false, backupDays: 1 },
     protectData: true,
@@ -90,6 +94,7 @@ const configs: Record<EnvName, EnvConfig> = {
     ...common,
     env: 'prod',
     sharedAccount: false,
+    createsGitHubProvider: true,
     vpcCidr: '10.30.0.0/16',
     natGateways: 2,
     api: { cpu: 512, memoryMiB: 1024, minTasks: 2, maxTasks: 4 },

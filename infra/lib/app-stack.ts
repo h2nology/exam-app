@@ -10,13 +10,28 @@ import * as elbv2 from 'aws-cdk-lib/aws-elasticloadbalancingv2';
 import * as iam from 'aws-cdk-lib/aws-iam';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import * as s3 from 'aws-cdk-lib/aws-s3';
+import * as ssm from 'aws-cdk-lib/aws-ssm';
 import * as appscaling from 'aws-cdk-lib/aws-applicationautoscaling';
 import type { Construct } from 'constructs';
 import { type EnvConfig, removalPolicyOf } from './config.ts';
 import type { DataStack } from './data-stack.ts';
 import { CONTENT_SECURITY_POLICY } from './content-security-policy.ts';
-import { API_PORT, DB_NAME, DB_PORT, dbUser, HEALTH_PATH, name } from './naming.ts';
+import {
+  API_PORT,
+  DB_NAME,
+  DB_PORT,
+  dbMigrator,
+  dbUser,
+  HEALTH_PATH,
+  imageTagParameter,
+  name,
+} from './naming.ts';
 import type { NetworkStack, SecurityGroupRole } from './network-stack.ts';
+
+const taskPlatform: ecs.RuntimePlatform = {
+  cpuArchitecture: ecs.CpuArchitecture.ARM64,
+  operatingSystemFamily: ecs.OperatingSystemFamily.LINUX,
+};
 
 /** 没有扩展名的路径是前端路由，返回 index.html */
 const SPA_ROUTING = `function handler(event) {
@@ -245,37 +260,50 @@ export class AppStack extends cdk.Stack {
     const role = (purpose: string) =>
       iam.Role.fromRoleName(this, `${purpose}Role`, name(cfg, purpose), { mutable: false });
 
-    const imageTag = new cdk.CfnParameter(this, 'ApiImageTag', {
-      description: 'Tag of the API image in ECR; keeps its value when omitted on update',
+    // 每次部署时读取最近发布的版本，所以修改基础设施不会让 API 退回旧版本
+    const imageTag = ssm.StringParameter.valueForStringParameter(this, imageTagParameter(cfg));
+    const image = ecs.ContainerImage.fromEcrRepository(
+      ecr.Repository.fromRepositoryName(this, 'ApiRepository', name(cfg, 'api')),
+      imageTag,
+    );
+    const logGroup = new logs.LogGroup(this, 'ApiLogs', {
+      logGroupName: `/ecs/${name(cfg, 'api')}`,
+      retention: cfg.logDays,
+      removalPolicy: removalPolicyOf(cfg),
     });
     const taskDefinition = new ecs.FargateTaskDefinition(this, 'ApiTask', {
       family: name(cfg, 'api'),
       cpu: cfg.api.cpu,
       memoryLimitMiB: cfg.api.memoryMiB,
-      runtimePlatform: {
-        cpuArchitecture: ecs.CpuArchitecture.ARM64,
-        operatingSystemFamily: ecs.OperatingSystemFamily.LINUX,
-      },
+      runtimePlatform: taskPlatform,
       taskRole: role('api-task'),
       executionRole: role('api-execution'),
     });
     taskDefinition.addContainer('api', {
       containerName: 'api',
-      image: ecs.ContainerImage.fromEcrRepository(
-        ecr.Repository.fromRepositoryName(this, 'ApiRepository', name(cfg, 'api')),
-        imageTag.valueAsString,
-      ),
+      image,
       portMappings: [{ containerPort: API_PORT }],
       environment,
       readonlyRootFilesystem: true,
-      logging: ecs.LogDrivers.awsLogs({
-        streamPrefix: 'api',
-        logGroup: new logs.LogGroup(this, 'ApiLogs', {
-          logGroupName: `/ecs/${name(cfg, 'api')}`,
-          retention: cfg.logDays,
-          removalPolicy: removalPolicyOf(cfg),
-        }),
-      }),
+      logging: ecs.LogDrivers.awsLogs({ streamPrefix: 'api', logGroup }),
+    });
+
+    // 发布时在更新 API 之前运行一次。与 API 使用同一个镜像，但用另一个数据库用户
+    const migration = new ecs.FargateTaskDefinition(this, 'MigrateTask', {
+      family: name(cfg, 'migrate'),
+      cpu: 256,
+      memoryLimitMiB: 512,
+      runtimePlatform: taskPlatform,
+      taskRole: role('migrate-task'),
+      executionRole: taskDefinition.obtainExecutionRole(),
+    });
+    migration.addContainer('migrate', {
+      containerName: 'migrate',
+      image,
+      command: ['node', 'dist/migrate.js'],
+      environment: { ...environment, DB_USER: dbMigrator(cfg), DB_APP_USER: dbUser(cfg) },
+      readonlyRootFilesystem: true,
+      logging: ecs.LogDrivers.awsLogs({ streamPrefix: 'migrate', logGroup }),
     });
 
     const service = new ecs.FargateService(this, 'ApiService', {

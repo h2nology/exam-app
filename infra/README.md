@@ -21,14 +21,14 @@ dev 和 test 必须先经过 scrumkit 的云变更审批；prod 由用户在自�
 
 按以下顺序部署：
 
-| 顺序 | Stack                        | 内容                               | 部署时传入的参数                      |
-| ---- | ---------------------------- | ---------------------------------- | ------------------------------------- |
-| 1    | `exam-<env>-iam`             | 全部 IAM 角色                      | 无                                    |
-| 2    | `exam-<env>-network`         | VPC、子网、NAT、安全组             | `CloudFrontPrefixListId`              |
-| 3    | `exam-<env>-data`            | Aurora、Cognito 用户池、ECR        | 无                                    |
-| 4    | `exam-<env>-app`             | CloudFront、S3、ALB、ECS、登录页面 | `ApiImageTag`，ECR 中必须已有这个镜像 |
-| 5    | `exam-<env>-monitor`         | 告警和预算                         | `AlertEmail`                          |
-| 6    | `exam-prod-external-monitor` | 外部检查（us-east-1，只有 prod）   | `SiteHost`、`AlertEmail`              |
+| 顺序 | Stack                        | 内容                                 | 部署时传入的参数                   |
+| ---- | ---------------------------- | ------------------------------------ | ---------------------------------- |
+| 1    | `exam-<env>-iam`             | 全部 IAM 角色，GitHub 的 OIDC 提供商 | `GitHubRepository`                 |
+| 2    | `exam-<env>-network`         | VPC、子网、NAT、安全组               | `CloudFrontPrefixListId`           |
+| 3    | `exam-<env>-data`            | Aurora、Cognito 用户池、ECR          | 无                                 |
+| 4    | `exam-<env>-app`             | CloudFront、S3、ALB、ECS、登录页面   | 无。首次部署前要先准备镜像，见下文 |
+| 5    | `exam-<env>-monitor`         | 告警和预算                           | `AlertEmail`                       |
+| 6    | `exam-prod-external-monitor` | 外部检查（us-east-1，只有 prod）     | `SiteHost`、`AlertEmail`           |
 
 ### 首次部署前
 
@@ -36,11 +36,43 @@ dev 和 test 必须先经过 scrumkit 的云变更审批；prod 由用户在自�
 2. 对每个账号和区域执行一次 CDK 的 bootstrap，同样需要审批。prod 还需要 us-east-1。
 3. 确认账号中已有 ECS 的服务关联角色 `AWSServiceRoleForECS`。没有时先创建，同样需要审批；否则首次创建 ECS 服务可能失败。
 
+`GitHubRepository` 的格式是 `owner@owner-id/repository@repository-id`。用下面的命令取得：
+
+```bash
+gh api repos/<owner>/<repository> --jq '"\(.owner.login)@\(.owner.id)/\(.name)@\(.id)"'
+```
+
+test 使用 dev 创建的 OIDC 提供商，所以 dev 的 `iam` 要先于 test 部署。
+
+### 首次部署 `app` 之前
+
+`app` 从参数 `exam-<env>-api-image-tag` 读取镜像版本，`data` 刚创建时它的值是 `none`。先构建 ARM64 镜像并推送到 `exam-<env>-api`，再把标签写入这个参数。之后由发布流程更新，不要手动修改。
+
 ### 首次部署后
 
-1. 创建 API 使用的数据库用户并授予 `rds_iam`，再执行数据库迁移。做法在 US-008 中设计；完成之前，API 不能登录数据库。
+1. 创建数据库用户，见下一节。完成之前，API 和迁移任务都不能登录数据库。
 2. dev 和 test 所在的账号：标签用到资源上之后，最长 24 小时才会出现在账单设置中。出现后启用成本分配标签 `Environment`，否则预算告警统计不到费用。
 3. 确认收到告警订阅的邮件，并点击其中的确认链接。
+
+### 创建数据库用户
+
+用 RDS Data API 执行，不需要进入 VPC。它会改变数据库，同样需要审批。把 `<env>` 换成环境名，每条语句执行一次：
+
+```bash
+aws rds-data execute-statement --resource-arn <集群的 ARN> --secret-arn <主密码的 ARN> --database exam --sql "<语句>"
+```
+
+```sql
+CREATE ROLE exam_<env>_migrator LOGIN;
+CREATE ROLE exam_<env>_app LOGIN;
+GRANT rds_iam TO exam_<env>_migrator;
+GRANT rds_iam TO exam_<env>_app;
+GRANT CREATE ON DATABASE exam TO exam_<env>_migrator;
+GRANT USAGE, CREATE ON SCHEMA public TO exam_<env>_migrator;
+GRANT USAGE ON SCHEMA public TO exam_<env>_app;
+```
+
+最后执行一次 `SELECT 1`，确认主用户仍能登录。API 对各个表的权限由迁移程序设置。
 
 ### 首次部署失败时
 

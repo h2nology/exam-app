@@ -159,3 +159,4 @@
 {"ts":"2026-12-28T07:23:47.431Z","phase":"sprint","sprint":1,"story":null,"type":"sprint.step","step":"implement","message":"Sprint 1: implement"}
 {"ts":"2026-12-28T07:24:22.366Z","phase":"sprint","sprint":1,"story":"US-008","type":"story.status","message":"US-008 planned → in_progress"}
 {"ts":"2026-12-28T07:29:19.824Z","phase":"sprint","sprint":1,"story":"US-008","type":"note","message":"CI/CD 的选择（用户在对话中确认）：GitHub Actions；公开仓库，生产发布由指定批准人在 GitHub 上批准；API 滚动更新；Story 用 PR 合并，由用户合并"}
+{"ts":"2026-12-28T07:29:19.938Z","phase":"sprint","sprint":1,"story":"US-008","type":"story.step","step":"work","message":"US-008: work"}

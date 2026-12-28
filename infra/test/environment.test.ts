@@ -58,6 +58,7 @@ const NAME_PROPS: Record<string, string> = {
   'AWS::RDS::DBSubnetGroup': 'DBSubnetGroupName',
   'AWS::S3::Bucket': 'BucketName',
   'AWS::SNS::Topic': 'TopicName',
+  'AWS::SSM::Parameter': 'Name',
 };
 
 /** 每种资源中表示标签的属性 */
@@ -88,6 +89,24 @@ function alarm(
     ([, r]) => r.Properties?.['AlarmName'] === `exam-${env}-${purpose}`,
   );
   if (!found?.[1].Properties) throw new Error(`${env} 没有 ${purpose} 告警`);
+  return found[1].Properties;
+}
+
+interface Statement {
+  Action: string | string[];
+  Resource: unknown;
+  Condition?: unknown;
+}
+const statementsOf = (role: Record<string, unknown>): Statement[] =>
+  (role['Policies'] as { PolicyDocument: { Statement: Statement[] } }[]).flatMap(
+    (p) => p.PolicyDocument.Statement,
+  );
+
+function roleNamed(env: (typeof envNames)[number], purpose: string): Record<string, unknown> {
+  const found = resourcesOf(get(env, 'iam')).find(
+    ([, r]) => r.Properties?.['RoleName'] === `exam-${env}-${purpose}`,
+  );
+  if (!found?.[1].Properties) throw new Error(`${env} 没有 ${purpose} 角色`);
   return found[1].Properties;
 }
 
@@ -241,18 +260,142 @@ describe.each(envNames)('%s 环境', (env) => {
   });
 
   test('IAM 权限只限于本环境的资源', () => {
-    for (const [id, { Properties = {} }] of resourcesOf(get(env, 'iam'))) {
-      for (const policy of Properties['Policies'] as {
-        PolicyDocument: { Statement: { Action: unknown; Resource: unknown }[] };
-      }[]) {
-        for (const { Action, Resource } of policy.PolicyDocument.Statement) {
-          if (Action === 'ecr:GetAuthorizationToken') continue;
-          for (const resource of [Resource].flat()) {
-            expect(JSON.stringify(resource), id).toMatch(new RegExp(`exam[-_]${env}[-_]`));
-          }
+    for (const [id, { Type, Properties = {} }] of resourcesOf(get(env, 'iam'))) {
+      if (Type !== 'AWS::IAM::Role') continue;
+      for (const { Action, Resource, Condition } of statementsOf(Properties)) {
+        // 这两个操作只能读取，而且不支持限定资源
+        if (Action === 'ecr:GetAuthorizationToken' || Action === 'ecs:DescribeTaskDefinition')
+          continue;
+        // CloudFront 的 ID 创建后才知道，用标签限定环境
+        if (JSON.stringify(Action).includes('cloudfront:')) {
+          expect(Condition, id).toEqual({
+            StringEquals: { 'aws:ResourceTag/Project': 'exam', 'aws:ResourceTag/Environment': env },
+          });
+          continue;
+        }
+        for (const resource of [Resource].flat()) {
+          expect(JSON.stringify(resource), id).toMatch(new RegExp(`exam[-_]${env}[-_]`));
         }
       }
     }
+  });
+
+  test('发布用的角色只信任指定仓库中本环境的 job', () => {
+    const { AssumeRolePolicyDocument } = roleNamed(env, 'deploy');
+    const { Statement } = AssumeRolePolicyDocument as { Statement: Record<string, unknown>[] };
+    expect(Statement).toHaveLength(1);
+    expect(Statement[0]).toMatchObject({
+      Action: 'sts:AssumeRoleWithWebIdentity',
+      Condition: {
+        StringEquals: {
+          'token.actions.githubusercontent.com:aud': 'sts.amazonaws.com',
+          'token.actions.githubusercontent.com:sub': {
+            'Fn::Join': ['', ['repo:', { Ref: 'GitHubRepository' }, `:environment:${env}`]],
+          },
+        },
+      },
+    });
+  });
+
+  test('仓库参数必须带有不可变的 ID，防止同名仓库冒充', () => {
+    const { AllowedPattern } = get(env, 'iam').findParameters('GitHubRepository')[
+      'GitHubRepository'
+    ] as { AllowedPattern: string };
+    const pattern = new RegExp(AllowedPattern);
+    expect('octo-org@123456/octo-repo@456789').toMatch(pattern);
+    expect('octo-org/octo-repo').not.toMatch(pattern);
+    expect('octo-org@1/*').not.toMatch(pattern);
+  });
+
+  test('发布用的角色只能发布应用，不能修改基础设施', () => {
+    const statements = statementsOf(roleNamed(env, 'deploy'));
+    expect(statements.flatMap((s) => s.Action).sort()).toEqual([
+      'cloudformation:DescribeStacks',
+      'cloudfront:CreateInvalidation',
+      'cloudfront:GetInvalidation',
+      'ecr:BatchCheckLayerAvailability',
+      'ecr:BatchGetImage',
+      'ecr:CompleteLayerUpload',
+      'ecr:DescribeImages',
+      'ecr:GetAuthorizationToken',
+      'ecr:GetDownloadUrlForLayer',
+      'ecr:InitiateLayerUpload',
+      'ecr:PutImage',
+      'ecr:UploadLayerPart',
+      'ecs:DescribeServices',
+      'ecs:DescribeTaskDefinition',
+      'ecs:DescribeTasks',
+      'ecs:RegisterTaskDefinition',
+      'ecs:RunTask',
+      'ecs:TagResource',
+      'ecs:UpdateService',
+      'iam:PassRole',
+      'logs:GetLogEvents',
+      's3:GetObject',
+      's3:ListBucket',
+      's3:PutObject',
+      'ssm:GetParameter',
+      'ssm:PutParameter',
+    ]);
+    const passRole = statements.find((s) => s.Action === 'iam:PassRole');
+    expect(passRole?.Condition).toEqual({
+      StringEquals: { 'iam:PassedToService': 'ecs-tasks.amazonaws.com' },
+    });
+    const passed = [passRole?.Resource].flat().map((r) => JSON.stringify(r));
+    expect(passed).toHaveLength(3);
+    for (const purpose of ['api-execution', 'api-task', 'migrate-task']) {
+      expect(passed.join()).toContain(`role/exam-${env}-${purpose}"`);
+    }
+  });
+
+  test('迁移和 API 使用不同的数据库用户，权限不能互换', () => {
+    const connects = (purpose: string) =>
+      JSON.stringify(
+        statementsOf(roleNamed(env, purpose)).find((s) => s.Action === 'rds-db:connect')?.Resource,
+      );
+    expect(connects('api-task')).toContain(`exam_${env}_app`);
+    expect(connects('migrate-task')).toContain(`exam_${env}_migrator`);
+    const taskOf = (purpose: string) => {
+      const found = resourcesOf(get(env, 'app')).find(
+        ([, r]) => r.Properties?.['Family'] === `exam-${env}-${purpose}`,
+      );
+      return found?.[1].Properties as {
+        TaskRoleArn: unknown;
+        ContainerDefinitions: {
+          Command?: string[];
+          Image: unknown;
+          Environment: { Name: string; Value: unknown }[];
+        }[];
+      };
+    };
+    const migrate = taskOf('migrate');
+    expect(JSON.stringify(migrate.TaskRoleArn)).toContain(`role/exam-${env}-migrate-task`);
+    const [container] = migrate.ContainerDefinitions;
+    expect(container?.Command).toEqual(['node', 'dist/migrate.js']);
+    expect(container?.Image).toEqual(taskOf('api').ContainerDefinitions[0]?.Image);
+    expect(container?.Environment).toEqual(
+      expect.arrayContaining([
+        { Name: 'DB_USER', Value: `exam_${env}_migrator` },
+        { Name: 'DB_APP_USER', Value: `exam_${env}_app` },
+      ]),
+    );
+  });
+
+  test('重新部署 IaC 时使用最近发布的镜像版本，不会退回旧版本', () => {
+    const params = Object.entries(
+      get(env, 'app').findParameters('*', { Type: 'AWS::SSM::Parameter::Value<String>' }),
+      // CDK 自己的参数
+    ).filter(([key]) => key !== 'BootstrapVersion');
+    expect(params).toHaveLength(1);
+    const [id, param] = params[0] ?? [];
+    expect(param).toMatchObject({ Default: `exam-${env}-api-image-tag` });
+    const [image] = resourcesOf(get(env, 'app'))
+      .filter(([, r]) => r.Properties?.['Family'] === `exam-${env}-api`)
+      .map(([, r]) => JSON.stringify(r.Properties?.['ContainerDefinitions']));
+    expect(image).toContain(JSON.stringify({ Ref: id }));
+    get(env, 'data').hasResourceProperties('AWS::SSM::Parameter', {
+      Name: `exam-${env}-api-image-tag`,
+    });
   });
 
   test('公网不能直接访问 VPC 内的资源', () => {
@@ -290,6 +433,8 @@ describe.each(envNames)('%s 环境', (env) => {
       StorageEncrypted: true,
       ManageMasterUserPassword: true,
       EnableIAMDatabaseAuthentication: true,
+      // 只用来创建数据库用户，不需要进入 VPC
+      EnableHttpEndpoint: true,
     });
     get(env, 'data').hasResourceProperties('AWS::RDS::DBClusterParameterGroup', {
       Parameters: { 'rds.force_ssl': '1' },
@@ -436,6 +581,24 @@ describe('环境之间的差异', () => {
       EvaluationPeriods: 5,
       Period: 60,
       TreatMissingData: 'breaching',
+    });
+  });
+
+  test('每个账号只有一个 GitHub 的 OIDC 提供商，由 dev 和 prod 创建', () => {
+    for (const [env, count] of [
+      ['dev', 1],
+      ['test', 0],
+      ['prod', 1],
+    ] as const) {
+      get(env, 'iam').resourceCountIs('AWS::IAM::OIDCProvider', count);
+    }
+    // test 也依赖它，所以不随 dev 的 stack 删除
+    get('dev', 'iam').hasResource('AWS::IAM::OIDCProvider', {
+      Properties: {
+        Url: 'https://token.actions.githubusercontent.com',
+        ClientIdList: ['sts.amazonaws.com'],
+      },
+      DeletionPolicy: 'RetainExceptOnCreate',
     });
   });
 

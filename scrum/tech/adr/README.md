@@ -20,3 +20,5 @@
 | [ADR-0014](ADR-0014-login-design.md) | 两个用户池、托管登录页面和 HttpOnly Cookie | Accepted |
 | [ADR-0015](ADR-0015-code-structure.md) | 后端轻量分层，测试放在单独的 tests 目录 | Accepted |
 | [ADR-0016](ADR-0016-external-monitoring.md) | 用 Route 53 健康检查从外部监控 prod | Accepted |
+| [ADR-0017](ADR-0017-github-actions.md) | 用 GitHub Actions 做 CI/CD，仓库公开 | Accepted |
+| [ADR-0018](ADR-0018-rolling-release.md) | API 滚动更新，发布前用一次性任务执行迁移 | Accepted |
