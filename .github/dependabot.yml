@@ -1,0 +1,10 @@
+# action 固定到提交 SHA，由 Dependabot 提出更新
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories: ['/', '/.github/actions/*']
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ['*']

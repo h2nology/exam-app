@@ -1,0 +1,36 @@
+# 设计见 scrum/tech/cicd.yaml 和 cicd.md，修改时要同时更新。
+# 与 CI 分开：只在 PR 中运行，推送时不能产生同名的成功结果；修改 PR 的目标分支（edited）后要重新检查
+name: Source branch
+
+on:
+  pull_request:
+    branches: [dev, test, main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions: {}
+
+jobs:
+  source-branch:
+    name: source-branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: 检查 PR 的来源分支
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          FROM_FORK: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
+        run: |
+          case "$BASE" in
+            test) allowed=dev ;;
+            main) allowed=test ;;
+            *) echo '不是晋升的 PR，不限制来源分支'; exit 0 ;;
+          esac
+          if [ "$FROM_FORK" = true ]; then
+            echo "::error::$BASE 不接受来自 fork 的 PR"
+            exit 1
+          fi
+          case "$HEAD" in
+            "$allowed" | hotfix/*) echo "$HEAD → $BASE" ;;
+            *) echo "::error::$BASE 只接受来自 $allowed 和 hotfix/* 的 PR"; exit 1 ;;
+          esac

@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 要回退到的提交 ID（完整的 40 位）。在上面选择对应环境的分支
+        description: 要回退到的版本：以前在这个分支上成功发布过的提交 ID（完整的 40 位）
         required: true
 
 permissions:
@@ -25,18 +25,17 @@ jobs:
     name: target
     runs-on: ubuntu-24.04
     timeout-minutes: 5
+    permissions:
+      actions: read
     outputs:
       environment: ${{ steps.target.outputs.environment }}
       version: ${{ steps.target.outputs.version }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 0
       - id: target
         name: 确定环境和版本
         env:
-          VERSION: ${{ inputs.version || github.sha }}
+          GH_TOKEN: ${{ github.token }}
+          ROLLBACK_TO: ${{ inputs.version }}
         run: |
           case "$GITHUB_REF" in
             refs/heads/dev) environment=dev ;;
@@ -44,12 +43,22 @@ jobs:
             refs/heads/main) environment=prod ;;
             *) echo "::error::只能从 dev、test、main 发布"; exit 1 ;;
           esac
-          if ! [[ "$VERSION" =~ ^[0-9a-f]{40}$ ]] || ! git merge-base --is-ancestor "$VERSION" "$GITHUB_SHA"; then
-            echo "::error::版本必须是 $GITHUB_REF_NAME 分支上的提交，用完整的 40 位 ID"
-            exit 1
+          version=$GITHUB_SHA
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            # 回退不再运行 ci，所以只接受在这个分支上成功运行过本流水线的版本
+            if ! [[ "$ROLLBACK_TO" =~ ^[0-9a-f]{40}$ ]]; then
+              echo '::error::要用完整的 40 位提交 ID'
+              exit 1
+            fi
+            runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release.yml/runs?event=push&status=success&branch=$GITHUB_REF_NAME&head_sha=$ROLLBACK_TO" --jq .total_count)
+            if [ "$runs" -eq 0 ]; then
+              echo "::error::这个版本没有在 $GITHUB_REF_NAME 分支上成功发布过"
+              exit 1
+            fi
+            version=$ROLLBACK_TO
           fi
           echo "environment=$environment" >> "$GITHUB_OUTPUT"
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
   # 回退时跳过：这个版本发布时已经通过
   ci:
@@ -121,3 +130,9 @@ jobs:
       - run: pnpm e2e
         env:
           E2E_BASE_URL: ${{ vars.E2E_BASE_URL_DEV }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-report-dev
+          path: e2e/playwright-report
+          retention-days: 7

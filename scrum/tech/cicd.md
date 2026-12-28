@@ -1,6 +1,6 @@
 # CI/CD 说明
 
-流水线、发布流程、分支规则和密钥见 [cicd.yaml](cicd.yaml)。本文说明理由和操作方法。流水线文件是 `.github/workflows/ci.yml` 和 `release.yml`。发布使用的 `release` 和 `smoke` 命令在 US-012 中编写，在那之前 `DEPLOY_ENABLED` 为 `false`：推送到环境分支时只运行检查，不发布。
+流水线、发布流程、分支规则和密钥见 [cicd.yaml](cicd.yaml)。本文说明理由和操作方法。流水线文件是 `.github/workflows/` 中的 `ci.yml`、`source-branch.yml` 和 `release.yml`。发布使用的 `release` 和 `smoke` 命令在 US-012 中编写，在那之前 `DEPLOY_ENABLED` 为 `false`：推送到环境分支时只运行检查，不发布。
 
 相关决定：[ADR-0017](adr/ADR-0017-github-actions.md)、[ADR-0018](adr/ADR-0018-rolling-release.md)。
 
@@ -51,8 +51,8 @@ dev 和 test 在东京时间 0:00～8:00 停止。这段时间内发布会在第
 - **新任务启动失败**：ECS 自动恢复上一版本，发布标为失败。
 - **冒烟测试失败，或发布后发现问题**：在 GitHub 上手动运行 `release.yml`，填写上一个正常的提交 ID。镜像已经存在，所以不用重新构建；前端从这个提交重新构建。
   - 不再运行 `ci`：这个版本发布时已经通过。如果重新检查，之后公布的依赖漏洞会让回退失败。
-  - 只接受对应环境分支上的提交，不能借此发布没有合并的代码。
-  - 先取消正在运行或等待批准的发布，否则回退可能要排队。
+  - 只接受在对应环境分支上成功发布过的版本，不能借此发布没有合并或没有通过检查的代码。
+  - 先取消正在运行或等待批准的发布，否则回退可能要排队。回退完成之前不要合并 PR：新的发布会取代排队中的回退。完成后确认运行的版本。
 - **表结构**：不回退。迁移只做新旧版本都能运行的改动，要删除的列或表，等不再使用之后在另一个版本中删除。
 
 ## 数据库用户
@@ -75,10 +75,10 @@ dev 和 test 在东京时间 0:00～8:00 停止。这段时间内发布会在第
 
 ## 需要注意的 GitHub 行为
 
-- **只改动 `scrum/` 的推送**不运行 CI，也不发布。所以 `scrum/tech/api/openapi.yaml` 的改动、把 Story 改为开始的 `backlog.json`，以及已开始的 Story 的 `.feature` 文件，要在 Story 分支上提交，否则出错时要到下一个 PR 才会发现。PR 不使用这个过滤：必需检查没有运行时，PR 会一直等待。
+- **只改动 `scrum/` 的推送**不运行 CI，也不发布。所以 `scrum/tech/api/openapi.yaml` 的改动、把 Story 改为开始的 `backlog.json`，已开始的 Story 的 `.feature` 文件，以及 `scrum/config.json` 的 `coverageThreshold`，要在 Story 分支上提交，否则出错时要到下一个 PR 才会发现。PR 不使用这个过滤：必需检查没有运行时，PR 会一直等待。
 - **冒烟测试不使用 environment「prod」**：每个使用它的 job 都要再批准一次。冒烟测试只访问公开的网址，不需要云凭证。
 - **来自 fork 的 PR**：检查可以运行，但得不到密钥和云凭证。不使用 `pull_request_target`。外部贡献者的检查要先由用户批准才运行。
-- **第三方 action** 固定到完整的提交 SHA。
+- **第三方 action** 固定到完整的提交 SHA，由 Dependabot 每周提出更新。
 
 ## 仓库公开
 
@@ -104,7 +104,7 @@ dev 和 test 在东京时间 0:00～8:00 停止。这段时间内发布会在第
 **US-010**
 
 1. 创建公开的 GitHub 仓库 `h2nology/exam-app`，默认分支为 `dev`：手动运行 `release.yml`（回退）要求默认分支上有这个文件。
-2. 为 `dev`、`test`、`main` 设置分支规则（见 cicd.yaml）。只在 `dev` 的规则中，把 Repository admin 加入 bypass 名单，用来直接推送流程记录。GitHub 不检查推送了哪些文件，所以误推代码时不会被拦住。
+2. 为 `dev`、`test`、`main` 设置分支规则（见 cicd.yaml）。`dev` 分成两条规则：禁止强制推送和删除的规则没有例外；要求 PR 和 CI 的规则把 Repository admin 加入 bypass 名单，用来直接推送流程记录。GitHub 不检查推送了哪些文件，所以误推代码时不会被拦住。
 3. 创建 environment `dev`、`test`、`prod`，各自只允许对应的分支。`prod` 的批准人设为本人，并且不勾选「Prevent self-review」，否则没有人能批准。
 4. 设置外部贡献者的 workflow 需要批准。
 5. 仓库变量 `DEPLOY_ENABLED` 设为 `false`。
