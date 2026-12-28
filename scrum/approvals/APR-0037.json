@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0037",
+  "type": "merge",
+  "title": "Merge story/US-010 into dev",
+  "summary": "通过 PR #1 把 story/US-010 合并到 dev，由你在 GitHub 上合并。内容：CI、来源分支检查、发布流水线（关闭状态）、Dependabot，覆盖率阈值改为从设置读取。代码审查：critical 0、major 3、minor 5，全部已处理。合并后运行 Release 流水线，只检查，不发布。",
+  "artifacts": [
+    "scrum/tech/cicd.md",
+    "scrum/tech/cicd.yaml",
+    "scrum/sprints/sprint-01/code-review.md"
+  ],
+  "options": [],
+  "status": "pending",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 1,
+    "story": "US-010"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-28T12:56:06.936Z",
+  "decidedAt": null,
+  "decidedVia": null,
+  "consumedAt": null,
+  "acknowledgedAt": null
+}
