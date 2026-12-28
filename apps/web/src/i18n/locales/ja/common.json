@@ -1,0 +1,9 @@
+{
+  "appName": "AWS認定 試験対策",
+  "retry": "再試行",
+  "notFound": {
+    "title": "ページが見つかりません",
+    "description": "URLが間違っているか、ページが移動した可能性があります。",
+    "backToHome": "ホームに戻る"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "appName": "AWS 认证备考",
+  "retry": "重试",
+  "notFound": {
+    "title": "找不到这个页面",
+    "description": "网址可能有误，或者页面已经移动。",
+    "backToHome": "返回首页"
+  }
+}

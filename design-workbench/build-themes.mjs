@@ -7,13 +7,18 @@ import { viteSingleFile } from "vite-plugin-singlefile";
 const root = import.meta.dirname;
 const out = path.resolve(root, "../scrum/design/themes");
 await mkdir(out, { recursive: true });
-const ids = (await readdir(path.join(root, "themes"))).filter((f) => f.endsWith(".css")).map((f) => f.slice(0, -4));
-await Promise.all(ids.map(async (id) => {
+// 选定的主题在应用中，没有选中的留在 themes/ 作为记录
+const files = [
+  path.resolve(root, "../apps/web/src/styles/fresh.css"),
+  ...(await readdir(path.join(root, "themes"))).filter((f) => f.endsWith(".css")).map((f) => path.join(root, "themes", f)),
+];
+await Promise.all(files.map(async (file) => {
+  const id = path.basename(file, ".css");
   const result = await build({
     root, logLevel: "warn",
     configFile: path.join(root, "vite.config.ts"),
     plugins: [viteSingleFile()],
-    resolve: { alias: { "#theme.css": path.join(root, "themes", `${id}.css`) } },
+    resolve: { alias: { "#theme.css": file } },
     define: { __THEME_ID__: JSON.stringify(id) },
     build: { write: false },
   });

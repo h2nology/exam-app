@@ -1,0 +1,10 @@
+{
+  "health": {
+    "checking": "正在确认服务状态…",
+    "ok": "服务正常",
+    "unavailable": {
+      "title": "暂时无法连接服务",
+      "description": "请检查网络连接，或稍后重试。"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "health": {
+    "checking": "Checking the service…",
+    "ok": "The service is running",
+    "unavailable": {
+      "title": "Can’t reach the service",
+      "description": "Check your network connection, or try again later."
+    }
+  }
+}
