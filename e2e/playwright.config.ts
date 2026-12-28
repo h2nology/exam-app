@@ -28,13 +28,15 @@ export default defineConfig({
     screenshot: 'only-on-failure',
     trace: 'retain-on-failure',
   },
-  // 平时只运行 Chromium；发布前设置 E2E_ALL_BROWSERS=1 运行全部（ADR-0009）
+  // 平时只运行 Chromium；发布前设置 E2E_ALL_BROWSERS=1 运行全部（ADR-0009）。
+  // Edge 与 Chrome 使用相同的引擎，不单独运行
   projects: [
     { name: 'chromium', use: devices['Desktop Chrome'] },
     ...(process.env['E2E_ALL_BROWSERS'] === '1'
       ? [
           { name: 'firefox', use: devices['Desktop Firefox'] },
           { name: 'webkit', use: devices['Desktop Safari'] },
+          { name: 'phone', use: devices['iPhone 15'] },
         ]
       : []),
   ],

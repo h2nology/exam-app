@@ -5,5 +5,10 @@
     "title": "Page not found",
     "description": "The address may be wrong, or the page may have moved.",
     "backToHome": "Back to home"
+  },
+  "pageError": {
+    "title": "Something went wrong",
+    "description": "Reload the page. If the problem continues, try again later.",
+    "reload": "Reload"
   }
 }

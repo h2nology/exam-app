@@ -18,6 +18,8 @@ pnpm dev
 
 打开 http://localhost:5173 ，显示「服务正常」就表示启动成功。`pnpm dev` 会启动数据库、API（8080）和前端（5173），修改代码后自动生效。
 
+5432、8080 或 5173 端口已被其他程序占用时会启动失败。
+
 停止数据库用 `docker compose stop`；要删除本地数据，用 `docker compose down --volumes`。
 
 ## 检查
@@ -41,12 +43,12 @@ pnpm dev
 pnpm --filter @exam/e2e exec playwright install chromium
 ```
 
-| 目的             | 命令                              |
-| ---------------- | --------------------------------- |
-| 运行全部         | `pnpm e2e`                        |
-| 只运行一个 Story | `pnpm e2e --grep @US-009`         |
-| 运行三种浏览器   | `E2E_ALL_BROWSERS=1 pnpm e2e`     |
-| 测试已部署的环境 | `E2E_BASE_URL=https://… pnpm e2e` |
+| 目的                     | 命令                              |
+| ------------------------ | --------------------------------- |
+| 运行全部                 | `pnpm e2e`                        |
+| 只运行一个 Story         | `pnpm e2e --grep @US-009`         |
+| 运行三种浏览器和手机尺寸 | `E2E_ALL_BROWSERS=1 pnpm e2e`     |
+| 测试已部署的环境         | `E2E_BASE_URL=https://… pnpm e2e` |
 
 默认由测试自己启动一套环境：构建正式的 API 镜像，启动空的数据库，并运行构建后的前端，结束后删除。结果写入 `e2e/test-results/results.json`，失败时保存截图和 trace。
 

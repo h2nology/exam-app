@@ -9,7 +9,7 @@ const forbidImports = (...patterns) => ({
 });
 const layers = (names, message) => ({ regex: `^\\.{1,2}/(.*/)?(${names})(/|\\.ts$)`, message });
 const dataAccess = {
-  regex: '^(drizzle-orm|pg|@aws-sdk)(/|$)|^@aws-sdk/',
+  regex: '^(drizzle-orm|pg|@aws-sdk)(/|$)',
   message: '只有 infra 能使用 Drizzle、pg 和 AWS SDK。',
 };
 
@@ -57,6 +57,10 @@ export default defineConfig(
       // TanStack Router 用抛出 redirect() 和 notFound() 来跳转
       '@typescript-eslint/only-throw-error': 'off',
     },
+  },
+  {
+    files: ['apps/api/src/*.ts'],
+    rules: forbidImports(dataAccess),
   },
   {
     files: ['apps/api/src/domain/**'],

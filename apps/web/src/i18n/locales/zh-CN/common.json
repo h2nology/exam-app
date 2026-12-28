@@ -5,5 +5,10 @@
     "title": "找不到这个页面",
     "description": "网址可能有误，或者页面已经移动。",
     "backToHome": "返回首页"
+  },
+  "pageError": {
+    "title": "页面出错了",
+    "description": "请重新加载页面。如果仍然出错，请稍后再试。",
+    "reload": "重新加载"
   }
 }

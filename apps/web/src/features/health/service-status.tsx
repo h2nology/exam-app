@@ -11,6 +11,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from '@/components/ui/empty';
+import { primaryActionSize } from '@/components/primary-action-size';
 import { Skeleton } from '@/components/ui/skeleton';
 
 /** 确认 API 是否正常 */
@@ -43,7 +44,9 @@ export function ServiceStatus() {
           <EmptyDescription>{t('health.unavailable.description')}</EmptyDescription>
         </EmptyHeader>
         <EmptyContent>
-          <Button onClick={() => void refetch()}>{t('common:retry')}</Button>
+          <Button className={primaryActionSize} onClick={() => void refetch()}>
+            {t('common:retry')}
+          </Button>
         </EmptyContent>
       </Empty>
     );

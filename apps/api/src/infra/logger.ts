@@ -1,10 +1,12 @@
 import { DrizzleQueryError } from 'drizzle-orm/errors';
+import { DatabaseError } from 'pg';
 import { pino, type DestinationStream, type Logger } from 'pino';
 
 export type { Logger };
 
 const SENSITIVE_KEYS = [
   'password',
+  'token',
   'email',
   'accessToken',
   'refreshToken',
@@ -14,24 +16,16 @@ const SENSITIVE_KEYS = [
   'set-cookie',
 ];
 
-type LoggedError = {
-  message: string;
-  type?: string;
-  code?: unknown;
-  stack?: string;
-  cause?: LoggedError;
-};
-
 /**
- * 只取出需要的字段。
- * Drizzle 的错误信息带有参数的值，pg 的 detail 带有冲突的值，都可能是邮箱等个人信息（宪法 R-002）。
+ * 只取出需要的字段（宪法 R-002）。
+ * 以下错误的 message 会带有用户输入的原文，可能是邮箱或密码，所以不记录：
+ * Drizzle 附带参数的值，pg 附带格式错误或冲突的值，JSON 解析附带原文的片段。
  */
-function serializeError(error: unknown): LoggedError {
+function serializeError(error: unknown): Record<string, unknown> {
   if (!(error instanceof Error)) return { message: String(error) };
   return {
     type: error.name,
-    message: error instanceof DrizzleQueryError ? `Failed query: ${error.query}` : error.message,
-    ...('code' in error && { code: error.code }),
+    ...describe(error),
     // 堆栈的开头会重复错误信息，所以只保留调用位置
     stack: (error.stack ?? '')
       .split('\n')
@@ -39,6 +33,16 @@ function serializeError(error: unknown): LoggedError {
       .join('\n'),
     ...(error.cause !== undefined && { cause: serializeError(error.cause) }),
   };
+}
+
+function describe(error: Error): Record<string, unknown> {
+  if (error instanceof DrizzleQueryError) return { message: `Failed query: ${error.query}` };
+  if (error instanceof DatabaseError) {
+    const { code, table, column, constraint } = error;
+    return { code, table, column, constraint };
+  }
+  if (error instanceof SyntaxError) return {};
+  return { message: error.message, ...('code' in error && { code: error.code }) };
 }
 
 /** 输出 JSON 日志。遮盖是第二道防线，调用方仍然不能把敏感信息传进来。 */

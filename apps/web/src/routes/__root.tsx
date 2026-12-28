@@ -1,5 +1,6 @@
 import { createRootRoute, Link, Outlet } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
+import { primaryActionSize } from '@/components/primary-action-size';
 import { buttonVariants } from '@/components/ui/button';
 
 export const Route = createRootRoute({ component: Layout, notFoundComponent: NotFound });
@@ -22,7 +23,7 @@ function NotFound() {
     <>
       <h1 className="text-4xl font-extrabold">{t('notFound.title')}</h1>
       <p>{t('notFound.description')}</p>
-      <Link to="/" className={buttonVariants({ className: 'self-start' })}>
+      <Link to="/" className={buttonVariants({ className: [primaryActionSize, 'sm:self-start'] })}>
         {t('notFound.backToHome')}
       </Link>
     </>

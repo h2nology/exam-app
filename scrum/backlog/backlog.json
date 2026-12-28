@@ -244,9 +244,9 @@
         "code-review",
         "acceptance"
       ],
-      "step": "tdd",
+      "step": "code-review",
       "createdAt": "2026-12-27T11:43:03.643Z",
-      "updatedAt": "2026-12-28T05:42:03.636Z"
+      "updatedAt": "2026-12-28T05:50:18.280Z"
     },
     {
       "id": "US-010",

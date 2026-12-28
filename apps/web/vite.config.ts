@@ -1,3 +1,4 @@
+import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { tanstackRouter } from '@tanstack/router-plugin/vite';
 import react from '@vitejs/plugin-react';
@@ -18,7 +19,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  resolve: { alias: { '@': new URL('src', import.meta.url).pathname } },
+  resolve: { alias: { '@': path.join(import.meta.dirname, 'src') } },
   server: { proxy },
   preview: { proxy, headers: { 'Content-Security-Policy': CONTENT_SECURITY_POLICY } },
   // 内容安全策略不允许 data: 形式的字体

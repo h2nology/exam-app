@@ -3,10 +3,11 @@ import { createRouter, RouterProvider, type RouterHistory } from '@tanstack/reac
 import type { i18n as I18n } from 'i18next';
 import { useState } from 'react';
 import { I18nextProvider } from 'react-i18next';
+import { PageError } from './components/page-error';
 import { routeTree } from './routeTree.gen';
 
 const createAppRouter = (history?: RouterHistory) =>
-  createRouter({ routeTree, ...(history && { history }) });
+  createRouter({ routeTree, defaultErrorComponent: PageError, ...(history && { history }) });
 
 declare module '@tanstack/react-router' {
   interface Register {
