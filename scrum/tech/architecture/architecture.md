@@ -97,7 +97,7 @@ nodes:
                     label: 数据子网（隔离）10.30.49.0/24
                     children:
                       - { id: db-c, type: aurora-instance, label: Aurora 备用实例, note: 自动切换 }
-              - { id: vpce, type: vpc-endpoint, label: S3 和 DynamoDB 端点, note: Gateway }
+              - { id: vpce, type: vpc-endpoint, label: S3 端点, note: Gateway（免费） }
 edges:
   - { from: users, to: cf, label: HTTPS }
   - { from: r53, to: cf, style: dashed }
@@ -105,6 +105,7 @@ edges:
   - { from: cf, to: alb, label: VPC origin }
   - { from: alb, to: [api-a, api-c], label: HTTP 8080 }
   - { from: [api-a, api-c], to: db-a, label: TLS 5432 }
+  - { from: [api-a, api-c], to: vpce, label: 下载镜像, style: dashed }
   - { from: api-a, to: nat-a, style: dashed }
   - { from: api-c, to: nat-c, style: dashed }
   - { from: [nat-a, nat-c], to: igw, style: dashed }
@@ -113,7 +114,6 @@ edges:
 
 - ALB 没有公网地址，只接受 CloudFront 通过 VPC origin 发来的请求。
 - API 任务经 NAT 访问 Cognito、ECR 和 CloudWatch Logs。ECR 的镜像内容保存在 S3，经免费的网关端点下载。
-- DynamoDB 端点目前没有使用。它不收费，按 VPC 的标准配置一起创建。
 - VPC 必须有互联网网关才能使用 VPC origin，NAT 也需要它。
 - `/api/health` 使用单独的目标组。外部检查约每 2 秒访问一次，与业务请求分开统计，才不会拉低 5xx 比例和延迟。
 - 外部健康检查和它的告警在 us-east-1，因为 Route 53 的指标只在那里提供。
