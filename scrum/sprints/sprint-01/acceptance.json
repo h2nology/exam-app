@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "sprint": 1,
+  "stories": [
+    {
+      "id": "US-008",
+      "passed": true,
+      "attempts": 1,
+      "commit": "fd427f6759689dfaf36fe8ed8463c6a50002060a",
+      "scenarios": [],
+      "criteria": [
+        {
+          "item": "scrum/tech/cicd.yaml 和 cicd.md 已写好，dashboard 的 CI/CD 页面没有报错",
+          "passed": true,
+          "note": "打开 CI/CD 页面，4 条流水线、3 个环境、分支规则、密钥和说明都正常显示，没有报错；scrum validate 无问题"
+        },
+        {
+          "item": "用户已确认各项选择：CI/CD 服务、发布方式、由谁批准生产环境的发布、Story 怎样合并、怎样晋升到下一个环境",
+          "passed": true,
+          "note": "用户在对话中选择：GitHub Actions、滚动更新、由用户本人批准 prod、Story 和晋升都用 PR 并由用户合并"
+        },
+        {
+          "item": "项目需要的每个密钥都已列出名称，不包含值",
+          "passed": true,
+          "note": "列出 exam_master 和 GITHUB_TOKEN，没有值。应用和迁移用 IAM 登录数据库，流水线用 OIDC，都不需要保存密钥"
+        },
+        {
+          "item": "这份设计对基础设施的要求已体现在 IaC 和架构图里",
+          "passed": true,
+          "note": "迁移任务、发布角色和自动回退已写成 IaC 并有测试；部署图显示了 GitHub Actions、镜像版本和迁移任务"
+        }
+      ],
+      "dod": [
+        {
+          "item": "满足每一条验收标准：Story 的每个 Gherkin 场景的 E2E 测试都通过，检查清单的每一项都已验证",
+          "passed": true,
+          "note": "4 项检查清单全部通过；这个 Story 没有 Gherkin 场景"
+        },
+        {
+          "item": "逻辑用 TDD 开发，单体测试全部通过，并且工具能测量的每一类单体测试覆盖率（行、分支、函数、语句）都达到或超过阈值（见 scrum/config.json 的 `coverageThreshold`；下限是 80%）",
+          "passed": true,
+          "note": "合并后在 dev 上运行，131 个测试全部通过。行 / 分支 / 函数 / 语句：api 100 / 91.89 / 96.55 / 98.8，web 96.42 / 86.36 / 95.83 / 96.87，infra 100 / 94.59 / 100 / 100"
+        },
+        {
+          "item": "静态检查、格式检查和类型检查全部通过",
+          "passed": true,
+          "note": "合并后在 dev 上运行 pnpm check，全部通过"
+        },
+        {
+          "item": "代码审查没有未解决的严重问题；已修正的严重和主要问题都有测试，并确认过去掉修正时测试会失败，无法用测试确认的，在 code-review.md 中写明确认方法（Story 改动了代码时）",
+          "passed": true,
+          "note": "critical 0；major 4、minor 12 全部已处理。major 中能测试的两项有测试，修正前测试失败；另外两项只涉及设计，在 code-review.md 中写明由 US-012 验证"
+        },
+        {
+          "item": "UI 审查已通过（Story 改动了页面外观时）",
+          "passed": true,
+          "note": "不适用：没有改动页面"
+        },
+        {
+          "item": "新增或修改的界面文字都有中文、日文和英文三种版本，切换语言后没有缺漏（Story 改动了界面文字时）",
+          "passed": true,
+          "note": "不适用：没有改动界面文字"
+        },
+        {
+          "item": "宪法的检查全部通过，检查范围是 Story 分支相对于开发分支改动的全部文件（以 git diff 为准），不只是 hook 记录的文件",
+          "passed": true,
+          "note": "对合并提交的全部改动运行 scrum constitution scan，violations 和 unchecked 都为空"
+        },
+        {
+          "item": "CI 通过，并且已完成的 Story 的 E2E 测试仍然通过",
+          "passed": null,
+          "note": "CI 尚未建立（US-010）；已在本地运行全部检查，5 个 E2E 场景通过"
+        },
+        {
+          "item": "架构的改动已写成 IaC，并部署到 dev 环境",
+          "passed": null,
+          "note": "已写成 IaC，synth 和测试通过。还没有 dev 环境（US-011），没有部署"
+        },
+        {
+          "item": "文档已同步（API 定义、DB 设计、ADR、架构图）",
+          "passed": true,
+          "note": "cicd.md、cicd.yaml、ADR-0017、ADR-0018、architecture.md 和 README 已更新；API 和 DB 没有变化"
+        },
+        {
+          "item": "所有内容已合并到开发分支并发布到对应的环境，并且 E2E 测试在该环境上通过",
+          "passed": null,
+          "note": "已合并到本地 dev（APR-0036）。还没有 dev 环境（US-011、US-012）；已在本地检查"
+        }
+      ]
+    }
+  ],
+  "updatedAt": "2026-12-28T07:48:34Z"
+}
