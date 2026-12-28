@@ -1,0 +1,12 @@
+# 只放入 API 镜像需要的文件
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!tsconfig.base.json
+!apps/api/
+**/node_modules
+**/dist
+**/coverage
+**/.env*
+apps/api/tests
