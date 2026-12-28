@@ -76,7 +76,7 @@ export class IamStack extends cdk.Stack {
       inlinePolicies: { database: connectAs(dbMigrator(cfg)) },
     });
 
-    this.#createDeployRole(cfg, arn, logStreams(`/ecs/${name(cfg, 'api')}`));
+    this.#createDeployRole(cfg, arn);
 
     if (cfg.flowLogs) {
       new iam.Role(this, 'FlowLogsRole', {
@@ -100,11 +100,7 @@ export class IamStack extends cdk.Stack {
   }
 
   /** GitHub Actions 发布应用时使用。没有修改基础设施和 IAM 的权限 */
-  #createDeployRole(
-    cfg: EnvConfig,
-    arn: (service: string, resource: string) => string,
-    apiLogStreams: string,
-  ): void {
+  #createDeployRole(cfg: EnvConfig, arn: (service: string, resource: string) => string): void {
     // 2026-07-15 以后创建的仓库，令牌中的仓库名带有不可变的 ID
     const repository = new cdk.CfnParameter(this, 'GitHubRepository', {
       description: 'owner@owner-id/repository@repository-id, as in the sub claim of GitHub',
@@ -168,7 +164,10 @@ export class IamStack extends cdk.Stack {
         api: new iam.PolicyDocument({
           statements: [
             allow(['ecs:DescribeTaskDefinition'], ['*']),
-            allow(['ecs:RegisterTaskDefinition', 'ecs:RunTask'], taskDefinitions),
+            allow(['ecs:RegisterTaskDefinition'], taskDefinitions),
+            allow(['ecs:RunTask'], taskDefinitions, {
+              ArnEquals: { 'ecs:cluster': arn('ecs', `cluster/${cluster}`) },
+            }),
             allow(['ecs:DescribeServices', 'ecs:UpdateService'], [service]),
             allow(['ecs:DescribeTasks'], [tasks]),
             // 登记和运行时加上环境标签，费用才能按环境统计
@@ -182,8 +181,6 @@ export class IamStack extends cdk.Stack {
               ),
               { StringEquals: { 'iam:PassedToService': 'ecs-tasks.amazonaws.com' } },
             ),
-            // 迁移失败时在发布记录中显示原因
-            allow(['logs:GetLogEvents'], [apiLogStreams]),
           ],
         }),
         web: new iam.PolicyDocument({

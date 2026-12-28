@@ -50,6 +50,7 @@ title: prod（东京 ap-northeast-1）
 direction: right
 nodes:
   - { id: users, type: users, label: 考生和管理员 }
+  - { id: github, type: external, label: GitHub Actions, note: 发布应用 }
   - type: cloud
     children:
       - { id: cf, type: cloudfront, note: 唯一的公网入口 }
@@ -60,6 +61,7 @@ nodes:
           - { id: cognito, type: cognito, note: 考生池和管理员池 }
           - { id: web, type: s3-bucket, label: 前端文件 }
           - { id: ecr, type: ecr, label: API 镜像 }
+          - { id: tag, type: parameter-store, label: 镜像版本 }
           - { id: cw, type: cloudwatch, label: 日志和告警 }
           - { id: secret, type: secrets-manager, label: 数据库主密码, note: 由 RDS 保管 }
           - type: vpc
@@ -107,6 +109,10 @@ edges:
   - { from: alb, to: [api-a, api-c], label: HTTP 8080 }
   - { from: [api-a, api-c], to: db-a, label: TLS 5432 }
   - { from: migrate, to: db-a, style: dashed }
+  - { from: github, to: ecr, label: 推送镜像, style: dashed }
+  - { from: github, to: tag, label: 记录版本, style: dashed }
+  - { from: github, to: web, label: 上传, style: dashed }
+  - { from: github, to: [migrate, api-a], label: 运行和更新, style: dashed }
   - { from: [api-a, api-c], to: vpce, label: 下载镜像, style: dashed }
   - { from: api-a, to: nat-a, style: dashed }
   - { from: api-c, to: nat-c, style: dashed }
@@ -118,8 +124,8 @@ edges:
 - API 任务经 NAT 访问 Cognito、ECR 和 CloudWatch Logs。ECR 的镜像内容保存在 S3，经免费的网关端点下载。
 - VPC 必须有互联网网关才能使用 VPC origin，NAT 也需要它。
 - `/api/health` 使用单独的目标组。外部检查约每 2 秒访问一次，与业务请求分开统计，才不会拉低 5xx 比例和延迟。
-- 迁移任务与 API 使用同一个镜像和安全组，但角色和数据库用户不同。它可能在任一可用区运行，图中只画一处。
-- 正在运行的镜像版本保存在 SSM 参数 `exam-<env>-api-image-tag` 中，部署 IaC 时读取。
+- 迁移任务与 API 使用同一个镜像和安全组，但角色和数据库用户不同，下载镜像和写日志的方式也与 API 相同。它可能在任一可用区运行，图中只画一处。
+- 正在运行的镜像版本保存在 SSM 参数 `exam-<env>-api-image-tag` 中，由发布流程更新，部署 IaC 时读取。GitHub Actions 通过 AWS 的 API 发布，不进入 VPC。
 - 外部健康检查和它的告警在 us-east-1，因为 Route 53 的指标只在那里提供。
 
 ### 环境之间的差异
@@ -328,8 +334,8 @@ flowchart LR
 
 ## 对后续 Story 的要求
 
-- **US-011**：按 `infra/README.md` 创建数据库用户，并确认创建之后 `exam_master` 仍能用密码登录。
-- **US-012**：编写迁移程序 `apps/api/src/migrate.ts`。除了执行迁移，它还要以自己的身份设置默认权限，让 `DB_APP_USER` 能读写新建的表，但不能修改表结构。
+- **US-011**：按 `infra/README.md` 创建数据库用户，并确认创建之后 `exam_master` 仍能用密码登录。部署前先检查账号中是否已有同名资源和 GitHub 的 OIDC 提供商。
+- **US-012**：编写迁移程序 `apps/api/src/migrate.ts`。除了执行迁移，它还要以自己的身份设置默认权限，让 `DB_APP_USER` 能读写新建的表，但不能修改表结构。日志不能包含数据库错误中的数据（宪法 R-002）。
 - **第一个接收输入的 Story**：输入有误时返回 4xx 和对应的错误代码。目前所有异常都返回 500，会计入 5xx 告警。
 
 ## 上线前必须完成

@@ -44,9 +44,30 @@ gh api repos/<owner>/<repository> --jq '"\(.owner.login)@\(.owner.id)/\(.name)@\
 
 test 使用 dev 创建的 OIDC 提供商，所以 dev 的 `iam` 要先于 test 部署。
 
+部署 `iam` 之前，先检查账号中已有的资源（只读取）：
+
+```bash
+aws iam list-open-id-connect-providers
+aws ecr describe-repositories --query "repositories[?starts_with(repositoryName, 'exam-')].repositoryName"
+aws iam list-roles --query "Roles[?starts_with(RoleName, 'exam-')].RoleName"
+```
+
+- 已有 `token.actions.githubusercontent.com` 时，把 `lib/config.ts` 的 `createsGitHubProvider` 改为 `false`，并确认它的 audience 包含 `sts.amazonaws.com`。每个账号只能有一个。删除 `iam` stack 时会保留它，所以重新创建之前也要这样处理。
+- 已有 `exam-<env>-` 开头的资源时，先停下来确认它们属于哪个项目。名称相同会部署失败，本项目的角色也会有权修改它们。
+
 ### 首次部署 `app` 之前
 
-`app` 从参数 `exam-<env>-api-image-tag` 读取镜像版本，`data` 刚创建时它的值是 `none`。先构建 ARM64 镜像并推送到 `exam-<env>-api`，再把标签写入这个参数。之后由发布流程更新，不要手动修改。
+`app` 从参数 `exam-<env>-api-image-tag` 读取镜像版本。它不由 IaC 创建，所以先准备镜像和参数，同样需要审批：
+
+1. 构建 ARM64 镜像，用提交 ID 作为标签，推送到 `exam-<env>-api`。
+2. 创建参数，值是这个标签：
+
+   ```bash
+   aws ssm put-parameter --name exam-<env>-api-image-tag --type String --value <标签> \
+     --tags Key=Project,Value=exam Key=Environment,Value=<env>
+   ```
+
+之后由发布流程更新，不要手动修改。部署 `app` 时不能有正在运行的发布。
 
 ### 首次部署后
 
@@ -65,14 +86,18 @@ aws rds-data execute-statement --resource-arn <集群的 ARN> --secret-arn <主�
 ```sql
 CREATE ROLE exam_<env>_migrator LOGIN;
 CREATE ROLE exam_<env>_app LOGIN;
-GRANT rds_iam TO exam_<env>_migrator;
-GRANT rds_iam TO exam_<env>_app;
 GRANT CREATE ON DATABASE exam TO exam_<env>_migrator;
 GRANT USAGE, CREATE ON SCHEMA public TO exam_<env>_migrator;
 GRANT USAGE ON SCHEMA public TO exam_<env>_app;
+GRANT rds_iam TO exam_<env>_migrator;
+GRANT rds_iam TO exam_<env>_app;
 ```
 
-最后执行一次 `SELECT 1`，确认主用户仍能登录。API 对各个表的权限由迁移程序设置。
+dev 和 test 的数据库暂停时，第一次调用可能失败，等恢复之后重试。
+
+`GRANT rds_iam` 放在最后，并在每条之后执行一次 `SELECT 1`。主用户创建了这两个用户，会自动成为它们的成员；在普通的 PostgreSQL 17 上模拟时，主用户因此间接属于 `rds_iam`，不能再用密码登录。Aurora 是否也这样还没有确认。`SELECT 1` 失败时停下来，不要在 test 和 prod 上继续。
+
+API 对各个表的权限由迁移程序设置。
 
 ### 首次部署失败时
 

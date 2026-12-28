@@ -58,7 +58,6 @@ const NAME_PROPS: Record<string, string> = {
   'AWS::RDS::DBSubnetGroup': 'DBSubnetGroupName',
   'AWS::S3::Bucket': 'BucketName',
   'AWS::SNS::Topic': 'TopicName',
-  'AWS::SSM::Parameter': 'Name',
 };
 
 /** 每种资源中表示标签的属性 */
@@ -330,13 +329,19 @@ describe.each(envNames)('%s 环境', (env) => {
       'ecs:TagResource',
       'ecs:UpdateService',
       'iam:PassRole',
-      'logs:GetLogEvents',
       's3:GetObject',
       's3:ListBucket',
       's3:PutObject',
       'ssm:GetParameter',
       'ssm:PutParameter',
     ]);
+    // 共用账号的环境有各自的集群，不能在别的集群中运行任务
+    expect(JSON.stringify(statements.find((s) => s.Action === 'ecs:RunTask')?.Condition)).toContain(
+      `cluster/exam-${env}-app"`,
+    );
+    expect(statements.find((s) => s.Action === 'ecs:TagResource')?.Condition).toEqual({
+      StringEquals: { 'ecs:CreateAction': ['RegisterTaskDefinition', 'RunTask'] },
+    });
     const passRole = statements.find((s) => s.Action === 'iam:PassRole');
     expect(passRole?.Condition).toEqual({
       StringEquals: { 'iam:PassedToService': 'ecs-tasks.amazonaws.com' },
@@ -381,6 +386,19 @@ describe.each(envNames)('%s 环境', (env) => {
     );
   });
 
+  test('发布时不停机，启动失败时自动回退，已发布的镜像不会改变', () => {
+    get(env, 'app').hasResourceProperties('AWS::ECS::Service', {
+      DeploymentConfiguration: {
+        MinimumHealthyPercent: 100,
+        MaximumPercent: 200,
+        DeploymentCircuitBreaker: { Enable: true, Rollback: true },
+      },
+    });
+    get(env, 'data').hasResourceProperties('AWS::ECR::Repository', {
+      ImageTagMutability: 'IMMUTABLE',
+    });
+  });
+
   test('重新部署 IaC 时使用最近发布的镜像版本，不会退回旧版本', () => {
     const params = Object.entries(
       get(env, 'app').findParameters('*', { Type: 'AWS::SSM::Parameter::Value<String>' }),
@@ -393,9 +411,8 @@ describe.each(envNames)('%s 环境', (env) => {
       .filter(([, r]) => r.Properties?.['Family'] === `exam-${env}-api`)
       .map(([, r]) => JSON.stringify(r.Properties?.['ContainerDefinitions']));
     expect(image).toContain(JSON.stringify({ Ref: id }));
-    get(env, 'data').hasResourceProperties('AWS::SSM::Parameter', {
-      Name: `exam-${env}-api-image-tag`,
-    });
+    // 由 IaC 创建时，修改标签或说明也会把值改回初始值
+    for (const [, template] of stacks) template.resourceCountIs('AWS::SSM::Parameter', 0);
   });
 
   test('公网不能直接访问 VPC 内的资源', () => {

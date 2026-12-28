@@ -3,10 +3,9 @@ import * as cognito from 'aws-cdk-lib/aws-cognito';
 import * as ec2 from 'aws-cdk-lib/aws-ec2';
 import * as ecr from 'aws-cdk-lib/aws-ecr';
 import * as rds from 'aws-cdk-lib/aws-rds';
-import * as ssm from 'aws-cdk-lib/aws-ssm';
 import type { Construct } from 'constructs';
 import { type EnvConfig, removalPolicyOf } from './config.ts';
-import { DB_NAME, DB_PORT, imageTagParameter, name } from './naming.ts';
+import { DB_NAME, DB_PORT, name } from './naming.ts';
 import type { NetworkStack } from './network-stack.ts';
 
 /** 保存数据的资源：数据库、账号和镜像 */
@@ -66,12 +65,6 @@ export class DataStack extends cdk.Stack {
       imageScanOnPush: true,
       lifecycleRules: [{ description: '只保留最近 20 个镜像', maxImageCount: 20 }],
       removalPolicy,
-    });
-    // 初始值只在首次创建时使用。之后由发布流程更新，重新部署这个 stack 不会改回去
-    new ssm.StringParameter(this, 'ApiImageTag', {
-      parameterName: imageTagParameter(cfg),
-      description: 'Tag of the API image that is running; updated by every release',
-      stringValue: 'none',
     });
   }
 
