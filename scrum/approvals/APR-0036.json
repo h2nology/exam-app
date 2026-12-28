@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0036",
+  "type": "merge",
+  "title": "Merge story/US-008 into dev",
+  "summary": "把 story/US-008 合并到本地 dev，不推送。内容：CI/CD 和密钥管理设计（GitHub Actions、滚动更新、prod 由你批准），为发布和迁移准备的 IaC（没有部署），E2E 只运行已开始和已完成的 Story。代码审查：critical 0、major 4、minor 12，全部已处理。本地检查全部通过（API 27、infra 78、前端 26 个测试）；E2E 5 个通过，之后只改了 infra 的测试和文档。还没有远程仓库，所以没有 CI 结果。",
+  "artifacts": [
+    "scrum/tech/cicd.md",
+    "scrum/tech/cicd.yaml",
+    "scrum/sprints/sprint-01/code-review.md"
+  ],
+  "options": [],
+  "status": "pending",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 1,
+    "story": "US-008"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-28T07:44:16.729Z",
+  "decidedAt": null,
+  "decidedVia": null,
+  "consumedAt": null,
+  "acknowledgedAt": null
+}

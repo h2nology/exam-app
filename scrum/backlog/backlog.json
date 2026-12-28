@@ -215,9 +215,9 @@
         "code-review",
         "acceptance"
       ],
-      "step": "code-review",
+      "step": "acceptance",
       "createdAt": "2026-12-27T11:43:03.642Z",
-      "updatedAt": "2026-12-28T07:33:47.325Z"
+      "updatedAt": "2026-12-28T07:44:16.686Z"
     },
     {
       "id": "US-009",
