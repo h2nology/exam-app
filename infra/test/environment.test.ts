@@ -1,3 +1,4 @@
+import { runInNewContext } from 'node:vm';
 import { readFileSync } from 'node:fs';
 import * as cdk from 'aws-cdk-lib';
 import { Match, Template } from 'aws-cdk-lib/assertions';
@@ -12,9 +13,9 @@ interface Resource {
 }
 
 // 与 cdk synth 使用相同的 feature flag
-const { context } = JSON.parse(
-  readFileSync(new URL('../cdk.json', import.meta.url), 'utf8'),
-) as { context: Record<string, unknown> };
+const { context } = JSON.parse(readFileSync(new URL('../cdk.json', import.meta.url), 'utf8')) as {
+  context: Record<string, unknown>;
+};
 
 function synth(cfg: EnvConfig): Record<string, Template> {
   const stacks = createEnvironment(new cdk.App({ context }), cfg);
@@ -78,8 +79,14 @@ const TAG_PROPS: Record<string, string> = {
   'AWS::SNS::Topic': 'Tags',
 };
 
-function alarm(env: (typeof envNames)[number], purpose: string, stack = 'monitor'): Record<string, unknown> {
-  const found = resourcesOf(get(env, stack)).find(([, r]) => r.Properties?.['AlarmName'] === `exam-${env}-${purpose}`);
+function alarm(
+  env: (typeof envNames)[number],
+  purpose: string,
+  stack = 'monitor',
+): Record<string, unknown> {
+  const found = resourcesOf(get(env, stack)).find(
+    ([, r]) => r.Properties?.['AlarmName'] === `exam-${env}-${purpose}`,
+  );
   if (!found?.[1].Properties) throw new Error(`${env} 没有 ${purpose} 告警`);
   return found[1].Properties;
 }
@@ -90,7 +97,9 @@ describe.each(envNames)('%s 环境', (env) => {
   test('IAM 资源只出现在 iam stack，且没有自定义资源', () => {
     for (const [stack, template] of stacks) {
       for (const [id, { Type }] of resourcesOf(template)) {
-        expect(Type, `${stack}/${id}`).not.toMatch(/^(Custom::|AWS::CloudFormation::CustomResource$|AWS::Lambda::)/);
+        expect(Type, `${stack}/${id}`).not.toMatch(
+          /^(Custom::|AWS::CloudFormation::CustomResource$|AWS::Lambda::)/,
+        );
         if (stack === 'iam') expect(Type, `${stack}/${id}`).toMatch(/^AWS::IAM::/);
         else expect(Type, `${stack}/${id}`).not.toMatch(/^AWS::IAM::/);
       }
@@ -103,7 +112,9 @@ describe.each(envNames)('%s 环境', (env) => {
       for (const [id, { Type, Properties = {} }] of resourcesOf(template)) {
         const prop = NAME_PROPS[Type];
         if (!prop) continue;
-        expect(JSON.stringify(Properties[prop]), `${stack}/${id}.${prop}`).toContain(`exam-${env}-`);
+        expect(JSON.stringify(Properties[prop]), `${stack}/${id}.${prop}`).toContain(
+          `exam-${env}-`,
+        );
         checked.add(Type);
       }
     }
@@ -120,7 +131,9 @@ describe.each(envNames)('%s 环境', (env) => {
         seen.add(Type);
         const raw = Properties[prop] ?? [];
         const tags = Array.isArray(raw)
-          ? Object.fromEntries((raw as { Key: string; Value: string }[]).map((t) => [t.Key, t.Value]))
+          ? Object.fromEntries(
+              (raw as { Key: string; Value: string }[]).map((t) => [t.Key, t.Value]),
+            )
           : raw;
         expect(tags, id).toMatchObject({ Project: 'exam', Environment: env, ManagedBy: 'cdk' });
       }
@@ -137,10 +150,14 @@ describe.each(envNames)('%s 环境', (env) => {
     app.resourceCountIs('AWS::ElasticLoadBalancingV2::TargetGroup', 2);
     app.hasResourceProperties('AWS::ElasticLoadBalancingV2::ListenerRule', {
       Conditions: [{ Field: 'path-pattern', PathPatternConfig: { Values: ['/api/health'] } }],
-      Actions: [{ Type: 'forward', TargetGroupArn: { Ref: Match.stringLikeRegexp('^HealthTargets') } }],
+      Actions: [
+        { Type: 'forward', TargetGroupArn: { Ref: Match.stringLikeRegexp('^HealthTargets') } },
+      ],
     });
     app.hasResourceProperties('AWS::ElasticLoadBalancingV2::Listener', {
-      DefaultActions: [{ Type: 'forward', TargetGroupArn: { Ref: Match.stringLikeRegexp('^ApiTargets') } }],
+      DefaultActions: [
+        { Type: 'forward', TargetGroupArn: { Ref: Match.stringLikeRegexp('^ApiTargets') } },
+      ],
     });
     app.hasResourceProperties('AWS::ECS::Service', {
       LoadBalancers: ['ApiTargets', 'HealthTargets'].map((id) =>
@@ -151,7 +168,9 @@ describe.each(envNames)('%s 环境', (env) => {
     type Metric = { MetricName: string; Dimensions: { Name: string; Value: unknown }[] };
     const targetGroupOf = ({ Dimensions }: Metric) =>
       JSON.stringify(Dimensions.find((d) => d.Name === 'TargetGroup')?.Value);
-    const fromExpression = (alarm(env, 'api-5xx-rate')['Metrics'] as { MetricStat?: { Metric: Metric } }[])
+    const fromExpression = (
+      alarm(env, 'api-5xx-rate')['Metrics'] as { MetricStat?: { Metric: Metric } }[]
+    )
       .flatMap((m) => m.MetricStat?.Metric ?? [])
       // 这个指标只按负载均衡器统计
       .filter((m) => m.MetricName !== 'HTTPCode_ELB_5XX_Count');
@@ -165,20 +184,32 @@ describe.each(envNames)('%s 环境', (env) => {
   test('5xx 告警：没有可用任务时，负载均衡器自己返回的错误也计入', () => {
     const { Metrics, ...rest } = alarm(env, 'api-5xx-rate');
     expect(rest).toMatchObject({
-      Threshold: 5, ComparisonOperator: 'GreaterThanThreshold', EvaluationPeriods: 1, TreatMissingData: 'notBreaching',
+      Threshold: 5,
+      ComparisonOperator: 'GreaterThanThreshold',
+      EvaluationPeriods: 1,
+      TreatMissingData: 'notBreaching',
     });
-    const metrics = Metrics as { Expression?: string; MetricStat?: { Metric: { MetricName: string }; Period: number } }[];
+    const metrics = Metrics as {
+      Expression?: string;
+      MetricStat?: { Metric: { MetricName: string }; Period: number };
+    }[];
     const expression = metrics.find((m) => m.Expression)?.Expression ?? '';
     // 用实际数值计算表达式
     const rate = (target: number, elb: number, requests: number) =>
-      new Function('target', 'elb', 'requests', 'FILL', 'IF', `return ${expression}`)(
-        target, elb, requests, (m: number) => m, (c: boolean, a: number, b: number) => (c ? a : b),
-      ) as number;
+      runInNewContext(expression, {
+        target,
+        elb,
+        requests,
+        FILL: (m: number) => m,
+        IF: (c: boolean, a: number, b: number) => (c ? a : b),
+      }) as number;
     expect(rate(0, 0, 0)).toBe(0);
     expect(rate(1, 0, 10)).toBe(10);
     expect(rate(0, 3, 0)).toBe(100);
     expect(metrics.flatMap((m) => m.MetricStat?.Metric.MetricName ?? []).sort()).toEqual([
-      'HTTPCode_ELB_5XX_Count', 'HTTPCode_Target_5XX_Count', 'RequestCount',
+      'HTTPCode_ELB_5XX_Count',
+      'HTTPCode_Target_5XX_Count',
+      'RequestCount',
     ]);
   });
 
@@ -189,8 +220,12 @@ describe.each(envNames)('%s 环境', (env) => {
       ['db-capacity', 'ACUUtilization', 90, undefined],
     ] as const) {
       expect(alarm(env, purpose)).toMatchObject({
-        MetricName: metric, Threshold: threshold, EvaluationPeriods: 3, Period: 300,
-        ComparisonOperator: 'GreaterThanThreshold', ...(statistic && { ExtendedStatistic: statistic }),
+        MetricName: metric,
+        Threshold: threshold,
+        EvaluationPeriods: 3,
+        Period: 300,
+        ComparisonOperator: 'GreaterThanThreshold',
+        ...(statistic && { ExtendedStatistic: statistic }),
       });
     }
   });
@@ -207,7 +242,9 @@ describe.each(envNames)('%s 环境', (env) => {
 
   test('IAM 权限只限于本环境的资源', () => {
     for (const [id, { Properties = {} }] of resourcesOf(get(env, 'iam'))) {
-      for (const policy of Properties['Policies'] as { PolicyDocument: { Statement: { Action: unknown; Resource: unknown }[] } }[]) {
+      for (const policy of Properties['Policies'] as {
+        PolicyDocument: { Statement: { Action: unknown; Resource: unknown }[] };
+      }[]) {
         for (const { Action, Resource } of policy.PolicyDocument.Statement) {
           if (Action === 'ecr:GetAuthorizationToken') continue;
           for (const resource of [Resource].flat()) {
@@ -219,33 +256,44 @@ describe.each(envNames)('%s 环境', (env) => {
   });
 
   test('公网不能直接访问 VPC 内的资源', () => {
-    get(env, 'app').hasResourceProperties('AWS::ElasticLoadBalancingV2::LoadBalancer', { Scheme: 'internal' });
+    get(env, 'app').hasResourceProperties('AWS::ElasticLoadBalancingV2::LoadBalancer', {
+      Scheme: 'internal',
+    });
     for (const [, template] of stacks) {
       for (const [id, { Type, Properties = {} }] of resourcesOf(template)) {
         const inline = (Properties['SecurityGroupIngress'] ?? []) as unknown[];
         const rules = Type === 'AWS::EC2::SecurityGroupIngress' ? [Properties] : inline;
-        for (const rule of rules) expect(JSON.stringify(rule), id).not.toMatch(/0\.0\.0\.0\/0|::\/0/);
+        for (const rule of rules)
+          expect(JSON.stringify(rule), id).not.toMatch(/0\.0\.0\.0\/0|::\/0/);
       }
     }
   });
 
   test('只有 S3 使用 VPC 端点', () => {
-    const endpoints = Object.values(get(env, 'network').findResources('AWS::EC2::VPCEndpoint')) as Resource[];
+    const endpoints = Object.values(
+      get(env, 'network').findResources('AWS::EC2::VPCEndpoint'),
+    ) as Resource[];
     expect(endpoints).toHaveLength(1);
     expect(JSON.stringify(endpoints[0]?.Properties?.['ServiceName'])).toContain('.s3');
   });
 
   test('数据库只接受来自 API 的连接，并且加密', () => {
-    const ingress = Object.values(get(env, 'network').findResources('AWS::EC2::SecurityGroupIngress')) as Resource[];
+    const ingress = Object.values(
+      get(env, 'network').findResources('AWS::EC2::SecurityGroupIngress'),
+    ) as Resource[];
     const toDb = ingress.filter((r) => r.Properties?.['FromPort'] === 5432);
     expect(toDb).toHaveLength(1);
-    expect(JSON.stringify(toDb[0]?.Properties?.['SourceSecurityGroupId'])).toContain('appSecurityGroup');
+    expect(JSON.stringify(toDb[0]?.Properties?.['SourceSecurityGroupId'])).toContain(
+      'appSecurityGroup',
+    );
     get(env, 'data').hasResourceProperties('AWS::RDS::DBCluster', {
       StorageEncrypted: true,
       ManageMasterUserPassword: true,
       EnableIAMDatabaseAuthentication: true,
     });
-    get(env, 'data').hasResourceProperties('AWS::RDS::DBClusterParameterGroup', { Parameters: { 'rds.force_ssl': '1' } });
+    get(env, 'data').hasResourceProperties('AWS::RDS::DBClusterParameterGroup', {
+      Parameters: { 'rds.force_ssl': '1' },
+    });
   });
 
   test('管理员强制多因素认证且不能自行注册', () => {
@@ -263,7 +311,10 @@ describe.each(envNames)('%s 环境', (env) => {
   });
 
   test('登录有效期：考生 30 天，管理员 12 小时', () => {
-    for (const [kind, minutes] of [['examinee', 43_200], ['admin', 720]] as const) {
+    for (const [kind, minutes] of [
+      ['examinee', 43_200],
+      ['admin', 720],
+    ] as const) {
       get(env, 'app').hasResourceProperties('AWS::Cognito::UserPoolClient', {
         ClientName: `exam-${env}-${kind}`,
         RefreshTokenValidity: minutes,
@@ -276,7 +327,10 @@ describe.each(envNames)('%s 环境', (env) => {
     get(env, 'app').hasResourceProperties('AWS::CloudFront::Distribution', {
       DistributionConfig: {
         CacheBehaviors: [
-          Match.objectLike({ PathPattern: '/api/*', CachePolicyId: '4135ea2d-6df8-44a3-9df3-4b5a84be39ad' }),
+          Match.objectLike({
+            PathPattern: '/api/*',
+            CachePolicyId: '4135ea2d-6df8-44a3-9df3-4b5a84be39ad',
+          }),
         ],
       },
     });
@@ -284,20 +338,23 @@ describe.each(envNames)('%s 环境', (env) => {
 });
 
 describe('环境之间的差异', () => {
-  test.each([['dev', 1, 1, 1], ['test', 1, 1, 1], ['prod', 2, 2, 4]] as const)(
-    '%s：%i 个 NAT 和数据库实例，任务 %i～%i 个',
-    (env, redundancy, min, max) => {
-      get(env, 'network').resourceCountIs('AWS::EC2::NatGateway', redundancy);
-      get(env, 'data').resourceCountIs('AWS::RDS::DBInstance', redundancy);
-      get(env, 'app').hasResourceProperties('AWS::ApplicationAutoScaling::ScalableTarget', {
-        MinCapacity: min,
-        MaxCapacity: max,
-      });
-    },
-  );
+  test.each([
+    ['dev', 1, 1, 1],
+    ['test', 1, 1, 1],
+    ['prod', 2, 2, 4],
+  ] as const)('%s：%i 个 NAT 和数据库实例，任务 %i～%i 个', (env, redundancy, min, max) => {
+    get(env, 'network').resourceCountIs('AWS::EC2::NatGateway', redundancy);
+    get(env, 'data').resourceCountIs('AWS::RDS::DBInstance', redundancy);
+    get(env, 'app').hasResourceProperties('AWS::ApplicationAutoScaling::ScalableTarget', {
+      MinCapacity: min,
+      MaxCapacity: max,
+    });
+  });
 
   test('prod 的两个数据库实例在不同的可用区', () => {
-    const instances = resourcesOf(get('prod', 'data')).filter(([, r]) => r.Type === 'AWS::RDS::DBInstance');
+    const instances = resourcesOf(get('prod', 'data')).filter(
+      ([, r]) => r.Type === 'AWS::RDS::DBInstance',
+    );
     expect(new Set(instances.map(([, r]) => r.Properties?.['AvailabilityZone'])).size).toBe(2);
   });
 
@@ -316,14 +373,17 @@ describe('环境之间的差异', () => {
         ServerlessV2ScalingConfiguration: { MinCapacity: 0, SecondsUntilAutoPause: 600 },
       });
     }
-    get('prod', 'app').hasResourceProperties('AWS::ApplicationAutoScaling::ScalableTarget', { ScheduledActions: Match.absent() });
+    get('prod', 'app').hasResourceProperties('AWS::ApplicationAutoScaling::ScalableTarget', {
+      ScheduledActions: Match.absent(),
+    });
     get('prod', 'data').hasResourceProperties('AWS::RDS::DBCluster', { BackupRetentionPeriod: 7 });
   });
 
   test('dev 以外的数据库和用户池不会随 stack 删除', () => {
     for (const env of ['test', 'prod'] as const) {
       const stores = resourcesOf(get(env, 'data')).filter(([, r]) =>
-        ['AWS::RDS::DBCluster', 'AWS::Cognito::UserPool'].includes(r.Type));
+        ['AWS::RDS::DBCluster', 'AWS::Cognito::UserPool'].includes(r.Type),
+      );
       expect(stores).toHaveLength(3);
       for (const [id, r] of stores) {
         expect(r.DeletionPolicy, id).toBe('RetainExceptOnCreate');
@@ -335,7 +395,9 @@ describe('环境之间的差异', () => {
   test('各环境的费用告警合计为 600、800 和 1,000 美元', () => {
     const totals = [0, 0, 0];
     for (const env of envNames) {
-      const [found] = resourcesOf(get(env, 'monitor')).filter(([, r]) => r.Type === 'AWS::Budgets::Budget');
+      const [found] = resourcesOf(get(env, 'monitor')).filter(
+        ([, r]) => r.Type === 'AWS::Budgets::Budget',
+      );
       const { Budget, NotificationsWithSubscribers } = found?.[1].Properties as {
         Budget: { BudgetLimit: { Amount: number } };
         NotificationsWithSubscribers: { Notification: { Threshold: number } }[];
@@ -350,7 +412,9 @@ describe('环境之间的差异', () => {
 
   test('共用账号的环境按标签统计预算，prod 统计整个账号', () => {
     const filters = (env: (typeof envNames)[number]) => {
-      const [budget] = resourcesOf(get(env, 'monitor')).filter(([, r]) => r.Type === 'AWS::Budgets::Budget');
+      const [budget] = resourcesOf(get(env, 'monitor')).filter(
+        ([, r]) => r.Type === 'AWS::Budgets::Budget',
+      );
       return (budget?.[1].Properties?.['Budget'] as { CostFilters?: unknown }).CostFilters;
     };
     expect(filters('dev')).toEqual({ TagKeyValue: ['user:Environment$dev'] });
@@ -360,10 +424,18 @@ describe('环境之间的差异', () => {
 
   test('prod 连续 5 分钟没有正常任务或无法从外部访问时告警，没有数据也算故障', () => {
     expect(alarm('prod', 'api-no-healthy-task')).toMatchObject({
-      MetricName: 'HealthyHostCount', Threshold: 1, EvaluationPeriods: 5, Period: 60, TreatMissingData: 'breaching',
+      MetricName: 'HealthyHostCount',
+      Threshold: 1,
+      EvaluationPeriods: 5,
+      Period: 60,
+      TreatMissingData: 'breaching',
     });
     expect(alarm('prod', 'site-unreachable', 'external')).toMatchObject({
-      MetricName: 'HealthCheckStatus', Threshold: 1, EvaluationPeriods: 5, Period: 60, TreatMissingData: 'breaching',
+      MetricName: 'HealthCheckStatus',
+      Threshold: 1,
+      EvaluationPeriods: 5,
+      Period: 60,
+      TreatMissingData: 'breaching',
     });
   });
 
@@ -378,7 +450,10 @@ describe('环境之间的差异', () => {
 test('设置域名后使用 TLS 1.2 以上和自己的网址', () => {
   const { app } = synth({
     ...loadConfig('prod'),
-    domain: { name: 'exam.example.com', certificateArn: 'arn:aws:acm:us-east-1:111111111111:certificate/example' },
+    domain: {
+      name: 'exam.example.com',
+      certificateArn: 'arn:aws:acm:us-east-1:111111111111:certificate/example',
+    },
   });
   app?.hasResourceProperties('AWS::CloudFront::Distribution', {
     DistributionConfig: {
@@ -397,10 +472,12 @@ test('未指定或写错环境时报错', () => {
 });
 
 test('前端路由返回 index.html，文件保持原路径', () => {
-  const [fn] = resourcesOf(get('dev', 'app')).filter(([, r]) => r.Type === 'AWS::CloudFront::Function');
-  const handler = new Function(`${String(fn?.[1].Properties?.['FunctionCode'])}; return handler;`)() as (
-    event: { request: { uri: string } },
-  ) => { uri: string };
+  const [fn] = resourcesOf(get('dev', 'app')).filter(
+    ([, r]) => r.Type === 'AWS::CloudFront::Function',
+  );
+  const handler = runInNewContext(
+    `${String(fn?.[1].Properties?.['FunctionCode'])}; handler;`,
+  ) as (event: { request: { uri: string } }) => { uri: string };
   const route = (uri: string) => handler({ request: { uri } }).uri;
   expect(route('/')).toBe('/index.html');
   expect(route('/exams/12')).toBe('/index.html');

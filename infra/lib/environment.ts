@@ -26,7 +26,12 @@ export function createEnvironment(app: cdk.App, cfg: EnvConfig) {
   api.addStackDependency(iam);
 
   const external = cfg.externalMonitoring
-    ? new ExternalMonitorStack(app, id('external-monitor'), cfg, props('external-monitor', 'us-east-1'))
+    ? new ExternalMonitorStack(
+        app,
+        id('external-monitor'),
+        cfg,
+        props('external-monitor', 'us-east-1'),
+      )
     : undefined;
 
   cdk.Validations.of(app).acknowledge({

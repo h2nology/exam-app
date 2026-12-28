@@ -1,3 +1,23 @@
 node_modules/
+
+# 本地设置和密钥
+.env
+.env.*
+!.env.example
+
+# 构建产物
+dist/
 cdk.out/
+*.tsbuildinfo
+
+# IaC 的 state 和变更计划
+*.tfstate
+*.tfstate.*
+.terraform/
+tfplan*
+
+# 测试输出
 coverage/
+.features-gen/
+test-results/
+playwright-report/

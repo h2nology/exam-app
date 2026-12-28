@@ -1,0 +1,30 @@
+packages:
+  - apps/*
+  - e2e
+  - infra
+  - design-workbench
+
+# Node.js 的版本不符时停止安装
+engineStrict: true
+
+# 不执行依赖包的安装脚本，需要时逐个允许。esbuild 不执行也能使用
+allowBuilds:
+  esbuild: false
+
+# 发布不久的版本默认不安装；scrumkit 的 dashboard 只是开发工具
+minimumReleaseAgeExclude:
+  - '@scrumkit/dashboard@0.3.1'
+  - '@tanstack/query-core@5.108.11'
+  - '@tanstack/react-query@5.108.11'
+
+# openapi-typescript 只声明支持 TypeScript 5，在 6.0 上实际可用
+overrides:
+  openapi-typescript>typescript:peer: ^5 || ^6
+
+# 多个包共用的版本
+catalog:
+  '@types/node': ^26.6.12
+  '@vitest/coverage-v8': ^5.1.2
+  typescript: ~6.0.3
+  vite: ^8.4.6
+  vitest: ^5.1.2
