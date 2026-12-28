@@ -137,8 +137,29 @@ describe.each(envNames)('%s 环境', (env) => {
     app.resourceCountIs('AWS::ElasticLoadBalancingV2::TargetGroup', 2);
     app.hasResourceProperties('AWS::ElasticLoadBalancingV2::ListenerRule', {
       Conditions: [{ Field: 'path-pattern', PathPatternConfig: { Values: ['/api/health'] } }],
+      Actions: [{ Type: 'forward', TargetGroupArn: { Ref: Match.stringLikeRegexp('^HealthTargets') } }],
     });
-    expect(JSON.stringify(alarm(env, 'api-5xx-rate')['Metrics'])).not.toContain('HealthTargets');
+    app.hasResourceProperties('AWS::ElasticLoadBalancingV2::Listener', {
+      DefaultActions: [{ Type: 'forward', TargetGroupArn: { Ref: Match.stringLikeRegexp('^ApiTargets') } }],
+    });
+    app.hasResourceProperties('AWS::ECS::Service', {
+      LoadBalancers: ['ApiTargets', 'HealthTargets'].map((id) =>
+        Match.objectLike({ TargetGroupArn: { Ref: Match.stringLikeRegexp(`^${id}`) } }),
+      ),
+    });
+
+    type Metric = { MetricName: string; Dimensions: { Name: string; Value: unknown }[] };
+    const targetGroupOf = ({ Dimensions }: Metric) =>
+      JSON.stringify(Dimensions.find((d) => d.Name === 'TargetGroup')?.Value);
+    const fromExpression = (alarm(env, 'api-5xx-rate')['Metrics'] as { MetricStat?: { Metric: Metric } }[])
+      .flatMap((m) => m.MetricStat?.Metric ?? [])
+      // 这个指标只按负载均衡器统计
+      .filter((m) => m.MetricName !== 'HTTPCode_ELB_5XX_Count');
+    const latency = ['p95', 'p99'].map((p) => alarm(env, `api-latency-${p}`) as unknown as Metric);
+    expect(fromExpression).toHaveLength(2);
+    for (const metric of [...fromExpression, ...latency]) {
+      expect(targetGroupOf(metric), metric.MetricName).toContain('ApiTargets');
+    }
   });
 
   test('5xx 告警：没有可用任务时，负载均衡器自己返回的错误也计入', () => {
@@ -189,7 +210,9 @@ describe.each(envNames)('%s 环境', (env) => {
       for (const policy of Properties['Policies'] as { PolicyDocument: { Statement: { Action: unknown; Resource: unknown }[] } }[]) {
         for (const { Action, Resource } of policy.PolicyDocument.Statement) {
           if (Action === 'ecr:GetAuthorizationToken') continue;
-          expect(JSON.stringify(Resource), id).toMatch(new RegExp(`exam[-_]${env}[-_]`));
+          for (const resource of [Resource].flat()) {
+            expect(JSON.stringify(resource), id).toMatch(new RegExp(`exam[-_]${env}[-_]`));
+          }
         }
       }
     }

@@ -57,7 +57,9 @@ export class MonitorStack extends cdk.Stack {
       alarmDescription: '5xx 超过全部请求的 5%（NFR-OPS-02）',
       metric: new cw.MathExpression({
         label: '5xx (%)',
-        // 没有可用任务时，负载均衡器自己返回 503，而且不计入 requests
+        // 没有可用任务时，负载均衡器自己返回 503，而且不计入 requests，所以分母也要加上。
+        // elb 只能按整个负载均衡器统计，含外部检查的请求：没有业务请求时，一次 502 也会告警。
+        // 502 和 504 会在分母中重复计算，比例略偏低。两者都可以接受
         expression:
           'IF(FILL(requests, 0) + FILL(elb, 0) > 0, 100 * (FILL(target, 0) + FILL(elb, 0)) / (FILL(requests, 0) + FILL(elb, 0)), 0)',
         usingMetrics: {
