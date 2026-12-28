@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0025",
+  "type": "merge",
+  "title": "合并 story/US-007 到 dev",
+  "summary": "代码审查没有严重问题。只合并到本地 dev，不推送，不在云上创建资源。",
+  "artifacts": [
+    "scrum/sprints/sprint-00/code-review.md"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "用户在对话中选择：合并并验收",
+  "context": {
+    "sprint": 0,
+    "story": "US-007"
+  },
+  "payload": {},
+  "requestedAt": "2026-12-28T00:45:24.017Z",
+  "decidedAt": "2026-12-28T00:45:45.605Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-28T00:45:45.605Z"
+}
