@@ -140,3 +140,4 @@
 {"ts":"2026-12-28T06:41:47.513Z","phase":"refinement","sprint":0,"story":null,"type":"sprint.closed","message":"Sprint 0 closed. Velocity: 0"}
 {"ts":"2026-12-28T07:07:20.709Z","phase":"refinement","sprint":null,"story":null,"type":"approval.requested","approval":"APR-0031","message":"Waiting for approval: 合并 chore/scrumkit-0.3.2 到 dev"}
 {"ts":"2026-12-28T07:07:20.751Z","phase":"refinement","sprint":null,"story":null,"type":"approval.approved","approval":"APR-0031","message":"Approved: 合并 chore/scrumkit-0.3.2 到 dev (用户在对话中回复：合并)"}
+{"ts":"2026-12-28T07:07:53.296Z","phase":"refinement","sprint":null,"story":null,"type":"constitution.checked","message":"Constitution LLM check passed"}
