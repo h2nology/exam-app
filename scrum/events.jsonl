@@ -132,3 +132,6 @@
 {"ts":"2026-12-28T06:08:49.602Z","phase":"sprint","sprint":0,"story":"US-009","type":"approval.approved","approval":"APR-0028","message":"Approved: US-009 验收 (用户在对话中回复：同意，合并到 dev 并验收 US-009)"}
 {"ts":"2026-12-28T06:08:49.644Z","phase":"sprint","sprint":0,"story":"US-009","type":"story.status","message":"US-009 in_progress → done"}
 {"ts":"2026-12-28T06:08:52.376Z","phase":"sprint","sprint":0,"story":null,"type":"sprint.step","step":"acceptance","message":"Sprint 0: acceptance"}
+{"ts":"2026-12-28T06:12:37.891Z","phase":"sprint","sprint":0,"story":null,"type":"approval.requested","approval":"APR-0029","message":"Waiting for approval: Sprint 0 报告"}
+{"ts":"2026-12-28T06:14:37.451Z","phase":"sprint","sprint":0,"story":null,"type":"approval.approved","approval":"APR-0029","message":"Approved: Sprint 0 报告"}
+{"ts":"2026-12-28T06:14:42.976Z","phase":"sprint","sprint":0,"story":null,"type":"sprint.step","step":"retrospective","message":"Sprint 0: retrospective"}

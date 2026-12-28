@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "sprint": 0,
+  "goal": "产品方向和技术方案已确定，空项目能在本地完整运行",
+  "goalAchieved": true,
+  "stories": {
+    "planned": 8,
+    "done": 8,
+    "carriedOver": []
+  },
+  "points": {
+    "planned": 0,
+    "done": 0
+  },
+  "code": {
+    "modules": [
+      {
+        "name": "前端",
+        "kind": "frontend",
+        "paths": [
+          "apps/web/src"
+        ],
+        "linesOfCode": 626,
+        "linesAdded": 626,
+        "linesDeleted": 0,
+        "filesChanged": 21
+      },
+      {
+        "name": "后端",
+        "kind": "backend",
+        "paths": [
+          "apps/api/src"
+        ],
+        "linesOfCode": 311,
+        "linesAdded": 311,
+        "linesDeleted": 0,
+        "filesChanged": 7
+      },
+      {
+        "name": "IaC",
+        "kind": "iac",
+        "paths": [
+          "infra/bin",
+          "infra/lib"
+        ],
+        "linesOfCode": 1020,
+        "linesAdded": 1020,
+        "linesDeleted": 0,
+        "filesChanged": 10
+      }
+    ]
+  },
+  "tests": {
+    "unit": 111,
+    "e2e": 5,
+    "unitDensity": 56.7,
+    "coverage": {
+      "line": 99.3,
+      "branch": 91.3,
+      "function": 97.7,
+      "statement": 99.0
+    }
+  },
+  "codeReview": {
+    "critical": 0,
+    "major": 10,
+    "minor": 20,
+    "unresolved": 4
+  },
+  "acceptanceFailures": 0,
+  "generatedAt": "2026-12-28T06:12:37Z"
+}

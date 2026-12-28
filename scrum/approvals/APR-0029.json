@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0029",
+  "type": "sprint-report",
+  "title": "Sprint 0 报告",
+  "summary": "Sprint Goal 已达成（我的判断，请你最终确认）。8 个 Story 全部完成；最终回归通过，111 项单体测试，5 个 E2E 场景。未确认：CI、云上环境、UI 审查。审查遗留 4 项。",
+  "artifacts": [
+    "scrum/sprints/sprint-00/report.json",
+    "scrum/sprints/sprint-00/acceptance.json"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "",
+  "context": {
+    "sprint": 0,
+    "story": null
+  },
+  "payload": {},
+  "requestedAt": "2026-12-28T06:12:37.890Z",
+  "decidedAt": "2026-12-28T06:14:37.444Z",
+  "decidedVia": "dashboard",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-28T06:14:37.901Z"
+}

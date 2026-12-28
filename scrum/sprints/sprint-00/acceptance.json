@@ -660,5 +660,17 @@
       ]
     }
   ],
-  "updatedAt": "2026-12-28T06:08:49Z"
+  "updatedAt": "2026-12-28T06:12:37Z",
+  "final": {
+    "branch": "dev",
+    "commit": "d7a6b099be6924069a277e5747ee40fc430283f4",
+    "environment": "dev",
+    "passed": true,
+    "scenarios": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "checkedAt": "2026-12-28T06:12:37Z"
+  }
 }
