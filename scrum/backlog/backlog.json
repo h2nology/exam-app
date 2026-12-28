@@ -194,9 +194,9 @@
       "key": "cicd-design",
       "title": "CI/CD 和密钥管理设计",
       "summary": "设计流水线、经过各个环境的发布流程、分支规则，以及密钥的管理方式。",
-      "status": "ready",
+      "status": "planned",
       "points": 0,
-      "sprint": null,
+      "sprint": 1,
       "persona": null,
       "activity": null,
       "release": "mvp",
@@ -214,7 +214,7 @@
       ],
       "step": null,
       "createdAt": "2026-12-27T11:43:03.642Z",
-      "updatedAt": "2026-12-27T11:43:03.642Z"
+      "updatedAt": "2026-12-28T07:23:47.302Z"
     },
     {
       "id": "US-009",
@@ -253,9 +253,9 @@
       "key": "remote-ci",
       "title": "远程仓库和 CI 检查",
       "summary": "把代码和各个环境分支推送到远程仓库，并让 CI 检查跑起来。",
-      "status": "ready",
+      "status": "planned",
       "points": 0,
-      "sprint": null,
+      "sprint": 1,
       "persona": null,
       "activity": null,
       "release": "mvp",
@@ -277,16 +277,16 @@
       ],
       "step": null,
       "createdAt": "2026-12-27T11:43:03.643Z",
-      "updatedAt": "2026-12-27T11:43:03.643Z"
+      "updatedAt": "2026-12-28T07:23:47.302Z"
     },
     {
       "id": "US-011",
       "key": "cloud-env",
       "title": "云上的 dev 环境",
       "summary": "把 IaC apply 到 dev 环境。需要云账号：账号准备好之前，把这个 Story 留在 Product Backlog 里。",
-      "status": "ready",
+      "status": "planned",
       "points": 0,
-      "sprint": null,
+      "sprint": 1,
       "persona": null,
       "activity": null,
       "release": "mvp",
@@ -308,16 +308,16 @@
       ],
       "step": null,
       "createdAt": "2026-12-27T11:43:03.643Z",
-      "updatedAt": "2026-12-27T11:43:03.643Z"
+      "updatedAt": "2026-12-28T07:23:47.302Z"
     },
     {
       "id": "US-012",
       "key": "release",
       "title": "首次发布到 dev 环境",
       "summary": "让发布流水线把应用发布到 dev 环境，并用冒烟测试证明发布成功。",
-      "status": "ready",
+      "status": "planned",
       "points": 0,
-      "sprint": null,
+      "sprint": 1,
       "persona": null,
       "activity": null,
       "release": "mvp",
@@ -339,15 +339,15 @@
       ],
       "step": null,
       "createdAt": "2026-12-27T11:43:03.643Z",
-      "updatedAt": "2026-12-27T11:43:03.643Z"
+      "updatedAt": "2026-12-28T07:23:47.302Z"
     },
     {
       "id": "US-013",
       "title": "用邮箱注册账号",
       "summary": "考生用邮箱和密码注册账号，验证邮箱后自动登录",
-      "status": "ready",
+      "status": "planned",
       "points": 8,
-      "sprint": null,
+      "sprint": 1,
       "persona": "examinee",
       "activity": "使用账号",
       "release": "mvp",
@@ -386,15 +386,15 @@
       ],
       "step": null,
       "createdAt": "2026-12-27T11:54:38.534Z",
-      "updatedAt": "2026-12-28T07:12:39.478Z"
+      "updatedAt": "2026-12-28T07:23:47.302Z"
     },
     {
       "id": "US-014",
       "title": "登录和退出",
       "summary": "考生用邮箱和密码登录，保持 30 天，使用结束后可以退出当前设备",
-      "status": "ready",
+      "status": "planned",
       "points": 5,
-      "sprint": null,
+      "sprint": 1,
       "persona": "examinee",
       "activity": "使用账号",
       "release": "mvp",
@@ -432,7 +432,7 @@
       ],
       "step": null,
       "createdAt": "2026-12-27T11:54:38.574Z",
-      "updatedAt": "2026-12-28T07:14:41.894Z"
+      "updatedAt": "2026-12-28T07:23:47.302Z"
     },
     {
       "id": "US-015",
@@ -864,6 +864,27 @@
       "updatedAt": "2026-12-27T12:04:45.296Z"
     },
     {
+      "id": "US-045",
+      "title": "用自己的域名发送验证邮件",
+      "summary": "验证邮件改用自己的域名和 Amazon SES 发送，不再受每天约 50 封的限制；发布到 prod 之前完成",
+      "status": "draft",
+      "points": null,
+      "sprint": null,
+      "persona": "examinee",
+      "activity": "使用账号",
+      "release": "mvp",
+      "type": null,
+      "changes": null,
+      "hasUi": null,
+      "pages": [],
+      "dependsOn": [],
+      "nfr": [],
+      "steps": null,
+      "step": null,
+      "createdAt": "2026-12-28T07:18:51.540Z",
+      "updatedAt": "2026-12-28T07:18:51.541Z"
+    },
+    {
       "id": "US-033",
       "title": "重做错题",
       "summary": "考生集中重做以前答错的题目",
@@ -1093,6 +1114,27 @@
       "step": null,
       "createdAt": "2026-12-27T11:54:39.773Z",
       "updatedAt": "2026-12-27T11:54:39.774Z"
+    },
+    {
+      "id": "US-046",
+      "title": "自动清理满 1 年的审计日志",
+      "summary": "审计日志满 1 年后自动删除，不需要人工清理（NFR-OPS-05）；上线满 1 年之前完成",
+      "status": "draft",
+      "points": null,
+      "sprint": null,
+      "persona": "author",
+      "activity": "管理题库",
+      "release": "later",
+      "type": null,
+      "changes": null,
+      "hasUi": null,
+      "pages": [],
+      "dependsOn": [],
+      "nfr": [],
+      "steps": null,
+      "step": null,
+      "createdAt": "2026-12-28T07:18:51.583Z",
+      "updatedAt": "2026-12-28T07:18:51.584Z"
     }
   ]
 }

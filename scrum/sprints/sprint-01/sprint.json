@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "number": 1,
+  "goal": "考生能在云上的 dev 环境注册账号、登录和退出",
+  "status": "active",
+  "stories": [
+    "US-008",
+    "US-010",
+    "US-011",
+    "US-012",
+    "US-013",
+    "US-014"
+  ],
+  "plannedPoints": 13,
+  "velocity": null,
+  "goalAchieved": null,
+  "deadline": "2027-01-11",
+  "startedAt": "2026-12-28T07:23:47.301Z",
+  "endedAt": null
+}

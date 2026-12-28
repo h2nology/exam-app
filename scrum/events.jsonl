@@ -150,3 +150,10 @@
 {"ts":"2026-12-28T07:16:15.672Z","phase":"refinement","sprint":null,"story":null,"type":"approval.requested","approval":"APR-0034","message":"Waiting for approval: US-015 只有题库管理员能进入管理后台"}
 {"ts":"2026-12-28T07:17:51.614Z","phase":"refinement","sprint":null,"story":null,"type":"approval.approved","approval":"APR-0034","message":"Approved: US-015 只有题库管理员能进入管理后台"}
 {"ts":"2026-12-28T07:17:57.563Z","phase":"refinement","sprint":null,"story":"US-015","type":"story.status","message":"US-015 draft → ready"}
+{"ts":"2026-12-28T07:18:51.543Z","phase":"refinement","sprint":null,"story":"US-045","type":"backlog.added","message":"Added to the Backlog: US-045 用自己的域名发送验证邮件"}
+{"ts":"2026-12-28T07:18:51.585Z","phase":"refinement","sprint":null,"story":"US-046","type":"backlog.added","message":"Added to the Backlog: US-046 自动清理满 1 年的审计日志"}
+{"ts":"2026-12-28T07:18:58.121Z","phase":"refinement","sprint":null,"story":null,"type":"backlog.reordered","message":"Reordered the Backlog"}
+{"ts":"2026-12-28T07:23:47.304Z","phase":"sprint","sprint":1,"story":null,"type":"sprint.created","message":"Sprint 1 planning started. Sprint Goal: 考生能在云上的 dev 环境注册账号、登录和退出"}
+{"ts":"2026-12-28T07:23:47.347Z","phase":"sprint","sprint":1,"story":null,"type":"approval.requested","approval":"APR-0035","message":"Waiting for approval: Sprint 1 计划"}
+{"ts":"2026-12-28T07:23:47.390Z","phase":"sprint","sprint":1,"story":null,"type":"approval.approved","approval":"APR-0035","message":"Approved: Sprint 1 计划 (用户在对话中选择了范围（到 US-014，13 点）和截止日期 2027-01-11)"}
+{"ts":"2026-12-28T07:23:47.431Z","phase":"sprint","sprint":1,"story":null,"type":"sprint.step","step":"implement","message":"Sprint 1: implement"}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "APR-0035",
+  "type": "sprint-plan",
+  "title": "Sprint 1 计划",
+  "summary": "Sprint Goal：考生能在云上的 dev 环境注册账号、登录和退出。截止 2027-01-11。Story：US-008、US-010、US-011、US-012（不估点）、US-013（8 点）、US-014（5 点），合计 13 点。没有 Velocity 参考值。",
+  "artifacts": [
+    "scrum/sprints/sprint-01/sprint.json"
+  ],
+  "options": [],
+  "status": "approved",
+  "choice": null,
+  "comment": "用户在对话中选择了范围（到 US-014，13 点）和截止日期 2027-01-11",
+  "context": {
+    "sprint": 1,
+    "story": null
+  },
+  "payload": {},
+  "requestedAt": "2026-12-28T07:23:47.346Z",
+  "decidedAt": "2026-12-28T07:23:47.388Z",
+  "decidedVia": "chat",
+  "consumedAt": null,
+  "acknowledgedAt": "2026-12-28T07:23:47.388Z"
+}
